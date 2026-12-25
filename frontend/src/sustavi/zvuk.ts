@@ -108,6 +108,10 @@ export function glazba(ime: ImeMelodije | null): void {
 }
 
 export function glazbaMjesta(mjesto: string): void {
+  if (mjesto === 'varazdin') {
+    glazba('varazdin');
+    return;
+  }
   glazba((karta.ruta.find((m) => m.mjesto === mjesto)?.kraj as ImeMelodije | undefined) ?? null);
 }
 

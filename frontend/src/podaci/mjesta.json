@@ -158,6 +158,7 @@
       { "slika": "lampa", "x": 176, "y": 149, "svjetla": true },
       { "slika": "kip", "x": 262, "y": 149 },
       { "slika": "lampa", "x": 344, "y": 149, "svjetla": true },
+      { "slika": "sat-trg", "x": 372, "y": 150 },
       { "slika": "letci", "x": 442, "y": 151 },
       { "slika": "burek", "x": 480, "y": 148, "svjetla": true },
       { "slika": "zgrada-plava", "x": 532, "y": 147, "svjetla": true },
@@ -169,6 +170,7 @@
       { "slika": "zgrada-plava", "x": 976, "y": 147, "svjetla": true },
       { "slika": "klupa", "x": 1070, "y": 148 }
     ],
+    "sat": { "x": 383, "y": 100 },
     "likovi": [
       { "lik": "petra", "x": 414 },
       { "lik": "bozo", "x": 668 },
@@ -218,6 +220,48 @@
     "dolazak": { "x": 60, "y": 174, "vozilo": "kombi" },
     "uputa": ""
   },
+  "rijeka": {
+    "naziv": "Rijeka",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 200,
+    "miniigra": "dizalica",
+    "kisa": true,
+    "lokve": [[236, 74], [470, 96], [690, 60], [872, 88]],
+    "slojevi": [
+      { "slika": "rijeka-daleko", "brzina": 0.2 },
+      { "slika": "rijeka-sredina", "brzina": 0.5 },
+      { "slika": "rijeka-tlo", "brzina": 1 }
+    ],
+    "oblaci": [],
+    "predmeti": [
+      { "slika": "trznica", "x": 86, "y": 148 },
+      { "slika": "lampa", "x": 176, "y": 148, "svjetla": true },
+      { "slika": "kisobrani", "x": 214, "y": 149 },
+      { "slika": "toranj-rijeka", "x": 356, "y": 148 },
+      { "slika": "setaci", "x": 430, "y": 151 },
+      { "slika": "lampa", "x": 490, "y": 148, "svjetla": true },
+      { "slika": "zvoncari", "x": 532, "y": 151 },
+      { "slika": "zvona", "x": 606, "y": 152 },
+      { "slika": "skladiste", "x": 660, "y": 148 },
+      { "slika": "dizalica-luka", "x": 770, "y": 149 },
+      { "slika": "motor", "x": 968, "y": 152 }
+    ],
+    "sat": { "x": 380, "y": 76 },
+    "likovi": [
+      { "lik": "silvano", "x": 304, "y": 158, "doKoljena": true },
+      { "lik": "zvoncar", "x": 576 },
+      { "lik": "berto", "x": 822, "y": 74, "doKoljena": true },
+      { "lik": "nevija", "x": 940 }
+    ],
+    "tocke": { "hrana": 122, "posao": 616, "posaoSlika": "zvona", "suvenir": 1092 },
+    "mamaZoveX": 710,
+    "jozo": { "x": 229, "y": 109 },
+    "kokosi": [],
+    "busCeka": { "x": 420, "y": 175, "bjeziOdX": 398, "ulijevo": true },
+    "dolazak": { "x": 60, "y": 174, "vozilo": "pcelar" },
+    "uputa": ""
+  },
   "gospic": {
     "naziv": "Gospić",
     "sirina": 1120,
@@ -257,7 +301,7 @@
     "mamaZoveX": 480,
     "jozo": { "x": 153, "y": 129 },
     "kokosi": [],
-    "dolazak": { "x": 56, "y": 174, "vozilo": "pcelar" },
+    "dolazak": { "x": 56, "y": 174, "vozilo": "motor" },
     "uputa": ""
   },
   "zadar": {

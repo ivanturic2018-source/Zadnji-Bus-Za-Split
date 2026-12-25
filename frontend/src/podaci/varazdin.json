@@ -1,0 +1,168 @@
+{
+  "sat": {
+    "uputa": "Pozdravi sat",
+    "bezKnjige": "Sat radi. Ti kasniš.",
+    "pozdravi": ["Dobra večer, sate.", "Sat ti je namignuo. Ili si umoran.", "Sat je stao. Negdje je zazvonio tramvaj."],
+    "stoji": "Sat stoji. Kazaljke su okrenute prema stanici."
+  },
+  "tramvaj": {
+    "dolazi": [
+      { "tko": "mate", "tekst": "Nula? Nema linije nula." },
+      { "tko": null, "tekst": "Na zlatnom tramvaju piše \"VARAŽDIN, GLAVNI GRAD\". Vozača nema. Vrata su otvorena." },
+      { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je već unutra.)" }
+    ],
+    "pitanje": "Zlatni tramvaj broj 0 čeka.",
+    "udi": "Uđi",
+    "odbij": "Nemam ja vremena za ovo",
+    "odbijen": [
+      { "tko": null, "tekst": "Tramvaj uzdahne, zatvori vrata i nestane. Jozo je iskočio u zadnji čas i sad te gleda s razočaranjem." }
+    ],
+    "put": "Tramvaj je skrenuo tamo gdje nema tračnica.\nGradska svjetla gasila su se jedno po jedno.\nZatim su se upalile svijeće.",
+    "povratak": "Tramvaj se vratio istim putem kojeg nema.\nU Zagrebu je prošlo točno nula minuta.",
+    "bozo": [
+      { "tko": "bozo", "tekst": "Karta?" },
+      { "tko": null, "tekst": "Mate pokaže kartu s pečatom iz 1776." },
+      { "tko": "bozo", "tekst": "Ova je istekla." }
+    ]
+  },
+  "uputa": "Ovdje vrijeme stoji. Prošeći gradom,\nrazgovori ne koštaju ništa.",
+  "dolazak": [
+    { "tko": "mate", "tekst": "Dobro. Ovo nije Karlovac." },
+    { "tko": null, "tekst": "Kočije, svijeće i ni jednog znaka za parkiranje. Na mobitelu piše \"sub 1776\", ali mreža je puna." }
+  ],
+  "kapetan": {
+    "uputa": "Razgovaraj s Kapetanom",
+    "prvi": [
+      { "tko": "leopold", "tekst": "Stoj! Kaj nosiš?" },
+      { "tko": "mate", "tekst": "Kulen." },
+      { "tko": "leopold", "tekst": "To je oružje ili večera?" },
+      { "tko": "mate", "tekst": "Ovisi koga pitate." },
+      { "tko": "leopold", "tekst": "Ja sam kapetan Leopold, građanska garda. Stranca u glavni grad ne puštam bez dobrog razloga. A ni s njim baš rado." }
+    ],
+    "podsjetnik": [
+      { "tko": "leopold", "tekst": "Još si tu. I još nemaš razlog." }
+    ],
+    "zaglavlje": "Kako ćeš proći gradska vrata?",
+    "A": {
+      "natpis": "Ponudi mu kulen",
+      "poslije": [
+        { "tko": "leopold", "tekst": "Hm. Večera. Po ovome sudim da dolaziš u miru." },
+        { "tko": "leopold", "tekst": "Prođi. A ako te tko pita, kapa mi ne pada na oči, nego je takav kroj." }
+      ]
+    },
+    "B": {
+      "natpis": "Napuni gardi bačve vodom",
+      "prizor": "Dvanaest bačvi i jedan bunar.\nGarda je nadgledala, vrlo ponosno.",
+      "poslije": [
+        { "tko": "leopold", "tekst": "Po zakonu iz 1771. svaki građanin mora gasiti požar. Bačve moraju biti pune." },
+        { "tko": "mate", "tekst": "Ja nisam građanin." },
+        { "tko": "leopold", "tekst": "Tko napuni dvanaest bačvi, taj ulazi. Naprijed." }
+      ]
+    },
+    "C": {
+      "natpis": "Plati eurima",
+      "poslije": [
+        { "tko": "leopold", "tekst": "Kakav je ovo novac? I zašto je na njemu kuna, a zove se euro?" },
+        { "tko": "mate", "tekst": "To ni mi ne znamo objasniti." },
+        { "tko": "leopold", "tekst": "Spremi to. Netko će pomisliti da si krivotvoritelj. I to loš." }
+      ]
+    },
+    "poslije": [
+      { "tko": "leopold", "tekst": "Kreći se, građani gledaju. I reci pijetlu da mi salutira." }
+    ]
+  },
+  "ignac": {
+    "uputa": "Razgovaraj sa slikarom Ignacom",
+    "prvi": [
+      { "tko": "ignac", "tekst": "Ne miči se! Tko god stoji mirno dulje od tri sekunde, ide na platno." },
+      { "tko": "mate", "tekst": "A tko se miče?" },
+      { "tko": "ignac", "tekst": "Taj ide u pozadinu. Kao mrlja." },
+      { "tko": "ignac", "tekst": "Biskupa slikam već dva tjedna. Stalno kihne." }
+    ],
+    "poslije": [
+      { "tko": "ignac", "tekst": "Stani kraj štafelaja i ne diši. Tri sekunde, i ulaziš u povijest umjetnosti." }
+    ],
+    "naslikan": [
+      { "tko": "ignac", "tekst": "Gotovo! \"Mladić s crvenim predmetom\". Visjet će u hodniku, ako ne bude požara." }
+    ]
+  },
+  "eleonora": {
+    "uputa": "Razgovaraj s groficom Eleonorom",
+    "prvi": [
+      { "tko": "eleonora", "tekst": "Ah! Veleposlanik! Odmah sam prepoznala diplomatsku torbu." },
+      { "tko": "mate", "tekst": "Ovo je ruksak." },
+      { "tko": "eleonora", "tekst": "Iz koje ste zemlje?" },
+      { "tko": "mate", "tekst": "Iz Splita." },
+      { "tko": "eleonora", "tekst": "Dakle, iz daleka." }
+    ],
+    "poslije": [
+      { "tko": "eleonora", "tekst": "Pozdravite svog kralja, ekselencijo. I pijetla. Tko mu radi frizuru?" }
+    ]
+  },
+  "franc": {
+    "uputa": "Razgovaraj s kočijašem Francom",
+    "prvi": [
+      { "tko": "franc", "tekst": "Jesi vidio lulu? Drvena, mala, upaljena. Ostavio sam je negdje." },
+      { "tko": "mate", "tekst": "Upaljenu?" },
+      { "tko": "franc", "tekst": "Pa ne bi se inače dimila. Zadnji put sam je imao kod sijena. Ili u sijenu." }
+    ]
+  },
+  "spoznaja": [
+    { "tko": "mate", "tekst": "Čekajte. Koji je danas datum?" },
+    { "tko": "franc", "tekst": "Dvadeset peti travnja 1776." },
+    { "tko": "mate", "tekst": "Varaždin... travanj 1776... O ne. Tko čuva svinje?" },
+    { "tko": "franc", "tekst": "Barbaru? Nju nitko ne čuva. Ona čuva nas." }
+  ],
+  "pozar": [
+    { "tko": null, "tekst": "Krmača Barbara protrčala je kroz Francovu lulu i ravno u sijeno." },
+    { "tko": "franc", "tekst": "Našao sam lulu!" },
+    { "tko": "leopold", "tekst": "Požar! Svi građani van iz kuća, a svaki građanin gasi! Zakon iz 1771.!" },
+    { "tko": "mate", "tekst": "Ja nisam građanin." },
+    { "tko": null, "tekst": "Kapetan mu pruži kantu." },
+    { "tko": "leopold", "tekst": "Sad jesi." }
+  ],
+  "poslije": {
+    "odlicno": [
+      { "tko": "leopold", "tekst": "Nijedan krov! Pišem u knjigu: grad spašen, zaslužan neki stranac s večerom." },
+      { "tko": "eleonora", "tekst": "Ekselencijo, ostajemo glavni grad! Zauvijek!" },
+      { "tko": "mate", "tekst": "Nadam se da nisam ništa pokvario." }
+    ],
+    "ostalo": [
+      { "tko": "franc", "tekst": "Svi su dobro. I Barbara. Ona je najbolje." },
+      { "tko": "leopold", "tekst": "Dobro, nek Zagreb malo pričuva. Privremeno." },
+      { "tko": "mate", "tekst": "Koliko je to privremeno?" },
+      { "tko": "leopold", "tekst": "Godinu, dvije." }
+    ],
+    "pero": [
+      { "tko": "ignac", "tekst": "Uzmi ovo. Palo je s anđela na pročelju, a on kaže da ima još." },
+      {
+        "tko": null,
+        "zvuk": "uspjeh",
+        "slika": "suvenir-varazdin",
+        "naslov": "Suvenir: anđeosko pero",
+        "tekst": "Ispravlja pogreške, ali samo jednom: ako ti koja mini igra ne uspije odlično, možeš je ponoviti. Vrijedi bolji rezultat."
+      }
+    ],
+    "zvono": [
+      { "tko": null, "zvuk": "mobitel", "tekst": "Toranj je zazvonio. Na trgu čeka zlatni tramvaj." }
+    ],
+    "opet": [
+      { "tko": "leopold", "tekst": "Ako ikad zatreba garda, samo reci. Dolazimo odmah. Koliko nam put dopusti." }
+    ],
+    "uputa": "Uđi u zlatni tramvaj",
+    "obavijest": "Zlatni tramvaj čeka na trgu,\nkod tornja."
+  },
+  "mama": {
+    "zaglavlje": "Mobitel zvoni usred 1776. Zove mama. Mreža je puna.",
+    "poslije": [
+      { "tko": "mama", "tekst": "Di si?" },
+      { "tko": "mate", "tekst": "U Varaždinu. U 1776." },
+      { "tko": "mama", "tekst": "Jesi jeo?" }
+    ]
+  },
+  "svadba": [
+    { "tko": null, "tekst": "Netko triput kucne. Na vrata uđe kapetan Leopold, a za njim cijela građanska garda." },
+    { "tko": "leopold", "tekst": "Oprostite što kasnimo. Dvjesto i kusur godina." }
+  ],
+  "slika": "Nepoznati veleposlanik s pijetlom, 1776."
+}

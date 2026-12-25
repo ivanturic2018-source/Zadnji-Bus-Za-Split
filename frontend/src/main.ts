@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { Dizalica } from './miniigre/Dizalica';
+import { Kante } from './miniigre/Kante';
 import { Kanu } from './miniigre/Kanu';
 import { Lubenice } from './miniigre/Lubenice';
 import { NocniTramvaj } from './miniigre/NocniTramvaj';
@@ -21,9 +23,11 @@ import { Spica } from './scene/Spica';
 import { Trk } from './scene/Trk';
 import { Upis } from './scene/Upis';
 import { Uvod } from './scene/Uvod';
+import { Varazdin } from './scene/Varazdin';
 import { Voznja } from './scene/Voznja';
 import { Zavrsetak } from './scene/Zavrsetak';
 import { Zbirka } from './scene/Zbirka';
+import { ZlatniTramvaj } from './scene/ZlatniTramvaj';
 import { pripremiDodir } from './sucelje/gumbi';
 import { pripremiPuniZaslon } from './sucelje/puniZaslon';
 import { igraSeDodirom } from './sustavi/dodir';
@@ -73,6 +77,10 @@ const igra = new Phaser.Game({
     MorskeOrgulje,
     Skale,
     Picigin,
+    Dizalica,
+    Kante,
+    ZlatniTramvaj,
+    Varazdin,
     Karta,
     Voznja,
     Trk,

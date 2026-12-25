@@ -54,8 +54,8 @@ describe('POST /api/rezultati', () => {
   it('spremi rezultat i vrati bodove i mjesto', async () => {
     const odgovor = await posalji(primjer);
     expect(odgovor.status).toBe(201);
-    expect(await odgovor.json()).toEqual({ bodovi: 1635, mjesto: 1 });
-    expect(await ljestvica()).toEqual([{ mjesto: 1, ...primjer, bodovi: 1635, uneseno: expect.stringMatching(/^\d{4}-/) }]);
+    expect(await odgovor.json()).toEqual({ bodovi: 1875, mjesto: 1 });
+    expect(await ljestvica()).toEqual([{ mjesto: 1, ...primjer, bodovi: 1875, uneseno: expect.stringMatching(/^\d{4}-/) }]);
   });
 
   it('uz rezultat zapamti i kako je igrač prošao put', async () => {
@@ -67,7 +67,7 @@ describe('POST /api/rezultati', () => {
 
   it('bodove računa sam, ma što klijent poslao', async () => {
     const odgovor = await posalji({ ...primjer, bodovi: 999999, mjesto: 1 });
-    expect(await odgovor.json()).toMatchObject({ bodovi: 1635 });
+    expect(await odgovor.json()).toMatchObject({ bodovi: 1875 });
   });
 
   it('neispravne podatke odbije s 400 i ne spremi ih', async () => {
@@ -108,10 +108,10 @@ describe('GET /api/rezultati', () => {
     const osnova = { ...primjer, suveniri: 0, mamaPozivi: 0, odlicneMiniIgre: 0 };
     const mjesta = [];
     for (const [nadimak, minute, kulen] of [
-      ['Spori', 1380, 66],
-      ['Brzi', 1340, 58],
-      ['Brzi drugi', 1340, 58],
-      ['Najbolji', 1340, 100],
+      ['Spori', 1500, 66],
+      ['Brzi', 1460, 58],
+      ['Brzi drugi', 1460, 58],
+      ['Najbolji', 1460, 100],
     ] as const) {
       mjesta.push(await (await posalji({ ...osnova, nadimak, minute, kulen })).json());
     }
@@ -224,11 +224,11 @@ describe('datoteka baze', () => {
         kulen INTEGER NOT NULL, suveniri INTEGER NOT NULL, mama_pozivi INTEGER NOT NULL, odlicne_mini_igre INTEGER NOT NULL,
         bodovi INTEGER NOT NULL, vrijeme_unosa TEXT NOT NULL DEFAULT '2026-12-24T10:00:00Z') STRICT;
         INSERT INTO rezultati (nadimak, minute, kulen, suveniri, mama_pozivi, odlicne_mini_igre, bodovi)
-        VALUES ('Stari', 1290, 78, 7, 5, 4, 1635)`);
+        VALUES ('Stari', 1290, 78, 7, 5, 4, 1875)`);
       stara.close();
       for (let i = 0; i < 2; i++) {
         const nova = otvoriBazu(putanja);
-        expect(nova.najbolji(10)).toEqual([expect.objectContaining({ nadimak: 'Stari', bodovi: 1635 })]);
+        expect(nova.najbolji(10)).toEqual([expect.objectContaining({ nadimak: 'Stari', bodovi: 1875 })]);
         nova.zatvori();
       }
     } finally {
@@ -241,11 +241,11 @@ describe('datoteka baze', () => {
     try {
       const putanja = join(mapa, 'proba.db');
       const prva = otvoriBazu(putanja);
-      prva.spremi(primjer, 1635);
+      prva.spremi(primjer, 1875);
       prva.zatvori();
       const druga = otvoriBazu(putanja);
       expect(druga.najbolji(10)).toEqual([
-        { mjesto: 1, ...primjer, bodovi: 1635, uneseno: expect.any(String) },
+        { mjesto: 1, ...primjer, bodovi: 1875, uneseno: expect.any(String) },
       ]);
       druga.zatvori();
 

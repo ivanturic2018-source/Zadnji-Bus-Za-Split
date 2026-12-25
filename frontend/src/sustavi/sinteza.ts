@@ -124,6 +124,7 @@ export function odsvirajZvuk(zvuk: BaseAudioContext, cilj: AudioNode, ime: Zvuk,
 const GLAZBALA: Record<Exclude<Glazbalo, Udaraljka>, Pick<Ton, 'val' | 'prigusi' | 'napad' | 'drzi' | 'glasnoca'> & { zamire?: number }> = {
   tamburica: { val: 'sawtooth', prigusi: 3200, glasnoca: 0.11, zamire: 0.22 },
   mandolina: { val: 'square', prigusi: 2600, glasnoca: 0.08, zamire: 0.32 },
+  cembalo: { val: 'sawtooth', prigusi: 4200, glasnoca: 0.09, zamire: 0.42 },
   klarinet: { val: 'square', prigusi: 1500, glasnoca: 0.09, napad: 0.03, drzi: true },
   frula: { val: 'sine', glasnoca: 0.16, napad: 0.07, drzi: true },
   bas: { val: 'triangle', glasnoca: 0.2, zamire: 0.5 },

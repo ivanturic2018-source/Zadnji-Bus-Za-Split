@@ -34,6 +34,15 @@ export class Platno {
     this.ctx.restore();
   }
 
+  /** Isti crtež u većim pikselima, npr. lik na slici koja visi na zidu. */
+  uvecano(x: number, y: number, puta: number, crtaj: (p: Platno) => void): void {
+    this.ctx.save();
+    this.ctx.translate(x, y);
+    this.ctx.scale(puta, puta);
+    crtaj(this);
+    this.ctx.restore();
+  }
+
   r(x: number, y: number, w: number, h: number, boja: string): this {
     this.ctx.fillStyle = boja;
     this.ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));

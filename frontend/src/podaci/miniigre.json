@@ -1,5 +1,7 @@
 {
   "zajednicko": {
+    "ponovi": "Ponovi igru (anđeosko pero)",
+    "vrijediBolji": "Pero je ispravilo što se dalo.\nVrijedi bolji rezultat.",
     "kreni": "Ajmo",
     "dalje": "Dalje",
     "lakse": "{naziv} (lakše)",
@@ -250,6 +252,70 @@
       "odlicno": "Djed: \"Ko da si se na traktoru rodio.\"",
       "prolaz": "Djed: \"Traktor je cijel. Uglavnom.\"",
       "lose": "Djed: \"Jesi ti nju gađao ili što?\""
+    }
+  },
+  "dizalica": {
+    "naziv": "Dizalica",
+    "upute": "Lijevo i desno voziš dizalicu, dolje i gore spuštaš i dižeš kuku.\nNaglo kretanje njiše teret. Imaš {trajanje} sekundi za 4 tereta.",
+    "uputeDodir": "Lijevi gumbi voze dizalicu, desni spuštaju i dižu kuku.\nNaglo kretanje njiše teret. Imaš {trajanje} sekundi za 4 tereta.",
+    "gumbi": ["lijevo", "desno", "gore", "dolje"],
+    "trajanje": 60,
+    "lakse": { "trajanje": 80, "njihanje": 0.4 },
+    "njihanje": 0.8,
+    "tereta": { "odlicno": 4, "prolaz": 3 },
+    "gresakaZaOdlicno": 1,
+    "brzinaKolica": 84,
+    "ubrzanje": 300,
+    "brzinaUzeta": 66,
+    "sila": 330,
+    "prigusenje": 0.9,
+    "dohvatKuke": 11,
+    "uze": { "najkrace": 14, "najdulje": 104 },
+    "tereti": [
+      { "ime": "vreće kave", "polazak": 118, "cilj": 212, "rub": 12 },
+      { "ime": "sanduk naranči", "polazak": 88, "cilj": 268, "rub": 11 },
+      { "ime": "klavir", "polazak": 56, "cilj": 226, "rub": 11 },
+      { "ime": "Nevijina prikolica", "polazak": 24, "cilj": 274, "rub": 12 }
+    ],
+    "natpisi": {
+      "teret": "Skini: {ime}",
+      "spusti": "Spusti na oznaku: {ime}",
+      "greske": "Greške: {broj}",
+      "promasaj": "Mimo oznake! Vraća se na brod.",
+      "voda": "U more! Mornari ga pecaju natrag.",
+      "berto": "Berto uzdahne i sam skine prikolicu."
+    },
+    "komentari": {
+      "odlicno": "Berto: \"Klavir nije ni zasvirao. Hoćeš posao?\"",
+      "prolaz": "Berto: \"Dobro je. Naranče su ionako okrugle.\"",
+      "lose": "Berto: \"Uh. Dobro da je Singapur strpljiv.\""
+    }
+  },
+  "kante": {
+    "naziv": "Kante",
+    "upute": "Kanta se sama napuni kod bunara. Stani ispred kuće i pritisni E.\nBarbara prolijeva punu kantu. Gasi {trajanje} sekundi.",
+    "uputeDodir": "Kanta se sama napuni kod bunara. Stani ispred kuće i dodirni E.\nBarbara prolijeva punu kantu. Gasi {trajanje} sekundi.",
+    "gumbi": ["lijevo", "desno", "radnja"],
+    "trajanje": 60,
+    "lakse": { "iskre": { "od": 3.6, "do": 2.1 }, "barbaraProlijeva": false },
+    "barbaraProlijeva": true,
+    "iskre": { "od": 2.7, "do": 1.25 },
+    "padanje": 1.6,
+    "samoSeZagrije": 9,
+    "brzinaMate": 118,
+    "barbara": { "svakih": 11, "brzina": 165, "najava": 1.2 },
+    "izgubljenih": { "odlicno": 0, "prolaz": 3 },
+    "nagrade": { "odlicno": { "energija": 20 }, "prolaz": { "energija": 10 }, "lose": {} },
+    "natpisi": {
+      "krovovi": "Spašeno: {broj} / {ukupno}",
+      "prazna": "Prvo napuni kantu na bunaru!",
+      "barbara": "Barbara!",
+      "prolila": "Barbara je prolila vodu!"
+    },
+    "komentari": {
+      "odlicno": "Leopold: \"Nijedan krov! Kaj ti jedeš?\"",
+      "prolaz": "Leopold: \"Grad stoji. Malo se dimi, al stoji.\"",
+      "lose": "Leopold: \"Krovovi se daju napraviti. Ljudi su na sigurnom.\""
     }
   }
 }

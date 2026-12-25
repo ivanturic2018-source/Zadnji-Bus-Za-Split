@@ -4,7 +4,7 @@ import { OSNOVNE } from '../grafika/palete';
 import { IKONA, KULEN_DUGI } from '../grafika/sucelje';
 import type { Stanje } from '../sustavi/pravila';
 import { igra } from '../sustavi/stanje';
-import { danISat, doSvadbe, naVrijeme, trajanje } from '../sustavi/vrijeme';
+import { danISat, doSvadbe, naVrijeme, trajanje, vazeciRok } from '../sustavi/vrijeme';
 import { sviraj } from '../sustavi/zvuk';
 import { DUBINA } from './dubine';
 
@@ -75,6 +75,10 @@ export class TrakaStanja extends Phaser.GameObjects.Container {
   }
 
   private naPromjenu(novo: Stanje, staro: Stanje): void {
+    if (vazeciRok(novo) !== vazeciRok(staro)) {
+      this.pokaziRazliku(X.rok, `+${trajanje(vazeciRok(novo) - vazeciRok(staro))}`, '#c9f08a');
+      this.osvjezi();
+    }
     const { minute, novac, energija, kulen } = novo;
     const razlika = {
       minute: minute - staro.minute,
@@ -129,7 +133,8 @@ export class TrakaStanja extends Phaser.GameObjects.Container {
     const kulen = Math.round(this.prikaz.kulen);
 
     this.sat.setText(danISat(minute));
-    this.rok.setText(doSvadbe(minute)).setTint(boja(naVrijeme(minute) ? OSNOVNE.krema : '#ffb3a0'));
+    const rok = vazeciRok(igra.sada);
+    this.rok.setText(doSvadbe(minute, rok)).setTint(boja(naVrijeme(minute, rok) ? OSNOVNE.krema : '#ffb3a0'));
     this.novac.setText(`${Math.round(this.prikaz.novac)} €`);
 
     this.energija.setText(`${energija}`);

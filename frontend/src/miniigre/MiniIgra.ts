@@ -7,11 +7,11 @@ import { igraSeDodirom, type Gumb } from '../sustavi/dodir';
 import { Kontrole } from '../sustavi/kontrole';
 import type { ImeMjesta } from '../sustavi/mjesto';
 import { postavke } from '../sustavi/postavke';
-import { ucinakOcjene, type Ocjena } from '../sustavi/pravila';
+import { boljaOcjena, ucinakOcjene, type Ocjena, type Ucinak } from '../sustavi/pravila';
 import { spremiIgru } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
+import { imaPero, nakonMiniIgre, zapamti } from '../sustavi/tajna';
 import { popuni } from '../sustavi/tekst';
-import { imaVoznju } from '../sustavi/voznje';
 import { glazbaMjesta, glazbaZadatka, sviraj } from '../sustavi/zvuk';
 
 const { zajednicko } = tekstovi;
@@ -37,7 +37,9 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
   protected podaci!: (typeof tekstovi)[I];
   protected kontrole!: Kontrole;
   private lakse = false;
-  private mjesto!: ImeMjesta;
+  private mjesto!: ImeMjesta | 'varazdin';
+  /** Rezultat prije ponavljanja anđeoskim perom. */
+  private ranije?: Ocjena;
   private tama!: Zatamnjenje;
   /** Igra je u tijeku, tj. nisu otvorene ni upute ni ocjena. */
   protected traje = false;
@@ -56,8 +58,23 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
   /** Jedan kadar, i dok su otvorene upute ili ocjena. */
   protected abstract odigraj(dt: number): void;
 
-  create({ mjesto }: { mjesto: ImeMjesta }): void {
+  /** Što igrač dobije za ocjenu; tajna mini igra ima svoje nagrade. */
+  protected nagrada(ocjena: Ocjena): Ucinak {
+    return ucinakOcjene(ocjena);
+  }
+
+  protected zapisi(ocjena: Ocjena): void {
+    igra.ocijeni(this.mjesto, ocjena);
+    spremiIgru({ mjesto: this.mjesto as ImeMjesta, gotovaMiniIgra: true, stanje: igra.sada });
+  }
+
+  protected kamoDalje(): [scena: string, ulaz?: object] {
+    return nakonMiniIgre(this.mjesto);
+  }
+
+  create({ mjesto, ranije }: { mjesto: ImeMjesta | 'varazdin'; ranije?: Ocjena }): void {
     this.mjesto = mjesto;
+    this.ranije = ranije;
     this.traje = false;
     // Postavka vrijedi od početka igre, da se težina ne promijeni usred nje.
     this.lakse = postavke().lakseMiniIgre;
@@ -95,19 +112,28 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
     this.kontrole.otpusti();
     this.traje = true;
     glazbaZadatka(this.ime);
-    const ocjena = await new Promise<Ocjena>((gotovo) => (this.javiOcjenu = gotovo));
+    const osvojena = await new Promise<Ocjena>((gotovo) => (this.javiOcjenu = gotovo));
+    const ocjena = this.ranije ? boljaOcjena(this.ranije, osvojena) : osvojena;
 
     // Napetost popusti čim je gotovo; "Orgulje" su cijelo vrijeme bez glazbe.
     glazbaMjesta(this.mjesto);
     await cekaj(this, 500);
     sviraj(ocjena === 'lose' ? 'neuspjeh' : 'uspjeh');
-    const ucinak = ucinakOcjene(ocjena);
-    await ponudi(this, this.kontrole, {
+    const ucinak = this.nagrada(ocjena);
+    const odabir = await ponudi(this, this.kontrole, {
       naslov: zajednicko.ocjene[ocjena],
-      tekst: komentari[ocjena],
-      mogucnosti: [{ id: 'dalje', natpis: zajednicko.dalje, ucinak }],
+      tekst: this.ranije ? zajednicko.vrijediBolji : komentari[ocjena],
+      mogucnosti: [
+        { id: 'dalje', natpis: zajednicko.dalje, ucinak },
+        ...(ocjena !== 'odlicno' && imaPero() ? [{ id: 'ponovi', natpis: zajednicko.ponovi }] : []),
+      ],
     });
-    igra.ocijeni(this.mjesto, ocjena);
+    if (odabir === 'ponovi') {
+      zapamti('pero-potroseno');
+      await this.tama.zatamni();
+      this.scene.restart({ mjesto: this.mjesto, ranije: ocjena });
+      return;
+    }
     const zaspao = igra.obavi(ucinak);
     await cekaj(this, PRIKAZ_RAZLIKE);
 
@@ -121,10 +147,8 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
         mogucnosti: [{ id: 'dalje', natpis: zajednicko.dalje }],
       });
     }
-    spremiIgru({ mjesto: this.mjesto, gotovaMiniIgra: true, stanje: igra.sada });
+    this.zapisi(ocjena);
     await this.tama.zatamni();
-    // U Splitu nema više vožnje, nego trk do crkve.
-    if (imaVoznju(this.mjesto)) this.scene.start('Karta', { iz: this.mjesto });
-    else this.scene.start('Trk');
+    this.scene.start(...this.kamoDalje());
   }
 }

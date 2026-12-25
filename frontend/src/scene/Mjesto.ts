@@ -7,7 +7,9 @@ import type { Vozilo } from '../grafika/Vozilo';
 import { Zaprega } from '../grafika/Zaprega';
 import { kljucMiniIgre, type ImeMiniIgre } from '../miniigre/MiniIgra';
 import pravila from '../podaci/pravila.json';
+import varazdin from '../podaci/varazdin.json';
 import { DUBINA } from '../sucelje/dubine';
+import { Kisa } from '../sucelje/Kisa';
 import { OkvirRazgovora } from '../sucelje/OkvirRazgovora';
 import { opisUcinka, ponudi } from '../sucelje/ponudi';
 import { TrakaStanja } from '../sucelje/TrakaStanja';
@@ -29,7 +31,8 @@ import {
 } from '../sustavi/razgovori';
 import { spremiIgru } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
-import { trajanje } from '../sustavi/vrijeme';
+import { ima, imaKnjigu, pozdrava, zapamti } from '../sustavi/tajna';
+import { PORUKA_O_ROKU, trajanje } from '../sustavi/vrijeme';
 import { dodajUZbirku } from '../sustavi/zbirka';
 import { dodajKorake, glazbaMjesta, sviraj } from '../sustavi/zvuk';
 
@@ -85,6 +88,9 @@ export class Mjesto extends Phaser.Scene {
   private mate!: Phaser.GameObjects.Sprite;
   private kulen!: Phaser.GameObjects.Image;
   private jozo!: Phaser.GameObjects.Sprite;
+  private kisa?: Kisa;
+  /** Matine noge naopako, vide se samo iznad lokve. */
+  private odraz?: Phaser.GameObjects.Image;
   private sjaj?: Phaser.GameObjects.Sprite;
   private osobe: Osoba[] = [];
   private kokosi: Kokos[] = [];
@@ -142,6 +148,11 @@ export class Mjesto extends Phaser.Scene {
     this.mate = this.prizor.dodaj(this.add.sprite(this.x, tlo, 'mate').setOrigin(0.5, 1).setDepth(tlo));
     dodajKorake(this.mate);
 
+    const { kisa, lokve } = this.mjesto;
+    this.kisa = kisa ? new Kisa(this, DUBINA.oznake - 10) : undefined;
+    this.odraz = lokve
+      ? this.add.image(0, tlo + 5, 'mate').setOrigin(0.5, 0).setFlipY(true).setAlpha(0.4).setTint(0x9fb6d0).setDepth(1)
+      : undefined;
     this.dodajSucelje(!uvod);
 
     if (uvod && bus) {
@@ -166,6 +177,7 @@ export class Mjesto extends Phaser.Scene {
 
     if (this.polazak) this.vozi(dt);
     this.dostava?.osvjezi(dt);
+    this.kisa?.osvjezi(dt);
     this.postaviMatu();
     for (const { slika } of this.osobe) slika.setFlipX(this.x < slika.x);
     this.jozo.setFlipX(this.x < this.jozo.x);
@@ -254,6 +266,15 @@ export class Mjesto extends Phaser.Scene {
     this.cameras.main.scrollX = Phaser.Math.Clamp(this.mate.x - SIRINA / 2, 0, this.mjesto.sirina - SIRINA);
     uskladiKulen(this.kulen, this.mate, igra.sada.kulen);
     if (!this.mate.visible) this.kulen.setVisible(false);
+    if (!this.odraz) return;
+    const uLokvi = this.mjesto.lokve!.some(([x, sirina]) => this.x > x! + 6 && this.x < x! + sirina! - 6);
+    this.odraz
+      .setVisible(uLokvi)
+      .setPosition(this.mate.x, this.mjesto.tlo + 5)
+      .setFrame(this.mate.frame.name)
+      .setFlipX(this.mate.flipX)
+      // Lokva je plića od Mate, pa se vidi samo 14 redaka, od stopala naviše.
+      .setCrop(0, 0, 16, 14);
   }
 
   /* ---------- Što se može učiniti ---------- */
@@ -304,6 +325,15 @@ export class Mjesto extends Phaser.Scene {
         uputa: suvenir.uputa,
         cijena: '',
         radnja: () => this.uzmiSuvenir(),
+      });
+    }
+    if (this.ime === 'zagreb') {
+      mete.push({
+        x: this.mjesto.sat!.x,
+        vrh: tlo - 66,
+        uputa: varazdin.sat.uputa,
+        cijena: '',
+        radnja: () => this.pozdraviSat(),
       });
     }
     return mete;
@@ -424,7 +454,20 @@ export class Mjesto extends Phaser.Scene {
     await this.razgovor.prikazi(this.tekstovi.tocke.suvenir.poslije);
   }
 
-  /** Mama zove jednom u svakom mjestu i uvijek pita isto. */
+  /** Prvi trag prema Varaždinu; tko nema knjigu bajki, dobije samo točno vrijeme. */
+  private async pozdraviSat(): Promise<void> {
+    const { bezKnjige, pozdravi, stoji } = varazdin.sat;
+    const redni = pozdrava();
+    let tekst = stoji;
+    if (!imaKnjigu()) tekst = bezKnjige;
+    else if (!ima('sat-3')) {
+      zapamti((['sat-1', 'sat-2', 'sat-3'] as const)[redni]!);
+      tekst = pozdravi[redni]!;
+    }
+    await this.razgovor.prikazi([{ tko: null, tekst, ...(redni === 2 && imaKnjigu() && { zvuk: 'mobitel' as const }) }]);
+  }
+
+  /** Mama zove jednom u svakom mjestu i uvijek pita isto, osim ako po kiši već zna odgovor. */
   private async mamaZove(): Promise<void> {
     igra.zabiljezi(this.ime, 'mama');
     sviraj('mobitel');
@@ -441,8 +484,9 @@ export class Mjesto extends Phaser.Scene {
       return;
     }
     igra.javioSeMami(this.ime);
-    const odgovor = this.tekstovi.mama![igra.sada.kulen === 100 ? 'citav' : 'nacet'];
-    await this.razgovor.prikazi([pitanje, ...odgovor]);
+    const mama = this.tekstovi.mama!;
+    const odgovor = mama[igra.sada.kulen === 100 ? 'citav' : 'nacet'];
+    await this.razgovor.prikazi([mama.pitanje ?? pitanje, ...odgovor]);
     await this.obavi(ucinak('mama'));
   }
 
@@ -498,6 +542,7 @@ export class Mjesto extends Phaser.Scene {
     this.dostava = vozilo;
     await cekaj(this, 700);
     await this.razgovor.prikazi(this.tekstovi.uvod);
+    if (this.ime === PORUKA_O_ROKU[0]) igra.zabiljezi(...PORUKA_O_ROKU);
     this.tweens.add({
       targets: vozilo,
       x: x + SIRINA * 1.5,
@@ -514,11 +559,11 @@ export class Mjesto extends Phaser.Scene {
   private async busOdlazi(bus: Phaser.GameObjects.Sprite): Promise<void> {
     igra.zabiljezi(this.ime, 'bus');
     this.bus = undefined;
-    const { prolazi } = this.mjesto.busCeka!;
+    const { prolazi, ulijevo } = this.mjesto.busCeka!;
     if (prolazi) bus.x = this.cameras.main.scrollX - bus.width;
     this.tweens.add({
       targets: bus.play('bus-mase'),
-      x: bus.x + SIRINA * 1.5,
+      x: bus.x + SIRINA * (ulijevo ? -2 : 1.5),
       duration: prolazi ? 5200 : 3800,
       ease: prolazi ? 'Linear' : 'Quad.easeIn',
       onComplete: () => bus.destroy(),

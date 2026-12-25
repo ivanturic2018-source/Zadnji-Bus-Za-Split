@@ -3,6 +3,7 @@ import { napisi, VISINA_REDA } from '../grafika/font';
 import { OSNOVNE, SVJETLO } from '../grafika/palete';
 import karta from '../podaci/karta.json';
 import miniigre from '../podaci/miniigre.json';
+import varazdin from '../podaci/varazdin.json';
 import podaci from '../podaci/zavrseci.json';
 import { ponudi } from '../sucelje/ponudi';
 import { RutaNaKarti } from '../sucelje/RutaNaKarti';
@@ -15,8 +16,9 @@ import { podaciMjesta, type ImeMjesta } from '../sustavi/mjesto';
 import { opisOdluke, tekstoviMjesta } from '../sustavi/razgovori';
 import { obrisiIgru } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
+import { ima } from '../sustavi/tajna';
 import { danISat } from '../sustavi/vrijeme';
-import { odaberiZavrsetak } from '../sustavi/zavrsetak';
+import { MAMINIH_POZIVA, odaberiZavrsetak } from '../sustavi/zavrsetak';
 import { glazbaMjesta } from '../sustavi/zvuk';
 
 const { spica } = podaci;
@@ -77,6 +79,11 @@ export class Spica extends Phaser.Scene {
     await this.pokaziKartu();
     await this.tama.zatamni();
     this.children.removeAll(true);
+    if (ima('gotovo')) {
+      await this.pokaziSliku();
+      await this.tama.zatamni();
+      this.children.removeAll(true);
+    }
     await this.pokaziPopis();
     // Put je gotov, pa se više nema što nastaviti.
     obrisiIgru();
@@ -138,6 +145,18 @@ export class Spica extends Phaser.Scene {
       .join('\n');
   }
 
+  /** Barokna slika iz varaždinskog muzeja; stručnjaci još raspravljaju o crvenom predmetu. */
+  private async pokaziSliku(): Promise<void> {
+    this.add.rectangle(0, 0, SIRINA, VISINA, 0x4a2a34).setOrigin(0);
+    for (let x = 0; x < SIRINA; x += 20) this.add.rectangle(x, 0, 10, VISINA, 0x53303a).setOrigin(0);
+    this.add.image(SIRINA / 2, 78, 'slika-1776');
+    const potpis = napisi(this, SIRINA / 2, 146, varazdin.slika, OSNOVNE.obrub).setOrigin(0.5, 0);
+    this.add.rectangle(SIRINA / 2, 145, potpis.width + 14, 15, 0xe9b84a).setOrigin(0.5, 0).setStrokeStyle(1, 0x2a1a38);
+    this.children.bringToTop(potpis);
+    this.tama = new Zatamnjenje(this, true);
+    await this.pricekaj(5000);
+  }
+
   /* ---------- Popis zasluga ---------- */
 
   /** Bus vozi kroz noć, a popis se diže iza obale prema nebu. */
@@ -167,6 +186,8 @@ export class Spica extends Phaser.Scene {
       odlicno: brojOdlicnih(igra.sada),
       bodovi: izracunajBodove(igra.sada).ukupno,
       najvise: NAJVISE_BODOVA,
+      mjesta: karta.ruta.length,
+      poziva: MAMINIH_POZIVA,
     };
     const popis = this.add.container(SIRINA / 2, 124);
     let y = 0;

@@ -4,5 +4,7 @@
   "zavrseci": "Završeci: {broj} od {ukupno}",
   "natrag": { "natpis": "Natrag", "naslov": "Natrag u izbornik", "tekst": "Sve što je u vitrini ostaje i nakon nove igre. Mama ništa ne baca." },
   "praznaPolica": { "naslov": "Prazna polica: {mjesto}", "tekst": "Mama je već stavila milje. Idući put pogledaj svjetluca li što po rubovima mjesta." },
+  "stranica": { "mjesto": "slavonski-brod", "tekst": "Podcrtana stranica: \"Kad noću dođeš na Trg, tri puta pozdravi sat. Zlatni tramvaj ne staje onima koji se samo žure.\"" },
+  "skriveno": { "naslov": "??? Skriveno mjesto", "tekst": "Na ovoj polici stoji prazan milje. Mama tvrdi da ga nije ona stavila. Možda o tome piše u kakvoj knjizi." },
   "prazanOkvir": { "naslov": "Prazan okvir" }
 }

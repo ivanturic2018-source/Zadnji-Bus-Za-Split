@@ -4,7 +4,7 @@
       "id": "legenda",
       "naziv": "Legenda",
       "trag": "Tajni završetak. Mama zna kako se do njega dolazi, ali čeka da joj se javiš.",
-      "uvjet": { "naVrijeme": true, "kulen": 80, "suvenira": 9, "mamaPoziva": 8 },
+      "uvjet": { "naVrijeme": true, "kulen": 80, "suvenira": 10, "mamaPoziva": 9 },
       "pozornica": {
         "svjetlo": "zlatno",
         "slojevi": ["nebo-zlatno", "more-daleko", "split-sredina", "split-tlo"],
@@ -239,7 +239,7 @@
   ],
   "mama": {
     "propustenihOd": 3,
-    "redak": { "tko": "mama", "tekst": "I još nešto. Zvala sam osam puta, a ti si propustio {broj}. Sve sam zapisala. S datumima." }
+    "redak": { "tko": "mama", "tekst": "I još nešto. Zvala sam devet puta, a ti si propustio {broj}. Sve sam zapisala. S datumima." }
   },
   "kartica": { "naslov": "Završetak: {naziv}", "gumb": "Dalje" },
   "obrat": {
@@ -290,11 +290,11 @@
       { "naslov": "Zadnji bus za Split", "redci": ["Završetak: {zavrsetak}"] },
       {
         "naslov": "Matin put",
-        "redci": ["Stigao: {stigao}", "Kulena ostalo: {kulen} %", "Suvenira: {suveniri} od 9", "Javio se mami: {mama} od 8", "Mini igara odlično: {odlicno} od 9", "Bodova: {bodovi} od {najvise}"]
+        "redci": ["Stigao: {stigao}", "Kulena ostalo: {kulen} %", "Suvenira: {suveniri} od {mjesta}", "Javio se mami: {mama} od {poziva}", "Mini igara odlično: {odlicno} od {mjesta}", "Bodova: {bodovi} od {najvise}"]
       },
       {
         "naslov": "Vozili su",
-        "redci": ["Djed Marijan, koji leti", "Dario, koji priča", "Kamiondžija Đuro i Branka", "Štef i folklorno društvo", "Pčelar Joso i 40 000 putnica", "Teta Manda, jednom rukom", "Klaus i Helga, domaći", "Barba Šime, bez hridi Jure"]
+        "redci": ["Djed Marijan, koji leti", "Dario, koji priča", "Kamiondžija Đuro i Branka", "Štef i folklorno društvo", "Pčelar Joso i 40 000 putnica", "Nona Nevija, bez kočnice", "Teta Manda, jednom rukom", "Klaus i Helga, domaći", "Barba Šime, bez hridi Jure"]
       },
       { "naslov": "Vozio je, ali ne nas", "redci": ["Stipe"] },
       { "naslov": "Bez ijedne rečenice", "redci": ["Pijetao Jozo"] },

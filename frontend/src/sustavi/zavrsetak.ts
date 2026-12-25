@@ -41,7 +41,7 @@ export interface Zavrsetak {
 
 export const zavrseci = podaci.zavrseci as Zavrsetak[];
 /** Mama zove u svakom mjestu osim u Splitu. */
-export const MAMINIH_POZIVA = 8;
+export const MAMINIH_POZIVA = 9;
 
 type Ishod = Pick<Stanje, 'minute' | 'kulen' | 'suveniri' | 'mamaPozivi'>;
 

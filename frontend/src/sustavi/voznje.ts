@@ -5,7 +5,9 @@ import type { ImeMjesta } from './mjesto';
 import type { Ucinak } from './pravila';
 import type { Redak } from './razgovori';
 
-export type DogadajVoznje = 'bicikl' | 'puz' | 'bus' | 'lubenica' | 'pcela' | 'kapa' | 'hrid';
+export type DogadajVoznje = 'bicikl' | 'puz' | 'bus' | 'lubenica' | 'pcela' | 'kapa' | 'hrid' | PosebanDogadaj;
+/** Ne pretječe nitko, nego se mijenja vrijeme, vozilo ili krajolik. */
+export type PosebanDogadaj = 'kraj-kise' | 'prikolica' | 'brda';
 
 export interface Voznja {
   do: ImeMjesta;
@@ -15,7 +17,9 @@ export interface Voznja {
   /** Koliko brzo prolazi krajolik, u pikselima u sekundi. */
   brzina: number;
   /** Što se vidi uz cestu; bez toga slavonska polja. */
-  krajolik?: 'slavonija' | 'brezuljci' | 'lika' | 'velebit' | 'dalmacija' | 'more';
+  krajolik?: 'slavonija' | 'brezuljci' | 'lika' | 'velebit' | 'dalmacija' | 'more' | 'kvarner';
+  /** Kreće po kiši; prestane na događaj "kraj-kise". */
+  kisa?: boolean;
   /** Razgovor po dijelovima; svaki može početi nečim što se vidi na cesti. */
   dijelovi: { dogadaj?: DogadajVoznje; redci: Redak[] }[];
   pitanje: string;

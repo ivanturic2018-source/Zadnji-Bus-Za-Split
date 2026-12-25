@@ -3,9 +3,11 @@ import pravila from '../podaci/pravila.json';
 import type { ImeMjesta } from './mjesto';
 import { obrisi, procitaj, zapisi } from './pohrana';
 import type { Stanje } from './pravila';
+import { PORUKA_O_ROKU } from './vrijeme';
 
 /** Mijenja se kad spremljene igre prestanu biti čitljive novoj verziji. */
 const VERZIJA = 1;
+const PORUKA = PORUKA_O_ROKU.join('/');
 const KLJUC = 'igra';
 
 const MJESTA = karta.ruta.map((m) => m.mjesto);
@@ -51,6 +53,12 @@ function jeStanje(x: unknown): boolean {
   );
 }
 
+/** Tko je igru spremio iza Rijeke prije nego što je ona postojala, nije mogao dobiti Aninu poruku. */
+function dopuniRok(mjesto: string, stanje: Stanje): Stanje {
+  if (MJESTA.indexOf(mjesto) <= MJESTA.indexOf('rijeka') || stanje.obavljeno.includes(PORUKA)) return stanje;
+  return { ...stanje, obavljeno: [...stanje.obavljeno, PORUKA] };
+}
+
 /** Provjerava zapis iz pohrane, da oštećena igra nikad ne dođe do scena. */
 export function provjeriZapis(zapis: unknown): Zapis {
   if (zapis === undefined) return { vrsta: 'nema' };
@@ -65,7 +73,7 @@ export function provjeriZapis(zapis: unknown): Zapis {
     return { vrsta: 'ostecena' };
   }
   const { mjesto, gotovaMiniIgra, x, stanje } = zapis;
-  return { vrsta: 'igra', mjesto, gotovaMiniIgra, ...(x !== undefined && { x }), stanje: stanje as Stanje };
+  return { vrsta: 'igra', mjesto, gotovaMiniIgra, ...(x !== undefined && { x }), stanje: dopuniRok(mjesto, stanje as Stanje) };
 }
 
 export function ucitajIgru(): Zapis {

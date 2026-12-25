@@ -17,6 +17,7 @@ export const NEBA = {
   noc: ['#1c1a4c', '#25246a', '#343087', '#4a3d9e', '#6a51b0', '#8b6bbd'],
   zora: ['#5f78cc', '#8c93dd', '#c0a5e0', '#f3b3c6', '#ffcaa6', '#ffe6b0'],
   dan: ['#3f9be8', '#5db4f3', '#83ccf8', '#aee0fa', '#d8f2fb'],
+  kisa: ['#76839c', '#8490a8', '#929eb4', '#a3aec0', '#b4bfcc'],
   zlatno: ['#5a9fd4', '#86b9d8', '#b9d0cc', '#ecd9a8', '#ffd583', '#ffc25e'],
 } as const;
 
@@ -27,6 +28,7 @@ export const SVJETLO = {
   zora: 0xffe2e8,
   dan: 0xffffff,
   zlatno: 0xffe9c2,
+  kisa: 0xe4eaf4,
 } as const;
 
 /** Slavonija u zalasku: zlatna i zelena. */

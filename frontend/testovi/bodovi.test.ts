@@ -5,7 +5,7 @@ import type { Ocjena } from '../src/sustavi/pravila';
 
 const mjesta = karta.ruta.map((m) => m.mjesto);
 
-function ishod({ minute = 1380, kulen = 0, suvenira = 0, poziva = 0, odlicnih = 0 }) {
+function ishod({ minute = 1500, kulen = 0, suvenira = 0, poziva = 0, odlicnih = 0 }) {
   const miniIgre: Record<string, Ocjena> = Object.fromEntries(
     mjesta.map((mjesto, i) => [mjesto, i < odlicnih ? 'odlicno' : i % 2 ? 'prolaz' : 'lose']),
   );
@@ -13,24 +13,24 @@ function ishod({ minute = 1380, kulen = 0, suvenira = 0, poziva = 0, odlicnih = 
 }
 
 describe('bodovi', () => {
-  it('najviše ih je 2700', () => {
-    const bodovi = izracunajBodove(ishod({ minute: 1050, kulen: 100, suvenira: 9, poziva: 8, odlicnih: 9 }));
-    expect(bodovi).toEqual({ kulen: 1000, vrijeme: 600, suveniri: 450, mamaPozivi: 200, miniIgre: 450, ukupno: 2700 });
-    expect(NAJVISE_BODOVA).toBe(2700);
+  it('najviše ih je 2825', () => {
+    const bodovi = izracunajBodove(ishod({ minute: 1130, kulen: 100, suvenira: 10, poziva: 9, odlicnih: 10 }));
+    expect(bodovi).toEqual({ kulen: 1000, vrijeme: 600, suveniri: 500, mamaPozivi: 225, miniIgre: 500, ukupno: 2825 });
+    expect(NAJVISE_BODOVA).toBe(2825);
   });
 
   it('primjer iz dokumenta: 1290 minuta, 78 %, 7 suvenira, 5 javljanja, 4 odlične igre', () => {
     const bodovi = izracunajBodove(ishod({ minute: 1290, kulen: 78, suvenira: 7, poziva: 5, odlicnih: 4 }));
-    expect(bodovi.ukupno).toBe(780 + 180 + 350 + 125 + 200);
+    expect(bodovi.ukupno).toBe(780 + 420 + 350 + 125 + 200);
   });
 
   it.each([
     [1000, 600],
-    [1080, 600],
-    [1081, 598],
-    [1379, 2],
-    [1380, 0],
-    [1381, 0],
+    [1200, 600],
+    [1201, 598],
+    [1499, 2],
+    [1500, 0],
+    [1501, 0],
     [9999, 0],
   ])('dolazak nakon %i minuta vrijedi %i bodova', (minute, vrijeme) => {
     expect(izracunajBodove(ishod({ minute })).vrijeme).toBe(vrijeme);

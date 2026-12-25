@@ -4,6 +4,7 @@ import opcenito from '../podaci/razgovori/opcenito.json';
 import gospic from '../podaci/razgovori/gospic.json';
 import karlovac from '../podaci/razgovori/karlovac.json';
 import osijek from '../podaci/razgovori/osijek.json';
+import rijeka from '../podaci/razgovori/rijeka.json';
 import sibenik from '../podaci/razgovori/sibenik.json';
 import split from '../podaci/razgovori/split.json';
 import zadar from '../podaci/razgovori/zadar.json';
@@ -30,6 +31,8 @@ export interface Redak {
   naslov?: string;
   /** Čuje se čim se rečenica pojavi, npr. kad Jozo kukurikne. */
   zvuk?: Zvuk;
+  /** Čuje se samo ako je ovo među obavljenim stvarima, npr. "tajna/glavni-grad". */
+  ako?: string;
 }
 
 interface Opcija {
@@ -74,7 +77,7 @@ export interface TekstoviMjesta {
   /** Kad bus koji čeka ode Mati pred nosom. */
   bus?: Redak[];
   /** Matin odgovor mami, ovisno o tome je li kulen još čitav. */
-  mama?: Record<'citav' | 'nacet', Redak[]>;
+  mama?: Record<'citav' | 'nacet', Redak[]> & { /** Umjesto uobičajenog maminog pitanja. */ pitanje?: Redak };
   tocke: { hrana: Usputno; posao: Usputno; suvenir: { uputa: string; poslije: Redak[] } };
   /** `scena` se odigra nakon što igrač potvrdi polazak. */
   polazak: { zaglavlje: string; kreni: string; scena: Redak[] };
@@ -89,7 +92,7 @@ export const opciTekstovi = opcenito as {
   polazak: { ostani: string };
 };
 
-const mjesta = { vukovar, osijek, 'slavonski-brod': brod, zagreb, karlovac, gospic, zadar, sibenik, split } as Record<
+const mjesta = { vukovar, osijek, 'slavonski-brod': brod, zagreb, karlovac, rijeka, gospic, zadar, sibenik, split } as Record<
   ImeMjesta,
   TekstoviMjesta
 >;

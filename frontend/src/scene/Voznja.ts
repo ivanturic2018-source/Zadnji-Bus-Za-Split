@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { napraviVozilo } from '../grafika/napraviVozilo';
+import { Motor } from '../grafika/Motor';
 import type { Vozilo, VrstaVozila } from '../grafika/Vozilo';
+import { Kisa } from '../sucelje/Kisa';
 import { OkvirRazgovora } from '../sucelje/OkvirRazgovora';
 import { ponudi } from '../sucelje/ponudi';
 import { PRIKAZ_RAZLIKE, TrakaStanja } from '../sucelje/TrakaStanja';
@@ -13,13 +15,14 @@ import { igra } from '../sustavi/stanje';
 import {
   voznjaIz,
   type DogadajVoznje,
+  type PosebanDogadaj,
   type PocetakVoznje,
   type Voznja as PodaciVoznje,
 } from '../sustavi/voznje';
 
 /** Tko pretječe: trajanje prolaska i dio puta nakon kojeg ga netko komentira. */
 const PROLAZNICI: Record<
-  DogadajVoznje,
+  Exclude<DogadajVoznje, PosebanDogadaj>,
   {
     trajanje: number;
     komentar: number;
@@ -46,6 +49,7 @@ const DALJINA: Record<NonNullable<PodaciVoznje['krajolik']>, string> = {
   velebit: 'velebit-daleko',
   dalmacija: 'more-daleko',
   more: 'more-daleko',
+  kvarner: 'kvarner-daleko',
 };
 /** Donji lijevi kut vozila, tako da svako stoji otprilike na sredini ekrana. */
 const MJESTO_VOZILA: Record<VrstaVozila, { x: number; y: number }> = {
@@ -57,6 +61,7 @@ const MJESTO_VOZILA: Record<VrstaVozila, { x: number; y: number }> = {
   terenac: { x: 114, y: 169 },
   kamper: { x: 98, y: 169 },
   brod: { x: 92, y: 176 },
+  motor: { x: 106, y: 170 },
 };
 /** Pretječu bliže kameri, da ih vozilo ne sakrije. */
 const TRAKA_ZA_PRETJECANJE = 178;
@@ -69,6 +74,7 @@ export class Voznja extends Phaser.Scene {
   private razgovor!: OkvirRazgovora;
   private tama!: Zatamnjenje;
   private brzina = 0;
+  private kisa?: Kisa;
 
   constructor() {
     super('Voznja');
@@ -79,11 +85,8 @@ export class Voznja extends Phaser.Scene {
     this.brzina = voznja.brzina;
     this.kontrole = new Kontrole(this);
     const krajolik = voznja.krajolik ?? 'slavonija';
-    this.krajolik = new Krajolik(this, igra.sada.minute, [
-      { slika: DALJINA[krajolik], brzina: 0.15 },
-      { slika: `${krajolik}-sredina`, brzina: 0.45 },
-      { slika: krajolik === 'more' ? 'more-valovi' : 'cesta', brzina: 1 },
-    ]);
+    this.krajolik = this.slozi(krajolik, voznja.kisa);
+    this.kisa = voznja.kisa ? new Kisa(this, 200, 176) : undefined;
     const { x, y } = MJESTO_VOZILA[voznja.vozilo];
     this.vozilo = napraviVozilo(this, voznja.vozilo, x, y, this.krajolik.svjetlo).setDepth(170);
     this.razgovor = new OkvirRazgovora(this, (tko) => this.vozilo.gdje(tko));
@@ -97,6 +100,7 @@ export class Voznja extends Phaser.Scene {
     const dt = Math.min(delta, 50) / 1000;
     this.krajolik.pomakni(this.brzina * dt);
     this.vozilo.osvjezi(dt);
+    this.kisa?.osvjezi(dt);
     this.razgovor.osvjezi(dt * 1000);
     if (this.kontrole.radnja()) this.razgovor.dalje();
   }
@@ -104,8 +108,9 @@ export class Voznja extends Phaser.Scene {
   private async vozi(voznja: PodaciVoznje): Promise<void> {
     await cekaj(this, 900);
     for (const { dogadaj, redci } of voznja.dijelovi) {
-      if (dogadaj) await this.pretekni(dogadaj);
+      const kasnije = dogadaj && (await this.dogodi(dogadaj));
       await this.razgovor.prikazi(redci);
+      kasnije?.();
     }
 
     const odabir = await ponudi(this, this.kontrole, {
@@ -126,8 +131,50 @@ export class Voznja extends Phaser.Scene {
     this.scene.start('Mjesto', { ime: voznja.do });
   }
 
+  private slozi(krajolik: NonNullable<PodaciVoznje['krajolik']>, kisa = false): Krajolik {
+    const slojevi = [
+      { slika: DALJINA[krajolik], brzina: 0.15 },
+      { slika: `${krajolik}-sredina`, brzina: 0.45 },
+      { slika: krajolik === 'more' ? 'more-valovi' : 'cesta', brzina: 1 },
+    ];
+    return new Krajolik(this, igra.sada.minute, slojevi, kisa ? 'rijeka' : undefined);
+  }
+
+  /** Vraća ono što se treba dogoditi nakon razgovora, ako takvo što postoji. */
+  private async dogodi(sto: DogadajVoznje): Promise<(() => void) | void> {
+    if (sto === 'kraj-kise') return this.zavrsiKisu();
+    if (sto === 'brda') {
+      this.krajolik = this.slozi('lika').zamijeni(this.krajolik, 1800);
+      await cekaj(this, 1500);
+      return;
+    }
+    if (sto === 'prikolica') {
+      const motor = this.vozilo as Motor;
+      await motor.prestigni(true);
+      return () => void motor.prestigni(false);
+    }
+    await this.pretekni(sto);
+  }
+
+  /** Tabla na izlazu iz grada prođe ekranom, a iza nje kiše više nema. */
+  private async zavrsiKisu(): Promise<void> {
+    const tabla = this.add.image(SIRINA + 24, 152, 'tabla-rijeka').setOrigin(0.5, 1).setDepth(1).setTint(this.krajolik.svjetlo);
+    this.krajolik = this.slozi('kvarner').zamijeni(this.krajolik, 2600);
+    this.tweens.add({
+      targets: tabla,
+      x: -50,
+      duration: 3000,
+      onUpdate: () => (this.kisa!.granica = tabla.x),
+      onComplete: () => {
+        tabla.destroy();
+        this.kisa!.granica = -100;
+      },
+    });
+    await cekaj(this, 2300);
+  }
+
   /** Netko pretekne vozilo; razgovor se nastavlja kad je već dobro vidljiv. */
-  private async pretekni(tko: DogadajVoznje): Promise<void> {
+  private async pretekni(tko: Exclude<DogadajVoznje, PosebanDogadaj>): Promise<void> {
     const { trajanje, komentar, animacija, y = TRAKA_ZA_PRETJECANJE, ostaje } = PROLAZNICI[tko];
     const slika = this.add
       .sprite(0, y, tko)

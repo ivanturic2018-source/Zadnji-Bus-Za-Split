@@ -5,10 +5,15 @@ export type Kraj = keyof typeof krajevi;
 /** Mini igre s vlastitom, napetijom melodijom; u "Orguljama" se melodija pamti, pa glazbe nema. */
 export type Zadatak = keyof typeof zadaci;
 /** Zadatak se zove kao njegova mini igra, a kraj kao na karti; imena se ne smiju poklopiti. */
-export type ImeMelodije = Kraj | Zadatak;
+export type ImeMelodije = Kraj | Zadatak | 'varazdin';
 
-const podaci = { ...krajevi, ...zadaci };
-export type Glazbalo = 'tamburica' | 'klarinet' | 'frula' | 'mandolina' | 'bas' | 'pratnja' | Udaraljka;
+const podaci = {
+  ...krajevi,
+  ...zadaci,
+  // Zagreb iz 1776: ista melodija, samo na čembalu.
+  varazdin: { ...krajevi.zagreb, glazbalo: 'cembalo', jacina: 1.75, njihaj: 0 },
+};
+export type Glazbalo = 'tamburica' | 'klarinet' | 'frula' | 'mandolina' | 'cembalo' | 'bas' | 'pratnja' | Udaraljka;
 export type Udaraljka = 'bubanj' | 'dobos' | 'cinela';
 
 /** Jedna nota na vremenskoj crti, u sekundama od početka melodije. */

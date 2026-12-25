@@ -48,6 +48,12 @@ export function ucinak(radnja: Radnja): Ucinak {
   return pravila.radnje[radnja];
 }
 
+/** Od dva rezultata iste mini igre vrijedi bolji. */
+export function boljaOcjena(a: Ocjena, b: Ocjena): Ocjena {
+  const poredak: Ocjena[] = ['odlicno', 'prolaz', 'lose'];
+  return poredak.indexOf(a) <= poredak.indexOf(b) ? a : b;
+}
+
 export function ucinakOcjene(ocjena: Ocjena): Ucinak {
   return pravila.miniIgre[ocjena];
 }

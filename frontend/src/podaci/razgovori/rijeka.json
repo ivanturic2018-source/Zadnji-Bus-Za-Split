@@ -1,0 +1,160 @@
+{
+  "uvod": [
+    { "tko": "joso", "tekst": "Rijeka. Ja ću na tržnicu, prodavat med. Polako." },
+    { "tko": "mate", "tekst": "A gdje je more? Prvi put sam na ovoj strani, a ne vidim ni vlastite cipele." },
+    { "tko": "joso", "tekst": "Tu je. Magla ga čuva. Marta te pozdravlja, a ti pozdravi Gospić." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je sat i pol sjedio među pčelama. Nijedna mu se nije usudila prići. Kiša se usudila.)" },
+    { "tko": null, "zvuk": "mobitel", "slika": "portret-ana", "naslov": "Poruka od Ane", "tekst": "\"Svadba je u 19:00. Don Ivo je otišao na ribe.\"" },
+    { "tko": "mate", "tekst": "Dva sata više! Don Ivo, neka ti danas svaka zagrize." }
+  ],
+  "bus": [
+    { "tko": "mate", "tekst": "Bus za Split! Usred Korza?!" },
+    { "tko": "stipe", "tekst": "Ovo je prečac!" },
+    { "tko": "mate", "tekst": "Ali Split je na drugu stranu!" },
+    { "tko": null, "tekst": "Bus je otišao unatrag, prema Sloveniji. Stipe je mahao dok ga nije progutala magla." }
+  ],
+  "mama": {
+    "pitanje": { "tko": "mama", "tekst": "Di si?" },
+    "citav": [
+      { "tko": "mate", "tekst": "Tu sam, blizu." },
+      { "tko": "mama", "tekst": "Čujem kišu. Ti si u Rijeci." },
+      { "tko": "mate", "tekst": "..." },
+      { "tko": "mama", "tekst": "Jesi jeo?" }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "Tu sam, blizu." },
+      { "tko": "mama", "tekst": "Čujem kišu. Ti si u Rijeci. I čujem da je kulen lakši." },
+      { "tko": "mate", "tekst": "..." },
+      { "tko": "mama", "tekst": "Jesi jeo? Osim kulena?" }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi pržene girice",
+      "prizor": "Girice u škartocu, ravno s tave.\nKiša je dodala vode, more je dodalo sol.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Drži zvona zvončarima",
+      "prizor": "Ne smiješ se pomaknuti, a kihne ti se.\nDevet minuta borbe. Nos je izgubio, zvona nisu.",
+      "poslije": [
+        { "tko": "zvoncar", "tekst": "Ni jedan zvuk! Evo deset eura za kavu koju smo mi popili." },
+        { "tko": "mate", "tekst": "A... a... apćiha!" },
+        { "tko": null, "tekst": "Zazvonilo je cijelo Korzo. Netko je na prozoru zapljeskao." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto blista ispod kontejnera",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-rijeka",
+          "naslov": "Suvenir: malo zvončarsko zvono",
+          "tekst": "Tjera zimu, zle duhove i susjede. Protiv kiše ne pomaže, jer je u Rijeci službeno nema."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Ideš na dizalicu? Brod za Singapur uskoro isplovljava.",
+    "kreni": "Popni se u kabinu",
+    "scena": [
+      { "tko": "berto", "tekst": "Lijevo je lijevo, dolje je dolje. Ako potegneš naglo, teret zapleše." },
+      { "tko": "mate", "tekst": "A ako padne?" },
+      { "tko": "berto", "tekst": "Onda ga gledamo. S visine." }
+    ]
+  },
+  "likovi": {
+    "silvano": {
+      "uputa": "Razgovaraj s meteorologom Silvanom",
+      "prvi": [
+        { "tko": "mate", "tekst": "Pada kiša." },
+        { "tko": "silvano", "tekst": "Ne pada. Samo je malo vlažno." },
+        { "tko": null, "tekst": "Voda mu je do koljena." },
+        { "tko": "silvano", "tekst": "Trideset godina mjerim. U Rijeci kiša nije pala nijednom. Dvaput je bila blizu." },
+        { "tko": "mate", "tekst": "Tražim prijevoz preko Gospića." },
+        { "tko": "silvano", "tekst": "Nona Nevija, dolje u luci. Vozi brzo, pa je ne stigne ni ova vlaga." }
+      ],
+      "poslije": [
+        { "tko": "silvano", "tekst": "Prognoza za danas: suho. Dodaj mi čizmu, otplivala je." }
+      ]
+    },
+    "zvoncar": {
+      "uputa": "Razgovaraj sa zvončarima",
+      "prvi": [
+        { "tko": "zvoncar", "tekst": "Karneval je tek u veljači." },
+        { "tko": "mate", "tekst": "Pa zašto vježbate sad?" },
+        { "tko": null, "zvuk": "novac", "tekst": "(Zvončar zazvoni.)" },
+        { "tko": "mate", "tekst": "To je bio odgovor?" },
+        { "tko": "zvoncar", "tekst": "To je bio dugi odgovor. Kratki je glasniji." }
+      ],
+      "poslije": [
+        { "tko": "zvoncar", "tekst": "Do veljače ima još dvjesto dana. Kasnimo s probama." }
+      ]
+    },
+    "berto": {
+      "uputa": "Dozovi dizaličara Bertu",
+      "prvi": [
+        { "tko": "mate", "tekst": "Jel ovo more?" },
+        { "tko": "berto", "tekst": "Je. Danas ga ne pokazujemo." },
+        { "tko": "mate", "tekst": "Možete li sići, da ne vičem?" },
+        { "tko": "berto", "tekst": "Mogao bih. Ali odavde sam u pravu. Dolje sam samo Berto." },
+        { "tko": "berto", "tekst": "Nešto lijepo miriše čak do kabine. Ja za marendu imam jabuku. Eto, da znaš." }
+      ],
+      "poslije": [
+        { "tko": "berto", "tekst": "Vidim te. Vidim i što ćeš tek napraviti." }
+      ]
+    },
+    "nevija": {
+      "uputa": "Razgovaraj s nonom Nevijom",
+      "prvi": [
+        { "tko": "nevija", "tekst": "Znaš vozit motor?" },
+        { "tko": "mate", "tekst": "Ne znam." },
+        { "tko": "nevija", "tekst": "Dobro. Ni ja." },
+        { "tko": "mate", "tekst": "Kažu da vozite preko Gospića. Imate li mjesta?" },
+        { "tko": "nevija", "tekst": "U prikolici. Samo što su mi je zabunom ukrcali na brod za Singapur. Isplovljava čim popiju kavu." },
+        { "tko": "nevija", "tekst": "Treba je skinit dizalicom. Berto neće sić, a ja ne znam stat dovoljno dugo da se dogovorimo." }
+      ],
+      "podsjetnik": [
+        { "tko": "nevija", "tekst": "Još je na brodu. Mašem joj, ali ona se pravi fina. Vidila je kartu za Singapur." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Kulen Berti za marendu",
+          "prizor": "Berto je spustio košaru na užetu.\nKulen je otišao gore, ključ kabine došao dolje.",
+          "poslije": [
+            { "tko": "berto", "tekst": "Ovo je marenda! Dizalica je tvoja. Ja ću gledat. S visine." },
+            { "tko": "nevija", "tekst": "Reci kad si spreman. Ja motor ne gasim, ne znam kako." }
+          ]
+        },
+        "B": {
+          "natpis": "Iskrcaj vreće kave",
+          "prizor": "Četrdeset vreća kave iz skladišta.\nMate je zaspao na prvoj, probudila ga je druga.",
+          "poslije": [
+            { "tko": "berto", "tekst": "Preko reda te puštam. Takve ruke dizalica voli." },
+            { "tko": "nevija", "tekst": "Mirišeš ko kafić. Reci kad si spreman." }
+          ]
+        },
+        "C": {
+          "natpis": "Plati lučku pristojbu",
+          "prizor": "Osam eura, tri pečata i jedan formular:\n\"Lučka pristojba za sentimentalni teret\".",
+          "poslije": [
+            { "tko": "berto", "tekst": "Sve po propisu. Pod \"vrsta tereta\" si napisao \"nona se rasplakala\"." },
+            { "tko": "nevija", "tekst": "Nisam plakala, to je ova vlaga. Reci kad si spreman." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "nevija", "tekst": "Misli brzo. Singapur je daleko, a rezervni ključ je u prikolici." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "nevija", "tekst": "Mornari su popili kavu. Sad ližu žličice. Imamo malo vremena." }
+      ],
+      "obavijest": "Dizalica te čeka.\nJavi se noni Neviji kad si spreman."
+    }
+  }
+}

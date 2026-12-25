@@ -2,6 +2,7 @@
   "pocetak": { "minute": 0, "novac": 20, "energija": 100, "kulen": 100 },
   "polazakMinuta": 1080,
   "rok": 1380,
+  "noviRok": 1500,
   "dani": ["pet", "sub", "ned", "pon", "uto", "sri", "čet"],
   "dobaDana": [
     { "od": 0, "doba": "noc" },
@@ -10,6 +11,7 @@
     { "od": 1080, "doba": "zalazak" },
     { "od": 1260, "doba": "noc" }
   ],
+  "kisa": { "umjesto": ["zora", "dan", "zalazak"], "mjesta": ["rijeka"] },
   "zlatnoPopodne": { "od": 720, "mjesta": ["split"] },
   "hodanje": { "hod": 62, "trk": 118 },
   "san": { "minute": 180, "energija": 40 },
@@ -36,6 +38,6 @@
     "suvenir": 50,
     "mamaPoziv": 25,
     "odlicnaMiniIgra": 50,
-    "najvise": 2700
+    "najvise": 2825
   }
 }

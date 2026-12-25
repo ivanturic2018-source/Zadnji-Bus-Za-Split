@@ -54,7 +54,7 @@ describe('ljestvica na internetu', () => {
     expect(await (await zovi('/zdravlje')).json()).toEqual({ ok: true });
     const odgovor = await posalji({ ...primjer, put, bodovi: 999999 });
     expect(odgovor.status).toBe(201);
-    expect(await odgovor.json()).toEqual({ bodovi: 780 + 180 + 50 + 25 + 50, mjesto: 1 });
+    expect(await odgovor.json()).toEqual({ bodovi: 780 + 420 + 50 + 25 + 50, mjesto: 1 });
     expect(await (await posalji({ ...primjer, nadimak: 'Bolji', kulen: 100 })).json()).toMatchObject({ mjesto: 1 });
     const popis = (await (await zovi('/rezultati?koliko=100')).json()) as object[];
     expect(popis).toMatchObject([{ mjesto: 1, nadimak: 'Bolji' }, { mjesto: 2, nadimak: 'Mate', put, uneseno: expect.any(String) }]);

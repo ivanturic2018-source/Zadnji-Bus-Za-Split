@@ -1,9 +1,9 @@
 {
   "uvod": [
-    { "tko": "joso", "tekst": "Lika. Dalje ne smijem, pčele ne vole buru. Sad se možeš micati." },
-    { "tko": "mate", "tekst": "Mogu? Ne osjećam noge." },
-    { "tko": "joso", "tekst": "To prođe do nedjelje. Marta te pozdravlja, bila je zadovoljna." },
-    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je dva sata sjedio među pčelama. Nijedna mu se nije usudila prići.)" }
+    { "tko": "nevija", "tekst": "Gospić! Stali smo, a da nisam ni taknula kočnicu. Ovce su na cesti." },
+    { "tko": "mate", "tekst": "Mogu izaći? Ne osjećam noge. Ni ruke. Ni Rijeku." },
+    { "tko": "nevija", "tekst": "To je od brzine. Ja se vraćam, zaboravila sam ugasit štednjak. U utorak." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je skinuo naočale i vratio ih noni. Rukovali su se. Krilom.)" }
   ],
   "mama": {
     "citav": [

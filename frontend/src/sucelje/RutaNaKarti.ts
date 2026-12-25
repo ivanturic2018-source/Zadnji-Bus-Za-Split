@@ -3,6 +3,7 @@ import { napisi } from '../grafika/font';
 import { naKarti } from '../grafika/karta';
 import { OSNOVNE } from '../grafika/palete';
 import podaci from '../podaci/karta.json';
+import { ima } from '../sustavi/tajna';
 
 const boja = (hex: string) => Phaser.Display.Color.HexStringToColor(hex).color;
 
@@ -31,6 +32,20 @@ export class RutaNaKarti {
       this.oznaciGrad(grad, istaknut);
       if (istaknut || i === this.gradovi.length - 1) this.napisiGrad(grad, istaknut);
     });
+    this.oznaciGlavniGrad(podaci.ruta[od]!.mjesto === 'zagreb');
+  }
+
+  /** Zvjezdica stoji na Zagrebu, osim ako je 1776. netko pogasio požar u Varaždinu. */
+  private oznaciGlavniGrad(upravoSeSeli: boolean): void {
+    const zagreb = this.gradovi.find((g) => g.mjesto === 'zagreb')!;
+    const { naziv, lon, lat } = podaci.varazdin;
+    const varazdin = { naziv, natpis: 'desno', ...naKarti(lon, lat) };
+    const seli = ima('glavni-grad');
+    const zvijezda = this.scena.add.image(zagreb.x + 1, zagreb.y + 1, 'zvjezdica').setDepth(2);
+    if (!seli) return;
+    this.napisiGrad(varazdin, true);
+    if (upravoSeSeli) this.scena.tweens.add({ targets: zvijezda, x: varazdin.x, y: varazdin.y, delay: 700, duration: 1100, ease: 'Back.easeInOut' });
+    else zvijezda.setPosition(varazdin.x, varazdin.y);
   }
 
   /** Kulen putuje do zadanog grada. */

@@ -9,29 +9,29 @@ import { provjeriRezultat } from '../src/provjere/rezultat.ts';
 const primjer = { nadimak: 'Mate', minute: 1290, kulen: 78, suveniri: 7, mamaPozivi: 5, odlicneMiniIgre: 4 };
 
 describe('bodovi', () => {
-  it('primjer iz dokumenta vrijedi 1635', () => {
-    expect(izracunajBodove(primjer)).toBe(780 + 180 + 350 + 125 + 200);
+  it('primjer iz dokumenta vrijedi 1875', () => {
+    expect(izracunajBodove(primjer)).toBe(780 + 420 + 350 + 125 + 200);
   });
 
-  it('najviše ih je 2700', () => {
-    const sve = { minute: 1050, kulen: 100, suveniri: 9, mamaPozivi: 8, odlicneMiniIgre: 9 };
-    expect(izracunajBodove(sve)).toBe(2700);
+  it('najviše ih je 2825', () => {
+    const sve = { minute: 1130, kulen: 100, suveniri: 10, mamaPozivi: 9, odlicneMiniIgre: 10 };
+    expect(izracunajBodove(sve)).toBe(2825);
   });
 
   it.each([
-    [1050, 600],
-    [1080, 600],
-    [1081, 598],
-    [1379, 2],
-    [1380, 0],
-    [1381, 0],
+    [1130, 600],
+    [1200, 600],
+    [1201, 598],
+    [1499, 2],
+    [1500, 0],
+    [1501, 0],
     [10000, 0],
   ])('dolazak nakon %i minuta vrijedi %i', (minute, bodovi) => {
     expect(izracunajBodove({ minute, kulen: 0, suveniri: 0, mamaPozivi: 0, odlicneMiniIgre: 0 })).toBe(bodovi);
   });
 
   it('ista su pravila kao u igri', () => {
-    expect(pravilaIgre.rok).toBe(pravila.rok);
+    expect(pravilaIgre.noviRok).toBe(pravila.rok);
     expect(pravilaIgre.bodovi).toMatchObject(pravila.bodovi);
   });
 });
@@ -64,11 +64,11 @@ describe('nadimak', () => {
 
 describe('brojke', () => {
   it.each([
-    ['minute', 1050, 10000],
+    ['minute', 1130, 10000],
     ['kulen', 0, 100],
-    ['suveniri', 0, 9],
-    ['mamaPozivi', 0, 8],
-    ['odlicneMiniIgre', 0, 9],
+    ['suveniri', 0, 10],
+    ['mamaPozivi', 0, 9],
+    ['odlicneMiniIgre', 0, 10],
   ])('%s: od %i do %i', (polje, od, najvise) => {
     for (const broj of [od, najvise]) expect(provjeriRezultat({ ...primjer, [polje]: broj })).toHaveProperty('rezultat');
     for (const broj of [od - 1, najvise + 1, od + 0.5, String(od), null, undefined, NaN]) {

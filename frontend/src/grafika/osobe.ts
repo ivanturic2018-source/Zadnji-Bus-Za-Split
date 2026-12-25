@@ -14,7 +14,7 @@ export interface Izgled {
   suknja?: boolean;
   pregaca?: string;
   tregeri?: string;
-  pokrivalo?: 'slamnati' | 'marama' | 'silterica' | 'veo';
+  pokrivalo?: 'slamnati' | 'marama' | 'silterica' | 'veo' | 'letacka' | 'zvoncar' | 'krznena' | 'perika' | 'trorog' | 'beretka';
   /** Kratke hlače i bose noge. */
   kratke?: boolean;
   /** Boja šilterice ili marame, ako nije uobičajena. */
@@ -96,6 +96,21 @@ export function nacrtajOsobu(p: Platno, l: Izgled, kadar: number): void {
     const kapa = l.bojaPokrivala ?? SILTERICA;
     p.r(5, 0, 7, 4, O).r(4, 1, 12, 3, O).r(5, 1, 7, 2, kapa).r(11, 2, 4, 1, kapa);
   }
+  if (l.pokrivalo === 'letacka') {
+    p.r(5, 0, 7, 3, O).r(4, 1, 4, 9, O).r(5, 1, 7, 2, '#8a5232').r(5, 3, 2, 6, '#8a5232');
+    p.r(7, 4, 7, 4, O).r(8, 5, 2, 2, '#8fd4e8').r(11, 5, 2, 2, '#8fd4e8');
+  }
+  if (l.pokrivalo === 'zvoncar') {
+    const runo = l.bojaPokrivala ?? '#fffaf0';
+    p.r(4, 0, 9, 4, O).r(3, 1, 3, 9, O).r(5, 1, 7, 2, runo).r(4, 2, 2, 7, runo);
+    p.r(2, 0, 3, 2, O).r(12, 0, 3, 2, O).r(2, 0, 2, 1, '#d9b98c').r(13, 0, 2, 1, '#d9b98c').r(6, 16, 2, 2, '#f4c63d').r(10, 16, 1, 2, '#f4c63d');
+  }
+  if (l.pokrivalo === 'krznena') p.r(4, 0, 9, 4, O).r(5, 0, 7, 3, '#3b2338').r(8, 1, 2, 2, '#e9b84a');
+  if (l.pokrivalo === 'perika') {
+    p.r(4, 0, 9, 4, O).r(3, 2, 4, 9, O).r(5, 0, 7, 3, '#f4f1fa').r(4, 3, 2, 7, '#f4f1fa').r(4, 5, 2, 1, '#c4c0de').r(4, 8, 2, 1, '#c4c0de').r(10, 0, 2, 1, '#ff8fa8');
+  }
+  if (l.pokrivalo === 'trorog') p.r(5, 0, 7, 3, O).r(2, 2, 13, 2, O).r(6, 1, 5, 1, '#5e4a5a').r(3, 2, 11, 1, '#e9b84a');
+  if (l.pokrivalo === 'beretka') p.r(3, 0, 10, 4, O).r(4, 1, 8, 2, '#c4303a').r(6, 0, 1, 1, '#c4303a');
 }
 
 /** Zaobljeni pravokutnik: kutovi su odrezani za po jedan ili dva piksela. */
@@ -196,5 +211,44 @@ export function nacrtajPortret(p: Platno, l: Izgled, kadar: number): void {
     oblo(p, 6, 0, 20, 10, O);
     oblo(p, 7, 1, 18, 8, kapa);
     p.r(4, 8, 24, 4, O).r(5, 9, 22, 2, sjena(kapa)).krug(16, 4, 2, '#fff1d0');
+  }
+  if (l.pokrivalo === 'letacka') {
+    oblo(p, 6, 1, 20, 10, O);
+    p.r(5, 8, 4, 15, O).r(23, 8, 4, 15, O);
+    oblo(p, 7, 2, 18, 8, '#8a5232');
+    p.r(6, 8, 3, 13, '#8a5232').r(23, 8, 3, 13, '#8a5232').r(9, 3, 14, 1, '#b0714a');
+    for (const x of [12, 20]) p.krug(x, 14, 4, O).krug(x, 14, 3, '#e9b84a').krug(x, 14, 2, '#8fd4e8').r(x, 13, 1, 2, O).r(x - 1, 12, 1, 1, '#ffffff');
+    p.r(15, 13, 3, 2, O);
+  }
+  if (l.pokrivalo === 'zvoncar') {
+    const runo = l.bojaPokrivala ?? '#fffaf0';
+    for (const [x, s] of [[4, -1], [27, 1]] as const) p.krug(x, 6, 4, O).krug(x, 6, 3, '#d9b98c').krug(x - s, 7, 1, O);
+    oblo(p, 5, 0, 22, 11, O);
+    oblo(p, 6, 1, 20, 9, runo);
+    p.r(5, 8, 4, 14, O).r(23, 8, 4, 14, O).r(6, 8, 3, 13, runo).r(23, 8, 3, 13, runo);
+    for (const [x, y] of [[9, 3], [14, 5], [19, 3], [22, 7], [7, 13], [24, 15]] as const) p.r(x, y, 2, 1, sjena(runo));
+    p.r(14, 27, 5, 5, O).r(15, 28, 3, 3, '#f4c63d');
+  }
+  if (l.pokrivalo === 'krznena') {
+    oblo(p, 5, -6, 22, 17, O);
+    oblo(p, 6, -5, 20, 15, '#3b2338');
+    for (const [x, y] of [[8, 2], [12, 5], [21, 3], [23, 7], [9, 8]] as const) p.r(x, y, 2, 1, '#5e4a5a');
+    p.r(13, 2, 6, 6, O).r(14, 3, 4, 4, '#e9b84a').r(15, 4, 2, 2, '#ffe29a').r(24, 0, 4, 7, O).r(25, 0, 2, 6, '#e8392f');
+    p.r(8, 10, 16, 1, '#e9b84a');
+  }
+  if (l.pokrivalo === 'perika') {
+    for (const [r, boja] of [[5, O], [4, '#f4f1fa']] as const) for (const [x, y] of [[8, 5], [14, 2], [20, 2], [25, 6], [5, 13], [27, 14], [5, 21], [27, 22]] as const) p.krug(x, y, r, boja);
+    for (const [x, y] of [[8, 5], [14, 2], [20, 2], [25, 6], [5, 13], [27, 14], [5, 21], [27, 22]] as const) p.krug(x, y, 1, '#c4c0de');
+    p.krug(11, 6, 2, '#ff8fa8').r(20, 18, 1, 1, O);
+  }
+  if (l.pokrivalo === 'trorog') {
+    oblo(p, 8, -2, 16, 10, O);
+    oblo(p, 9, -1, 14, 8, '#5e4a5a');
+    p.trapez(2, 28, 6, 20, 4, 6, O).trapez(3, 26, 7, 18, 5, 4, '#5e4a5a').r(3, 5, 26, 1, '#e9b84a');
+  }
+  if (l.pokrivalo === 'beretka') {
+    oblo(p, 3, 0, 24, 9, O);
+    oblo(p, 4, 1, 22, 7, '#c4303a');
+    p.r(8, 2, 9, 1, '#ff7a70').r(14, 0, 2, 2, O);
   }
 }

@@ -38,5 +38,15 @@
     "tempo": 176, "jacina": 1.35, "njihaj": 0, "glazbalo": "mandolina", "pratnja": "juris",
     "akordi": ["Dm", "C", "Bb", "A", "Dm", "F", "Gm", "A"],
     "note": "A5:1 D5:1 F5:1 A5:1 D6:2 A5:2 G5:1 C5:1 E5:1 G5:1 C6:2 G5:2 F5:1 Bb4:1 D5:1 F5:1 Bb5:2 F5:2 E5:1 A4:1 C#5:1 E5:1 A5:2 G5:2 F5:1 A5:1 D6:1 A5:1 F5:1 A5:1 D6:2 C6:1 A5:1 F5:1 A5:1 C6:1 A5:1 F5:2 Bb5:1 G5:1 D5:1 G5:1 Bb5:1 D6:1 Bb5:2 A5:1 G5:1 E5:1 C#5:1 E5:2 A4:2"
+  },
+  "dizalica": {
+    "tempo": 140, "jacina": 1.05, "njihaj": 0, "glazbalo": "klarinet", "pratnja": "otkucaj",
+    "akordi": ["Dm", "Dm", "Gm", "A", "Dm", "Bb", "A", "Dm"],
+    "note": "D5:2 F5:1 E5:1 D5:2 A4:2 D5:1 E5:1 F5:1 G5:1 A5:2 F5:2 Bb5:2 A5:1 G5:1 D5:2 G5:2 E5:1 F5:1 E5:1 C#5:1 A4:4 A5:2 F5:1 A5:1 D6:2 A5:2 Bb5:1 A5:1 G5:1 F5:1 D5:2 F5:2 E5:1 G5:1 A5:1 G5:1 E5:1 C#5:1 E5:2 D5:3 A4:1 D5:2 -:2"
+  },
+  "kante": {
+    "tempo": 170, "jacina": 1.45, "njihaj": 0, "glazbalo": "cembalo", "pratnja": "juris",
+    "akordi": ["Am", "E", "Am", "Dm", "G", "C", "E", "Am"],
+    "note": "A5:1 E5:1 C5:1 E5:1 A5:1 B5:1 C6:2 B5:1 G#5:1 E5:1 G#5:1 B5:1 C6:1 B5:2 A5:1 C6:1 E6:1 C6:1 A5:1 E5:1 A5:2 F5:1 A5:1 D6:1 A5:1 F5:1 D5:1 F5:2 G5:1 B5:1 D6:1 B5:1 G5:1 D5:1 G5:2 E5:1 G5:1 C6:1 G5:1 E5:1 G5:1 C6:2 B5:1 D6:1 C6:1 B5:1 A5:1 G#5:1 E5:2 A5:1 C6:1 B5:1 G#5:1 A5:4"
   }
 }

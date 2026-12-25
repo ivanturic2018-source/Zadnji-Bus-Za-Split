@@ -12,8 +12,8 @@ import type { PodaciPozornice } from '../sustavi/zavrsetak';
 import { glazbaMjesta, sviraj } from '../sustavi/zvuk';
 
 const BOJE_KONFETA = ['#e8392f', '#ffc247', '#74b345', '#2ba7b8', '#ff9ab0', '#ffffff'];
-/** Tko ne može biti među gostima: teta Kata šalje paket, a Stipe još vozi. */
-const NISU_DOSLI = ['mate', 'kata', 'stipe'];
+/** Tko ne može biti među gostima: teta Kata šalje paket, Stipe još vozi, a gosti iz 1776. dolaze zasebno. */
+const NISU_DOSLI = ['mate', 'kata', 'stipe', 'leopold', 'eleonora', 'franc', 'ignac'];
 
 /** Scena bez hodanja: likovi stoje na pozornici i razgovaraju. */
 export abstract class Prica extends Phaser.Scene {

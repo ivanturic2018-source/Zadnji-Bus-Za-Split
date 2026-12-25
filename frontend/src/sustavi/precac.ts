@@ -4,6 +4,8 @@ import { pohraniSamoUMemoriju } from './pohrana';
 import type { Stanje } from './pravila';
 import { igra } from './stanje';
 import { imaVoznju, voznjaIz } from './voznje';
+import { oznaka, type Oznaka } from './tajna';
+import { PORUKA_O_ROKU } from './vrijeme';
 import { zavrseci } from './zavrsetak';
 
 /** Koliko minuta otprilike prođe u jednom mjestu. */
@@ -18,7 +20,8 @@ function stanjeZa(id: string): Partial<Stanje> | undefined {
   const ocjene = ['odlicno', 'prolaz', 'lose'] as const;
   const nacini = ['A', 'B', 'C'] as const;
   return {
-    minute: uvjet.naVrijeme ? 1320 : 1475,
+    minute: uvjet.naVrijeme ? 1440 : 1595,
+    obavljeno: [PORUKA_O_ROKU.join('/')],
     novac: 12,
     energija: 60,
     kulen: Math.min(100, uvjet.kulen + 9),
@@ -45,13 +48,25 @@ export function precac(scena: Phaser.Scene): boolean {
     scena.scene.start('Zavrsetak');
     return true;
   }
+  // "?tajna=tramvaj", "grad", "trg" ili "povratak"
+  const tajna = { tramvaj: ['sat-3'], grad: ['sat-3', 'usao'], trg: ['sat-3', 'usao', 'pusten'], povratak: ['sat-3', 'usao', 'pusten', 'ugaseno', 'glavni-grad'] }[
+    upit.get('tajna') ?? ''
+  ] as Oznaka[] | undefined;
+  if (tajna) {
+    pohraniSamoUMemoriju();
+    igra.ucitaj({ minute: 455, kulen: 78, energija: 60, suveniri: ['slavonski-brod'], obavljeno: tajna.map(oznaka) });
+    if (tajna.length === 1) scena.scene.start('ZlatniTramvaj', { smjer: 'odlazak' });
+    else scena.scene.start('Varazdin');
+    return true;
+  }
   const mjesto = upit.get('mjesto') ?? '';
   const redni = mjesta.indexOf(mjesto);
   if (redni < 0) return false;
   pohraniSamoUMemoriju();
   const prije = mjesta.slice(0, redni);
   const minute = prije.reduce((zbroj, m) => zbroj + MINUTA_PO_MJESTU + (imaVoznju(m) ? voznjaIz(m).minute : 0), 0);
-  igra.ucitaj({ minute: broj('minute', minute), kulen: broj('kulen', 78), energija: 80 });
+  const obavljeno = redni > mjesta.indexOf(PORUKA_O_ROKU[0]) ? [PORUKA_O_ROKU.join('/')] : [];
+  igra.ucitaj({ minute: broj('minute', minute), kulen: broj('kulen', 78), energija: 80, obavljeno });
   scena.scene.start('Mjesto', { ime: mjesto });
   return true;
 }

@@ -1,12 +1,12 @@
 # Bilješke: Zadnji bus za Split
 
-Stanje na 25. 12. 2026., nakon svih 12 koraka. Upute za pokretanje su u [README.md](../README.md), a puni zahtjevi u [PROMPT.md](PROMPT.md).
+Stanje na 25. 12. 2026., nakon svih 12 koraka i dva dodatna levela (Rijeka i tajni Varaždin 1776). Upute za pokretanje su u [README.md](../README.md), a puni zahtjevi u [PROMPT.md](PROMPT.md) i [Ostali_Leveli_Prompt.md](Ostali_Leveli_Prompt.md).
 
 ## Što je igra
 
 2D pixel art avantura na hrvatskom. Mate (27) propustio je u Vukovaru zadnji bus za Split, a sestra Ana udaje se sutra u 17:00. Ima 20 €, slab mobitel i domaći kulen koji svi žele probati, pa stopom ide preko Hrvatske.
 
-- **Stanje igrača:** vrijeme (petak 18:00, rok 1380 minuta), novac, energija i kulen. Vrijeme teče samo kroz radnje.
+- **Stanje igrača:** vrijeme (petak 18:00, rok 1380 minuta, a od Anine poruke u Rijeci 1500), novac, energija i kulen. Vrijeme teče samo kroz radnje.
 - **Svako mjesto:** uvod, hodanje po mapi i razgovori, glavni problem na jedan od tri načina (A kulen, B rad, C novac), mini igra, vožnja.
 - **Kraj:** šest završetaka, a zatim obrat s busom i drugim kulenom.
 - **Fore koje se ponavljaju:** mama Nediljka, bus i vozač Stipe, pijetao Jozo.
@@ -44,6 +44,7 @@ npm.cmd run dev
 
 - `http://localhost:5173/?mjesto=split` kreće od zadanog mjesta. Može i `&kulen=30` ili `&minute=1400`.
 - `http://localhost:5173/?zavrsetak=legenda` otvara završetak: `legenda`, `junak`, `brat`, `spaga`, `gulas` ili `sudje`.
+- `http://localhost:5173/?tajna=tramvaj` otvara Varaždin: `tramvaj`, `grad`, `trg` ili `povratak`.
 - Uz prečac se ništa trajno ne sprema, pa prava spremljena igra i vitrina ostaju netaknute.
 
 ## Što je napravljeno (koraci 1-12)
@@ -55,6 +56,7 @@ npm.cmd run dev
 | Slavonski Brod | Lubenice | Đuro, kamion |
 | Zagreb | Noćni tramvaj | Folklorno društvo, kombi |
 | Karlovac | Kanu | Pčelar Joso |
+| Rijeka | Dizalica | Nona Nevija, motor s prikolicom |
 | Gospić | Ovce | Teta Manda, terenac |
 | Zadar | Morske orgulje | Klaus i Helga, kamper |
 | Šibenik | Skale i galeb | Barba Šime, brod |
@@ -83,7 +85,9 @@ Uz to rade:
 - ljestvica u igri i upis nadimka nakon špice, uz mogućnost preskakanja; bez backenda piše da nije dostupna
 - gumbi gore, dolje i E za sve izbore na mobitelu
 - ljestvica s cijelim popisom (do 100 putnika) i pojedinostima svakog puta: kako je riješeno svako mjesto, ocjena mini igre, suvenir i mama
-- 140 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
+- Rijeka: kišni level s lukom, novim rokom, busom koji ode unatrag i vožnjom u kojoj kiša stane po crti
+- tajni Varaždin 1776: otključavanje na Trgu, zlatni tramvaj, grad, mini igra "Kante", anđeosko pero i posljedice do kraja igre
+- 152 automatska testa u `frontend/testovi/` i 82 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -94,7 +98,7 @@ Uz to rade:
 | 1. Tehnologija i podjela | gotovo: `frontend/` i `backend/`, adrese u `.env`, igra radi i bez backenda |
 | 2. Priča i fore | gotovo: kulen, mama, bus i Stipe, Jozo, obrat s drugim kulenom |
 | 3. Pravila | gotovo: vrijeme, novac, energija, kulen, cijene radnji, spavanje, lakše mini igre |
-| 4. Vožnje | gotovo: karta i svih 8 vožnji s odgovorima |
+| 4. Vožnje | gotovo: karta i sve vožnje s odgovorima (sada 9) |
 | 5. Mjesta | gotovo: svih 9 mjesta, 9 mini igara i 9 suvenira |
 | 6. Završeci | gotovo: svih 6, mamina dodatna rečenica, zajednička scena i špica |
 | 7. Bodovi | gotovo: u igri i ponovno na backendu |
@@ -115,6 +119,7 @@ Uz to rade:
 
 **Treba doraditi u igri**
 
+- [ ] Odigrati Rijeku i Varaždin. Provjereni su automatski, a nije ih prošao čovjek.
 - [ ] Odigrati cijelu igru i javiti je li težina dobra. Izmjerena je automatskim igračima koji sve vide s 0,2 s zakašnjenja: "Kanu" je bio pretežak (0 od 20 prolaza), pa je olakšan. "Picigin" im je bio lak (12 od 12 odlično).
 - [ ] Poslušati melodije i zvukove, i nove melodije zadataka. Glasnoća je ujednačena mjerenjem, a ne uhom.
 - [x] Isprobati na pravom mobitelu: igra radi.
@@ -151,6 +156,7 @@ Uz to rade:
 
 **Podešavanje težine**
 
+- "Dizalica": automatski igrač s ljudskim zakašnjenjem prenese sva četiri tereta za oko 35 od 60 sekundi. "Kante": odlično u trećini pokušaja, inače prolaz; uz lakše mini igre uvijek odlično.
 - "Ovce" su na mobitelu lakše nego na računalu: 90 sekundi umjesto 60, ovca izbliza ne jurne u stranu i malo sama vuče prema vratima. Brojke su u `miniigre.json`, u odjeljku `prstima`. Automatski igrač s gumbima prije je utjerao prosječno 1 ovcu od 12, a sada svih 12 za oko 36 sekundi. Pragovi za ocjenu su isti.
 - Melodije zadataka su u `podaci/melodije-zadataka.json`. Sviraju od "Ajmo" do ocjene, a inače svira glazba kraja. "Morske orgulje" ostaju bez glazbe, jer se ondje melodija pamti po sluhu.
 - Brojke mini igara su u `frontend/src/podaci/miniigre.json`, u odjeljku svake igre; `lakse` sadrži samo ono što je u lakšoj inačici drukčije.
@@ -164,6 +170,11 @@ Uz to rade:
 - Slavonski Brod: pada 20 lubenica, a broje se one koje ostanu na prikolici.
 - Zagreb: prvi tramvaj nikad nije pravi; hvatanje kod Bože troši pokušaj; način A, B ili C ne mijenja mini igru.
 - Karlovac: bove pokazuju put, ali ne utječu na ocjenu.
+- Rijeka: glavni izbor je kod none Nevije, a Berto, Silvano i zvončari su sporedni. Po danu ondje uvijek pada kiša. Vožnja do Gospića traje 75 min; dokument to ne navodi, a s tim brojem novo mjesto troši otprilike dva sata, koliko je i rok duži.
+- Rijeka: spremljene igre koje su već bile iza nje automatski dobiju rok 19:00.
+- Varaždin: sve se pamti među obavljenim stvarima pod "tajna/..." (`sustavi/tajna.ts`), pa ne ulazi u brojače, bodove ni ljestvicu. Igra se ondje sprema kao da je Mate u Zagrebu, a nastavi se na pravom mjestu.
+- Varaždin: knjigu bajki treba naći u istoj igri. Tko odbije tramvaj, u toj ga igri više ne vidi. Datum Mate pita kod kočijaša Franca ili kad prođe pokraj njega.
+- Varaždin: anđeosko pero nudi se samo nakon "Prolaz" i "Loše", i troši se čim se igra ponovi.
 - Gospić: glavni izbor vodi Mile; "Ovce" završavaju čim je svih 12 u toru.
 - Zadar: melodija počinje s dva tona; glazba tada utihne, da ne smeta pamćenju.
 - Šibenik: skale se slažu nasumično; pad u rupu vraća na zadnju skalu.
@@ -180,6 +191,7 @@ Uz to rade:
 
 **Ljestvica**
 
+- S Rijekom su se promijenila pravila: najviše je 2825 bodova, najbrži mogući put 1130 minuta, a za vrijeme se dobivaju bodovi prema roku 19:00. Rezultati upisani prije toga zadržali su stare bodove.
 - Kod upisa i na ljestvici na mobitelu nema gumba E, jer se bira dodirom. Gumbi gore i dolje pojave se tek kad je igrača više od deset.
 - S pojedinosti jednog igrača može se odmah na prethodnog i idućeg.
 - Za internet je odabran Cloudflare: besplatan je, radi i kad je računalo ugašeno, a baza D1 je također SQLite. Provjere, bodovi i upiti isti su kao u Express backendu (`backend/src/`), a različit je samo ulaz, `backend/cloudflare/ljestvica.ts`.

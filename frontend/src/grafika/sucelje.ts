@@ -34,6 +34,14 @@ export function nacrtajIkonu(p: Platno, broj: number): void {
   }
 }
 
+/** Oznaka glavnog grada na karti. */
+export function nacrtajZvjezdicu(p: Platno): void {
+  p.mapa(
+    ['....o....', '...oyo...', 'ooooyoooo', 'oyyyyyyyo', '.oyyyyyo.', '..oyyyo..', '.oyyoyyo.', '.oyo.oyo.', '.oo...oo.'],
+    { o: O, y: '#ffe27a' },
+  );
+}
+
 /** Kulen za mjerač: kadar 0 je pravi, kadar 1 samo otisak onoga što je pojedeno. */
 export function nacrtajDugiKulen(p: Platno, kadar: number): void {
   const { sirina: w, visina: h } = KULEN_DUGI;

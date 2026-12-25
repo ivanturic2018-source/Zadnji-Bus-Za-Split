@@ -12,6 +12,7 @@ const SUZENJE = 0.713;
 const KRAJEVI: Record<string, [string, string]> = {
   slavonija: ['#f2b632', '#ffd662'],
   zagreb: ['#8fa9cf', '#a9c0e0'],
+  kvarner: ['#6f93a8', '#93b4c4'],
   lika: ['#4b8a45', '#6aa652'],
   dalmacija: ['#f3e2c0', '#fff4dc'],
 };

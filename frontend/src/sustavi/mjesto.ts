@@ -35,7 +35,10 @@ export interface PodaciMjesta {
   /** Bus koji na početku odlazi Mati pred nosom. */
   bus?: Polozaj;
   /** Bus koji stoji i ode čim Mate prijeđe zadanu točku. */
-  busCeka?: Polozaj & { bjeziOdX: number; /** Ne stoji, nego samo prođe cestom. */ prolazi?: boolean };
+  busCeka?: Polozaj & { bjeziOdX: number; /** Ode unatrag, na krivu stranu. */ ulijevo?: boolean; /** Ne stoji, nego samo prođe cestom. */ prolazi?: boolean };
+  kisa?: boolean;
+  /** Lokve na cesti, [lijevi rub, širina]; Mate se u njima zrcali. */
+  lokve?: number[][];
   /** Predmeti kojih više nema kad je glavni problem riješen. */
   sakrijKadRijeseno?: string[];
   /** Vozilo kojim je Mate stigao i koje nakon uvoda odlazi. */
@@ -51,7 +54,7 @@ export interface PodaciMjesta {
 
 type Obojivo = Phaser.GameObjects.Image | Phaser.GameObjects.Sprite;
 
-const mjesta = mjestaJson as Record<ImeMjesta, PodaciMjesta>;
+const mjesta: Record<ImeMjesta, PodaciMjesta> = mjestaJson as Record<ImeMjesta, PodaciMjesta>;
 
 export function podaciMjesta(ime: ImeMjesta): PodaciMjesta {
   return mjesta[ime];

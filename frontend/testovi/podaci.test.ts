@@ -6,8 +6,11 @@ import zadaci from '../src/podaci/melodije-zadataka.json';
 import miniigre from '../src/podaci/miniigre.json';
 import mjesta from '../src/podaci/mjesta.json';
 import trk from '../src/podaci/trk.json';
+import varazdin from '../src/podaci/varazdin.json';
 import voznje from '../src/podaci/voznje.json';
 import zavrseci from '../src/podaci/zavrseci.json';
+import zbirka from '../src/podaci/zbirka.json';
+import { boljaOcjena } from '../src/sustavi/pravila';
 import { duljinaZapisa, frekvencija, KRAJEVI, sloziMelodiju, ZADACI } from '../src/sustavi/melodija';
 import { opciTekstovi, tekstoviMjesta, type Redak } from '../src/sustavi/razgovori';
 import type { ImeMjesta } from '../src/sustavi/mjesto';
@@ -21,7 +24,7 @@ function recenice(podaci: unknown): Redak[] {
   if ('tko' in podaci && 'tekst' in podaci) return [podaci as Redak];
   return Object.values(podaci).flatMap(recenice);
 }
-const sve = recenice([imena.map(tekstoviMjesta), opciTekstovi, voznje, zavrseci, trk, miniigre]);
+const sve = recenice([imena.map(tekstoviMjesta), opciTekstovi, voznje, zavrseci, trk, miniigre, varazdin]);
 
 describe('mjesta', () => {
   it('svako ima mini igru, a u svakom osim u Splitu mama zove', () => {
@@ -82,6 +85,27 @@ describe('mini igre', () => {
         expect(pragovi, ime).not.toContain(promjena);
       }
     }
+  });
+});
+
+describe('tajni Varaždin', () => {
+  it('ne spada među obična mjesta, a sve njegove slike i uvjeti postoje', () => {
+    expect(imena).not.toContain('varazdin');
+    expect(varazdin.sat.pozdravi).toHaveLength(3);
+    // Knjiga s tragom mora biti baš ona iz Slavonskog Broda.
+    expect(zbirka.stranica.mjesto).toBe('slavonski-brod');
+    for (const { ako } of sve as (Redak & { ako?: string })[]) if (ako) expect(ako).toBe('tajna/glavni-grad');
+    expect(sve.filter((r) => 'ako' in r).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('nagrade njegove mini igre samo daju energiju', () => {
+    expect(igre.kante.nagrade).toEqual({ odlicno: { energija: 20 }, prolaz: { energija: 10 }, lose: {} });
+  });
+
+  it('pero uvijek ostavi bolji rezultat', () => {
+    expect(boljaOcjena('lose', 'prolaz')).toBe('prolaz');
+    expect(boljaOcjena('prolaz', 'lose')).toBe('prolaz');
+    expect(boljaOcjena('odlicno', 'odlicno')).toBe('odlicno');
   });
 });
 

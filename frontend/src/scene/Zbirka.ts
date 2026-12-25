@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { napisi } from '../grafika/font';
 import { OSNOVNE } from '../grafika/palete';
 import { OKVIR, POLICA } from '../grafika/vitrina';
+import varazdin from '../podaci/varazdin.json';
 import karta from '../podaci/karta.json';
 import tekstovi from '../podaci/zbirka.json';
 import { pokaziGumbe } from '../sustavi/dodir';
@@ -20,6 +21,7 @@ interface Izlozak {
   visina: number;
   naslov: string;
   tekst: string;
+  naPolici?: boolean;
 }
 
 const SMJEROVI: Record<string, [number, number]> = {
@@ -41,6 +43,8 @@ const popuni = (predlozak: string, broj: number, ukupno: number) =>
 /** Mamina vitrina: pronađeni suveniri na policama i otključani završeci na zidu. */
 export class Zbirka extends Phaser.Scene {
   private izlosci: Izlozak[] = [];
+  /** Polica je šira od ekrana i klizi do odabranog suvenira. */
+  private polica!: Phaser.GameObjects.Container;
   private odabran = 0;
   private isticanje!: Phaser.GameObjects.Graphics;
   private natpisNatrag!: Phaser.GameObjects.BitmapText;
@@ -59,9 +63,11 @@ export class Zbirka extends Phaser.Scene {
     napisi(this, 6, 0, tekstovi.naslov, OSNOVNE.zlatna);
 
     this.izlosci = [];
+    this.polica = this.add.container(0, 0, this.add.image(0, POLICA.y - 1, 'polica').setOrigin(0));
     const pronadeno = karta.ruta.filter(({ mjesto }) => suveniri.includes(mjesto)).length;
     napisi(this, 6, 67, popuni(tekstovi.suveniri, pronadeno, karta.ruta.length), OSNOVNE.krema);
     karta.ruta.forEach(({ mjesto, naziv }, i) => this.dodajSuvenir(mjesto as ImeMjesta, naziv, i, suveniri.includes(mjesto)));
+    this.dodajTajni(suveniri.includes('varazdin'));
 
     const otkljucano = zavrseci.filter(({ id }) => otkljucani.includes(id)).length;
     napisi(this, 6, 15, popuni(tekstovi.zavrseci, otkljucano, zavrseci.length), OSNOVNE.obrub);
@@ -78,6 +84,7 @@ export class Zbirka extends Phaser.Scene {
     const { naslov, tekst } = tekstovi.natrag;
     this.dodajIzlozak({ x: this.natpisNatrag.x - 5, y: 1, sirina: this.natpisNatrag.width + 10, visina: 12, naslov, tekst });
 
+    // Iznad police, da zlatni rub ostane na svom mjestu dok ona klizi.
     this.isticanje = this.add.graphics();
     this.naslov = napisi(this, 10, 126, '', OSNOVNE.zlatna);
     this.tekst = napisi(this, 10, 139, '', OSNOVNE.krema).setLineSpacing(-1).setMaxWidth(300);
@@ -89,15 +96,25 @@ export class Zbirka extends Phaser.Scene {
   private dodajSuvenir(mjesto: ImeMjesta, naziv: string, i: number, ima: boolean): void {
     const x = POLICA.prva + i * POLICA.korak;
     const { slika, naslov, tekst } = tekstoviMjesta(mjesto).tocke.suvenir.poslije[0]!;
-    this.add.image(x, POLICA.y, ima ? slika! : 'suvenir-nepoznat').setOrigin(0);
-    this.dodajIzlozak({
-      x,
-      y: POLICA.y,
-      sirina: POLICA.velicina,
-      visina: POLICA.velicina,
+    const { stranica } = tekstovi;
+    this.naPolicu(x, ima ? slika! : 'suvenir-nepoznat', {
       naslov: ima ? naslov! : tekstovi.praznaPolica.naslov.replace('{mjesto}', naziv),
-      tekst: ima ? tekst : tekstovi.praznaPolica.tekst,
+      // U knjizi bajki zanimljivija je podcrtana stranica nego opis.
+      tekst: !ima ? tekstovi.praznaPolica.tekst : mjesto === stranica.mjesto ? stranica.tekst : tekst,
     });
+  }
+
+  /** Zadnja polica ne broji se među suvenire i ne kaže čija je, dok se ne otkrije. */
+  private dodajTajni(ima: boolean): void {
+    const x = POLICA.prva + karta.ruta.length * POLICA.korak;
+    const { slika, naslov, tekst } = varazdin.poslije.pero[1]!;
+    this.naPolicu(x, ima ? slika! : 'suvenir-nepoznat', ima ? { naslov: naslov!, tekst } : tekstovi.skriveno);
+  }
+
+  private naPolicu(x: number, slika: string, opis: Pick<Izlozak, 'naslov' | 'tekst'>): void {
+    this.polica.add(this.add.image(x, POLICA.y, slika).setOrigin(0));
+    const { y, velicina } = POLICA;
+    this.dodajIzlozak({ x, y, sirina: velicina, visina: velicina, naPolici: true, ...opis });
   }
 
   private dodajSliku(ime: string, i: number, opis: Pick<Izlozak, 'naslov' | 'tekst'>): void {
@@ -111,6 +128,7 @@ export class Zbirka extends Phaser.Scene {
     const { x, y, sirina, visina } = izlozak;
     const i = this.izlosci.push(izlozak) - 1;
     const zona = this.add.zone(x, y, sirina, visina).setOrigin(0).setInteractive({ useHandCursor: true });
+    if (izlozak.naPolici) this.polica.add(zona);
     zona.on('pointerover', () => this.odaberi(i));
     zona.on('pointerdown', () => {
       this.odaberi(i);
@@ -151,7 +169,14 @@ export class Zbirka extends Phaser.Scene {
 
   private odaberi(i: number): void {
     this.odabran = i;
-    const { x, y, sirina, visina, naslov, tekst } = this.izlosci[i]!;
+    const { x: xNaPolici, y, sirina, visina, naslov, tekst, naPolici } = this.izlosci[i]!;
+    if (naPolici) {
+      // Susjedi s obje strane uvijek vire, da se vidi da polica ide dalje.
+      const najdalje = SIRINA - POLICA.sirina;
+      const [desno, lijevo] = [SIRINA - xNaPolici - sirina - 14, 14 - xNaPolici];
+      this.polica.x = Phaser.Math.Clamp(Phaser.Math.Clamp(this.polica.x, lijevo, desno), najdalje, 0);
+    }
+    const x = xNaPolici + (naPolici ? this.polica.x : 0);
     const natrag = this.jeNatrag(i);
     this.natpisNatrag.setTint(boja(natrag ? OSNOVNE.obrub : OSNOVNE.krema));
     this.isticanje.clear().fillStyle(boja(OSNOVNE.zlatna));

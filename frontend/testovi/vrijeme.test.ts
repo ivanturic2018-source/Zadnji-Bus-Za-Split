@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import voznje from '../src/podaci/voznje.json';
 import { ucinak, zbroji } from '../src/sustavi/pravila';
-import { danISat, dobaDana, doSvadbe, naVrijeme, sat, trajanje } from '../src/sustavi/vrijeme';
+import { danISat, dobaDana, doSvadbe, KONACNI_ROK, naVrijeme, PORUKA_O_ROKU, sat, trajanje, vazeciRok } from '../src/sustavi/vrijeme';
 
 const ROK = 1380;
 
@@ -41,15 +41,23 @@ describe('trajanje', () => {
 
 describe('rok svadbe', () => {
   it('točno 1380 minuta još je na vrijeme, a minuta više nije', () => {
-    expect(naVrijeme(ROK)).toBe(true);
-    expect(naVrijeme(ROK + 1)).toBe(false);
+    expect(naVrijeme(ROK, ROK)).toBe(true);
+    expect(naVrijeme(ROK + 1, ROK)).toBe(false);
+  });
+
+  it('Anina poruka u Rijeci pomakne ga na 19:00, i na kraju vrijedi samo taj', () => {
+    expect(vazeciRok({ obavljeno: ['karlovac/mama'] })).toBe(ROK);
+    expect(vazeciRok({ obavljeno: [PORUKA_O_ROKU.join('/')] })).toBe(KONACNI_ROK);
+    expect(danISat(KONACNI_ROK)).toBe('sub 19:00');
+    expect(naVrijeme(KONACNI_ROK)).toBe(true);
+    expect(naVrijeme(KONACNI_ROK + 1)).toBe(false);
   });
 
   it('traka pokazuje koliko je ostalo ili koliko Mate kasni', () => {
-    expect(doSvadbe(0)).toBe('svadba za 23 h');
-    expect(doSvadbe(ROK - 1)).toBe('svadba za 1 min');
-    expect(doSvadbe(ROK)).toBe('svadba za 0 min');
-    expect(doSvadbe(ROK + 90)).toBe('kasniš 1 h 30 min');
+    expect(doSvadbe(0, ROK)).toBe('svadba za 23 h');
+    expect(doSvadbe(ROK - 1, ROK)).toBe('svadba za 1 min');
+    expect(doSvadbe(ROK, ROK)).toBe('svadba za 0 min');
+    expect(doSvadbe(ROK + 90, ROK)).toBe('kasniš 1 h 30 min');
   });
 });
 
@@ -89,11 +97,18 @@ describe('zlatno popodne u Splitu', () => {
   });
 });
 
+describe('kiša u Rijeci', () => {
+  it.each([[700, 'kisa'], [900, 'kisa'], [1500, 'kisa'], [400, 'noc']])('nakon %i minuta je %s', (minute, doba) => {
+    expect(dobaDana(minute, 'rijeka')).toBe(doba);
+    expect(dobaDana(minute, 'gospic')).not.toBe('kisa');
+  });
+});
+
 describe('cijeli put', () => {
-  it('ne može biti brži od 1050 minuta', () => {
+  it('ne može biti brži od 1130 minuta', () => {
     const naPutu = Object.values(voznje).reduce((zbroj, { minute }) => zbroj + minute, 0);
     const uMjestu = zbroji(ucinak('osnovno'), ucinak('A')).minute!;
-    expect(naPutu).toBe(690);
-    expect(naPutu + 9 * uMjestu).toBe(1050);
+    expect(naPutu).toBe(730);
+    expect(naPutu + 10 * uMjestu).toBe(1130);
   });
 });

@@ -5,6 +5,7 @@ import { PLOCA_RAZGOVORA as PLOCA } from '../grafika/registar';
 import { TRAKA } from '../grafika/sucelje';
 import { slovaUSekundi } from '../sustavi/postavke';
 import { likovi, visinaGlasa, type ImeLika, type Redak } from '../sustavi/razgovori';
+import { igra } from '../sustavi/stanje';
 import { sviraj } from '../sustavi/zvuk';
 import { DUBINA } from './dubine';
 
@@ -64,7 +65,9 @@ export class OkvirRazgovora extends Phaser.GameObjects.Container {
 
   /** Prikaže rečenice redom; gotovo je kad igrač prođe i zadnju. */
   prikazi(redci: Redak[]): Promise<void> {
-    this.redci = [...redci];
+    // Neke se rečenice čuju samo ako se ranije nešto dogodilo.
+    this.redci = redci.filter(({ ako }) => !ako || igra.sada.obavljeno.includes(ako));
+    if (!this.redci.length) return Promise.resolve();
     this.setVisible(true);
     this.iduciRedak();
     return new Promise((gotovo) => (this.zavrsi = gotovo));

@@ -21,10 +21,12 @@ import * as osijek from './osijek';
 import { KADAR_OKRET, PLOCICA, nacrtajPlocicu, nacrtajPlocu } from './ploca';
 import { Platno } from './platno';
 import * as putem from './putem';
+import * as rijeka from './rijeka';
 import * as split from './split';
 import * as sucelje from './sucelje';
 import { AUTO, BUS, TRAKTOR, nacrtajAuto, nacrtajBusSNatpisom, nacrtajTraktor } from './vozila';
 import * as uvod from './uvod';
+import * as varazdin from './varazdin';
 import * as vitrina from './vitrina';
 import * as vukovar from './vukovar';
 import * as zagreb from './zagreb';
@@ -82,6 +84,7 @@ const SLIKE: Record<string, Slika> = {
   'nebo-zora': { sirina: 320, visina: 180, crtaj: (p) => nacrtajNebo(p, 'zora') },
   'nebo-dan': { sirina: 320, visina: 180, crtaj: (p) => nacrtajNebo(p, 'dan') },
   'nebo-zlatno': { sirina: 320, visina: 180, crtaj: (p) => nacrtajNebo(p, 'zlatno') },
+  'nebo-kisa': { sirina: 320, visina: 180, crtaj: (p) => nacrtajNebo(p, 'kisa') },
   oblak: { sirina: 48, visina: 20, kadrova: 2, crtaj: vukovar.nacrtajOblak },
 
   'vukovar-daleko': { sirina: 480, visina: 180, crtaj: (p) => vukovar.nacrtajDaleko(p, 480) },
@@ -176,6 +179,56 @@ const SLIKE: Record<string, Slika> = {
   'kombi-pcelar': { ...karlovac.KOMBI_PCELAR, crtaj: karlovac.nacrtajKombiPcelar },
   pcela: { sirina: 14, visina: 12, kadrova: 2, crtaj: karlovac.nacrtajPcelu },
 
+  'rijeka-daleko': { sirina: 480, visina: 180, crtaj: (p) => rijeka.nacrtajDaleko(p, 480) },
+  'rijeka-sredina': { sirina: 720, visina: 180, crtaj: (p) => rijeka.nacrtajSredinu(p, 720) },
+  'rijeka-tlo': { sirina: 1120, visina: 180, crtaj: (p) => rijeka.nacrtajTlo(p, 1120) },
+  'kvarner-daleko': { sirina: putem.KRUG, visina: 180, crtaj: rijeka.nacrtajKvarnerDaleko },
+  'kvarner-sredina': { sirina: putem.KRUG, visina: 180, crtaj: rijeka.nacrtajKvarnerSredinu },
+  'tabla-rijeka': { sirina: 52, visina: 44, crtaj: rijeka.nacrtajTablu },
+  'toranj-rijeka': { sirina: 48, visina: 114, crtaj: rijeka.nacrtajToranj },
+  trznica: { sirina: 76, visina: 50, crtaj: rijeka.nacrtajTrznicu },
+  kisobrani: { sirina: 60, visina: 42, crtaj: rijeka.nacrtajKisobrane },
+  setaci: { sirina: 36, visina: 24, crtaj: rijeka.nacrtajSetace },
+  zvoncari: { sirina: 34, visina: 25, crtaj: rijeka.nacrtajZvoncare },
+  zvona: { sirina: 23, visina: 15, crtaj: rijeka.nacrtajZvona },
+  skladiste: { sirina: 80, visina: 54, crtaj: rijeka.nacrtajSkladiste },
+  'dizalica-luka': { sirina: 110, visina: 120, crtaj: rijeka.nacrtajDizalicu },
+  motor: { ...rijeka.MOTOR, crtaj: rijeka.nacrtajMotor },
+  'motor-prikolica': { ...rijeka.PRIKOLICA, crtaj: rijeka.nacrtajPrikolicu },
+  'jozo-naocale': { sirina: 16, visina: 16, crtaj: varazdin.nacrtajJozuSNaocalama },
+  'suvenir-rijeka': { sirina: 32, visina: 32, crtaj: rijeka.nacrtajZvono },
+  luka: { sirina: 320, visina: 180, crtaj: rijeka.nacrtajLuku },
+  nosac: { sirina: 320, visina: 9, crtaj: rijeka.nacrtajNosac },
+  kolica: { sirina: 22, visina: 12, crtaj: rijeka.nacrtajKolica },
+  kuka: { sirina: 11, visina: 9, crtaj: rijeka.nacrtajKuku },
+
+  'sat-trg': { sirina: 22, visina: 60, crtaj: varazdin.nacrtajSatNaTrgu },
+  'tramvaj-zlatni': { ...varazdin.TRAMVAJ_ZLATNI, kadrova: 2, crtaj: varazdin.nacrtajTramvaj },
+  'varazdin-daleko': { sirina: 480, visina: 180, crtaj: (p) => varazdin.nacrtajDaleko(p, 480) },
+  'varazdin-sredina': { sirina: 720, visina: 180, crtaj: (p) => varazdin.nacrtajSredinu(p, 720) },
+  'varazdin-tlo': { sirina: 1120, visina: 180, crtaj: (p) => varazdin.nacrtajTlo(p, 1120) },
+  'gradska-vrata': { sirina: 90, visina: 100, crtaj: varazdin.nacrtajVrata },
+  bacve: { sirina: 43, visina: 23, crtaj: varazdin.nacrtajBacve },
+  bunar: { sirina: 36, visina: 40, crtaj: varazdin.nacrtajBunar },
+  lampion: { sirina: 15, visina: 47, crtaj: varazdin.nacrtajLampion },
+  kocija: { sirina: 84, visina: 46, crtaj: varazdin.nacrtajKociju },
+  stafelaj: { sirina: 24, visina: 35, kadrova: 2, crtaj: varazdin.nacrtajStafelaj },
+  sijeno: { sirina: 44, visina: 38, kadrova: 2, crtaj: varazdin.nacrtajSijeno },
+  'toranj-varazdin': { sirina: 62, visina: 128, crtaj: varazdin.nacrtajToranj },
+  krmaca: { sirina: 32, visina: 18, kadrova: 2, crtaj: varazdin.nacrtajKrmacu },
+  'okvir-barok': { ...varazdin.OKVIR_BAROK, crtaj: varazdin.nacrtajOkvir },
+  'jozo-perika': { sirina: 16, visina: 16, kadrova: 4, crtaj: varazdin.nacrtajJozuSPerikom },
+  'portret-jozo-perika': { sirina: 32, visina: 32, crtaj: varazdin.nacrtajPortretJozeSPerikom },
+  'kapa-garde': { sirina: 10, visina: 11, crtaj: varazdin.nacrtajKapu },
+  'suvenir-varazdin': { sirina: 32, visina: 32, crtaj: varazdin.nacrtajPero },
+  'slika-1776': { ...varazdin.SLIKA_1776, crtaj: varazdin.nacrtajSliku },
+  'trg-varazdin': { sirina: 320, visina: 180, crtaj: varazdin.nacrtajTrg },
+  'kuca-kante': { ...varazdin.KUCA, kadrova: 4, crtaj: varazdin.nacrtajKucu },
+  'kanta-voda': { sirina: 9, visina: 9, kadrova: 2, crtaj: varazdin.nacrtajKantu },
+  iskra: { sirina: 5, visina: 7, crtaj: varazdin.nacrtajIskru },
+  mlaz: { sirina: 12, visina: 14, crtaj: varazdin.nacrtajMlaz },
+  zvjezdica: { sirina: 9, visina: 9, crtaj: sucelje.nacrtajZvjezdicu },
+
   'velebit-daleko': { sirina: putem.KRUG, visina: 180, crtaj: gospic.nacrtajVelebit },
   'lika-sredina': { sirina: putem.KRUG, visina: 180, crtaj: gospic.nacrtajLiku },
   'velebit-sredina': { sirina: putem.KRUG, visina: 180, crtaj: gospic.nacrtajKamenjar },
@@ -266,6 +319,7 @@ const SLIKE: Record<string, Slika> = {
   'uvod-misao': { ...uvod.UVOD_MISAO, crtaj: uvod.nacrtajUvodMisao },
 
   soba: { sirina: 320, visina: 180, crtaj: vitrina.nacrtajSobu },
+  polica: { sirina: vitrina.POLICA.sirina, visina: vitrina.POLICA.visina, crtaj: vitrina.nacrtajPolicu },
   'suvenir-nepoznat': { sirina: 32, visina: 32, crtaj: vitrina.nacrtajPraznuPolicu },
 
   plocica: { ...PLOCICA, kadrova: KADAR_OKRET + 1, crtaj: nacrtajPlocicu },
@@ -320,6 +374,10 @@ for (const [ime, izgled] of [...izgledi, ...Object.entries(VARIJANTE)]) {
 dalmacija.BOJE_TONOVA.forEach((_, i) => {
   const { sirina, visina } = dalmacija.STEPENICA;
   SLIKE[`ton-${i}`] = { sirina, visina, kadrova: 2, crtaj: (p, kadar) => dalmacija.nacrtajTon(p, kadar, i) };
+});
+
+rijeka.TERETI.forEach(({ sirina, visina }, i) => {
+  SLIKE[`teret-${i}`] = { sirina, visina, crtaj: (p) => rijeka.nacrtajTeret(p, i) };
 });
 
 for (const ime of vitrina.IMENA_SLIKA) {

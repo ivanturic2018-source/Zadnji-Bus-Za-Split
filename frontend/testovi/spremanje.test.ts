@@ -63,6 +63,16 @@ describe('spremljena igra', () => {
     expect(provjeriZapis(vrijednost)).toEqual({ vrsta: 'ostecena' });
   });
 
+  it('stara igra iza Rijeke dobije novi rok, a ona prije nje ne', () => {
+    const obavljeno = (mjesto: string) => {
+      const provjereno = provjeriZapis({ ...zapis, mjesto });
+      return provjereno.vrsta === 'igra' ? provjereno.stanje.obavljeno : [];
+    };
+    expect(obavljeno('gospic')).toContain('rijeka/rok');
+    for (const mjesto of ['karlovac', 'rijeka']) expect(obavljeno(mjesto)).not.toContain('rijeka/rok');
+    expect(provjeriZapis(provjeriZapis({ ...zapis, mjesto: 'split' }))).toEqual({ vrsta: 'ostecena' });
+  });
+
   it('ispravna prođe provjeru', () => {
     expect(provjeriZapis(zapis).vrsta).toBe('igra');
   });

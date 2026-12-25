@@ -45,7 +45,8 @@
           "slika": "suvenir-brod",
           "naslov": "Suvenir: stara knjiga bajki",
           "tekst": "O šegrtima, šumama i dugom putu do kuće. Zadnja stranica nedostaje, baš kao i tebi."
-        }
+        },
+        { "tko": null, "tekst": "Jedna je stranica podcrtana olovkom. Knjiga je sad i u vitrini, u glavnom izborniku." }
       ]
     }
   },

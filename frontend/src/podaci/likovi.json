@@ -451,5 +451,113 @@
       "star": true,
       "pozadina": "#2ba7b8"
     }
+  },
+  "nevija": {
+    "ime": "Nona Nevija",
+    "izgled": {
+      "koza": "#f3b98a",
+      "kosa": "#e4dbe6",
+      "frizura": "pundja",
+      "pokrivalo": "letacka",
+      "gore": "#7d432f",
+      "dolje": "#4a5a8c",
+      "star": true,
+      "pozadina": "#9fb0c4"
+    }
+  },
+  "berto": {
+    "ime": "Dizaličar Berto",
+    "izgled": {
+      "koza": "#e8a273",
+      "kosa": "#5e4a5a",
+      "frizura": "kratka",
+      "pokrivalo": "silterica",
+      "bojaPokrivala": "#f4c63d",
+      "brkovi": true,
+      "gore": "#f2a33a",
+      "dolje": "#4a5a8c",
+      "pozadina": "#8e9bb0"
+    }
+  },
+  "silvano": {
+    "ime": "Meteorolog Silvano",
+    "izgled": {
+      "koza": "#fbcfa4",
+      "kosa": "#b9a9c9",
+      "frizura": "celav",
+      "naocale": true,
+      "gore": "#2fa39a",
+      "dolje": "#d9b98c",
+      "star": true,
+      "pozadina": "#b4bfcc"
+    }
+  },
+  "zvoncar": {
+    "ime": "Zvončar",
+    "izgled": {
+      "koza": "#eaa878",
+      "kosa": "#33233f",
+      "frizura": "kratka",
+      "pokrivalo": "zvoncar",
+      "brkovi": true,
+      "gore": "#f4eee6",
+      "dolje": "#ffffff",
+      "tregeri": "#f4c63d",
+      "pozadina": "#a5b8a0"
+    }
+  },
+  "leopold": {
+    "ime": "Kapetan Leopold",
+    "izgled": {
+      "koza": "#f3b98a",
+      "kosa": "#5e3423",
+      "frizura": "kratka",
+      "pokrivalo": "krznena",
+      "brkovi": true,
+      "gore": "#c4303a",
+      "dolje": "#fffaf0",
+      "tregeri": "#ffe29a",
+      "pozadina": "#2c3f86"
+    }
+  },
+  "eleonora": {
+    "ime": "Grofica Eleonora",
+    "izgled": {
+      "koza": "#fbd9bc",
+      "kosa": "#f4f1fa",
+      "frizura": "pundja",
+      "pokrivalo": "perika",
+      "gore": "#8a5bb0",
+      "dolje": "#8a5bb0",
+      "suknja": true,
+      "pregaca": "#ffe29a",
+      "pozadina": "#4a62b0"
+    }
+  },
+  "franc": {
+    "ime": "Kočijaš Franc",
+    "izgled": {
+      "koza": "#e8a273",
+      "kosa": "#8d83a3",
+      "frizura": "kratka",
+      "pokrivalo": "trorog",
+      "gore": "#4b6b45",
+      "dolje": "#7d5a43",
+      "star": true,
+      "pozadina": "#6b5a8a"
+    }
+  },
+  "ignac": {
+    "ime": "Slikar Ignac",
+    "izgled": {
+      "koza": "#f6bf8f",
+      "kosa": "#33233f",
+      "frizura": "duga",
+      "pokrivalo": "beretka",
+      "brkovi": true,
+      "gore": "#fff1d0",
+      "dolje": "#33334f",
+      "pozadina": "#8a5a62"
+    }
   }
 }

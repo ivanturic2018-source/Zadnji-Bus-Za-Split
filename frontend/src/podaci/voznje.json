@@ -191,6 +191,9 @@
       },
       {
         "redci": [
+          { "ako": "tajna/glavni-grad", "tko": null, "naslov": "Radio", "tekst": "\"A sad vijesti iz glavnog grada Varaždina.\"" },
+          { "ako": "tajna/glavni-grad", "tko": "mate", "tekst": "Jesu li rekli..." },
+          { "ako": "tajna/glavni-grad", "tko": "stef", "tekst": "Kaj? Pa di bi drugdje bile vijesti?" },
           { "tko": null, "tekst": "Mate svira. Kombi poskakuje u ritmu, a ritam je Matin, pa nitko ne zna kad." },
           { "tko": "stef", "tekst": "Zanimljivo! Koja je to pjesma?" },
           { "tko": "mate", "tekst": "Mislio sam da ćete vi meni reći." },
@@ -231,8 +234,8 @@
     "dolazak": "Mate je zaspao s tamburicom u rukama.\nTako je, kažu, svirao najbolje."
   },
   "karlovac": {
-    "do": "gospic",
-    "minute": 120,
+    "do": "rijeka",
+    "minute": 85,
     "vozilo": "pcelar",
     "brzina": 75,
     "krajolik": "lika",
@@ -242,7 +245,7 @@
         "redci": [
           { "tko": "joso", "tekst": "Samo se nemoj micat." },
           { "tko": "mate", "tekst": "Koliko dugo?" },
-          { "tko": "joso", "tekst": "Do Gospića." }
+          { "tko": "joso", "tekst": "Do Rijeke." }
         ]
       },
       {
@@ -287,6 +290,74 @@
       }
     ],
     "dolazak": "Mate je zaspao, a da nije pomaknuo ni obrvu.\nPčele su ga proglasile cvijetom."
+  },
+  "rijeka": {
+    "do": "gospic",
+    "minute": 75,
+    "vozilo": "motor",
+    "brzina": 125,
+    "krajolik": "kvarner",
+    "kisa": true,
+    "vozi": "Nona Nevija, motor s prikolicom",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "nevija", "tekst": "Drž se! Kočnicu imam, ali joj ne virujem." },
+          { "tko": "mate", "tekst": "A smijemo li ovako po kiši?" },
+          { "tko": "nevija", "tekst": "Po kojoj kiši?" },
+          { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo sjedi Mati na glavi. Ima male naočale za letenje. Nitko ne zna otkud.)" }
+        ]
+      },
+      {
+        "dogadaj": "kraj-kise",
+        "redci": [
+          { "tko": "mate", "tekst": "Stala je. Točno ovdje. Po crti." },
+          { "tko": "nevija", "tekst": "Tu je tabla. Kiša je gradska, dalje nema dozvolu." }
+        ]
+      },
+      {
+        "dogadaj": "prikolica",
+        "redci": [
+          { "tko": "mate", "tekst": "Nevija, zašto ste sad IZA mene?" },
+          { "tko": "nevija", "tekst": "Prvi put da me netko pretekao, i to moja prikolica. Ponosna sam na nju." }
+        ]
+      },
+      {
+        "dogadaj": "brda",
+        "redci": [
+          { "tko": "mate", "tekst": "A more? Vozili smo se uz njega cijelo vrijeme." },
+          { "tko": "nevija", "tekst": "Ostalo je doli, pod maglom. Tko ga želi vidit, mora prvo malo ne vidit." },
+          { "tko": "nevija", "tekst": "Sad idu zavoji. Reci ako ti šta smeta, pa ću ubrzat." }
+        ]
+      }
+    ],
+    "pitanje": "Nevija dodaje gas. Što ćeš?",
+    "odgovori": [
+      {
+        "natpis": "Možete li malo sporije?",
+        "ucinak": { "energija": 3 },
+        "poslije": [
+          { "tko": "nevija", "tekst": "Mogu. Evo, sad sam sporija od aviona." }
+        ]
+      },
+      {
+        "natpis": "Možete li brže?",
+        "ucinak": { "energija": -5 },
+        "poslije": [
+          { "tko": "nevija", "tekst": "Napokon neko normalan! Drži pijetla!" },
+          { "tko": null, "tekst": "Jozo je zatvorio oči. Prvi put u životu, tvrdi." }
+        ]
+      },
+      {
+        "natpis": "Zatvori oči",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": "mate", "tekst": "Ako ne vidim, ne idemo brzo." },
+          { "tko": "nevija", "tekst": "Tako i ja vozim." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao u zavoju, probudio se u idućem.\nCesta je nestala, pojavile su se ovce."
   },
   "gospic": {
     "do": "zadar",

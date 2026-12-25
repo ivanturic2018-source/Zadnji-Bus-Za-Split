@@ -13,6 +13,7 @@ import { Prizor, podaciMjesta } from '../sustavi/mjesto';
 import { ucitajIgru, type SpremljenaIgra, type Zapis } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
 import { danISat } from '../sustavi/vrijeme';
+import { nakonMiniIgre } from '../sustavi/tajna';
 import { uvodVidjen } from '../sustavi/uvod';
 import { imaVoznju, nazivMjesta } from '../sustavi/voznje';
 import { ucitajZbirku } from '../sustavi/zbirka';
@@ -71,7 +72,8 @@ export class Izbornik extends Phaser.Scene {
       if (stavka.id === 'nastavi') return { ...stavka, ...this.opisSpremljene() };
       if (stavka.id === 'suveniri') {
         const { suveniri, zavrseci: otkljucani } = ucitajZbirku();
-        const broj = suveniri.length + otkljucani.length;
+        // Tajni suvenir nije u ovom zbroju, da se ne oda.
+        const broj = karta.ruta.filter(({ mjesto }) => suveniri.includes(mjesto)).length + otkljucani.length;
         const ukupno = karta.ruta.length + zavrseci.length;
         return { ...stavka, stanje: stavka.stanje!.replace('{broj}', `${broj}`).replace('{ukupno}', `${ukupno}`) };
       }
@@ -153,8 +155,7 @@ export class Izbornik extends Phaser.Scene {
     await this.pomakniPlocu(true);
     await this.tama.zatamni();
     if (!gotovaMiniIgra) this.scene.start('Mjesto', { ime: mjesto, uvod: mjesto === 'vukovar' && x === undefined, x });
-    else if (imaVoznju(mjesto)) this.scene.start('Karta', { iz: mjesto });
-    else this.scene.start('Trk');
+    else this.scene.start(...nakonMiniIgre(mjesto));
   }
 
   /** Ploča se povuče iznad ekrana ili opet spusti; dok je nema, popis ne prima pritiske. */

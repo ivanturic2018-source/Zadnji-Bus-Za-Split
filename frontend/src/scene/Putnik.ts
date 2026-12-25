@@ -19,8 +19,9 @@ import { zdesna, type UlazLjestvice } from './Ljestvica';
 const { putnik: t } = tekstovi;
 const RUB = 8;
 const DESNO = SIRINA - RUB;
-const PRVI_REDAK = 45;
-const VISINA_RETKA = 13;
+const PRVI_REDAK = 43;
+const VISINA_RETKA = 12;
+const VISINA_GUMBA = 13;
 /** Širina polja za prethodnog i idućeg putnika. */
 const SUSJED = 70;
 /** Lijevi rubovi tekstova i sredine stupaca s oznakama. */
@@ -76,21 +77,21 @@ export class Putnik extends Phaser.Scene {
   private susjed(x: number, natpis: string, tipke: string[], otvori: () => void): void {
     const y = VISINA - 15;
     const ulijevo = x === RUB;
-    this.add.rectangle(x, y, SUSJED, VISINA_RETKA, boja(OSNOVNE.ploca)).setOrigin(0);
+    this.add.rectangle(x, y, SUSJED, VISINA_GUMBA, boja(OSNOVNE.ploca)).setOrigin(0);
     this.sredina(x + SUSJED / 2 + (ulijevo ? 5 : -5), y - 1, natpis, OSNOVNE.krema);
     const strelica = this.add.graphics().fillStyle(boja(OSNOVNE.zlatna));
     for (let i = 0; i < 4; i++) strelica.fillRect(ulijevo ? x + 5 + i : x + SUSJED - 6 - i, y + 6 - i, 1, i * 2 + 1);
-    this.add.zone(x, y - 4, SUSJED, VISINA_RETKA + 6).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', otvori);
+    this.add.zone(x, y - 4, SUSJED, VISINA_GUMBA + 6).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', otvori);
     for (const tipka of tipke) this.input.keyboard!.on(`keydown-${tipka}`, otvori);
   }
 
   private nacrtajPut(put: Record<string, Dionica>): void {
     const { mjesto, kako, igra, suvenir, mama } = t.stupci;
-    napisi(this, X.mjesto, PRVI_REDAK - 14, mjesto, OSNOVNE.plocaTekst);
-    napisi(this, X.kako, PRVI_REDAK - 14, kako, OSNOVNE.plocaTekst);
-    napisi(this, X.igra, PRVI_REDAK - 14, igra, OSNOVNE.plocaTekst);
-    this.sredina(X.suvenir, PRVI_REDAK - 14, suvenir, OSNOVNE.plocaTekst);
-    this.sredina(X.mama, PRVI_REDAK - 14, mama, OSNOVNE.plocaTekst);
+    napisi(this, X.mjesto, PRVI_REDAK - 13, mjesto, OSNOVNE.plocaTekst);
+    napisi(this, X.kako, PRVI_REDAK - 13, kako, OSNOVNE.plocaTekst);
+    napisi(this, X.igra, PRVI_REDAK - 13, igra, OSNOVNE.plocaTekst);
+    this.sredina(X.suvenir, PRVI_REDAK - 13, suvenir, OSNOVNE.plocaTekst);
+    this.sredina(X.mama, PRVI_REDAK - 13, mama, OSNOVNE.plocaTekst);
 
     karta.ruta.forEach(({ mjesto: ime, naziv }, i) => {
       const y = PRVI_REDAK + i * VISINA_RETKA;

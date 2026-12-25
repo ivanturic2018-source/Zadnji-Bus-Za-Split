@@ -9,8 +9,8 @@ const O = OSNOVNE.obrub;
 const DRVO = { srednje: '#a5623f', svijetlo: '#d98a5a', tamno: '#7d432f', dubina: '#4a2a2a' };
 const KULEN = { osnovna: '#a82a2f', svijetla: '#dc5642', spaga: '#f3dba8' };
 
-/** Police za devet suvenira, svaki 32x32. */
-export const POLICA = { prva: 4, korak: 35, y: 82, velicina: 32 };
+/** Police za suvenir iz svakog mjesta i jedan tajni, svaki 32x32. Šire su od ekrana, pa klize. */
+export const POLICA = { prva: 4, korak: 35, y: 82, velicina: 32, mjesta: 11, sirina: 389, visina: 43 };
 /** Šest uokvirenih slika na zidu iznad vitrine. */
 export const OKVIR = { prvi: 7, korak: 52, y: 28, sirina: 46, visina: 36 };
 
@@ -29,15 +29,21 @@ export function nacrtajSobu(p: Platno): void {
 
   p.r(0, 66, 320, 58, O).r(0, 67, 320, 13, DRVO.srednje).r(0, 67, 320, 1, DRVO.svijetlo).r(0, 78, 320, 2, DRVO.tamno);
   p.r(0, 80, 320, 37, DRVO.tamno).r(0, 117, 320, 6, DRVO.srednje).r(0, 117, 320, 1, DRVO.svijetlo);
-  for (let i = 0; i < 9; i++) {
-    const x = POLICA.prva + i * POLICA.korak;
-    p.r(x - 1, 81, 34, 36, O).r(x, 82, 32, 34, DRVO.dubina);
-    // Milje: ispod svega što vrijedi mora biti milje
-    for (let k = 0; k < 4; k++) p.krug(x + 4 + k * 8, 117, 3, '#fffaf0').krug(x + 4 + k * 8, 118, 1, '#d9cbd6');
-    p.r(x, 114, 32, 3, '#fffaf0');
-  }
 
   p.r(0, 124, 320, 56, O).r(1, 125, 318, 54, OSNOVNE.ploca).r(1, 125, 318, 1, OSNOVNE.plocaSvijetla);
+}
+
+/** Pretinci vitrine u jednom redu. */
+export function nacrtajPolicu(p: Platno): void {
+  const { sirina, visina, mjesta, prva, korak } = POLICA;
+  p.r(0, 0, sirina, visina - 7, DRVO.tamno).r(0, visina - 7, sirina, 6, DRVO.srednje).r(0, visina - 7, sirina, 1, DRVO.svijetlo);
+  for (let i = 0; i < mjesta; i++) {
+    const x = prva + i * korak;
+    p.r(x - 1, 0, 34, 36, O).r(x, 1, 32, 34, DRVO.dubina);
+    // Milje: ispod svega što vrijedi mora biti milje
+    for (let k = 0; k < 4; k++) p.krug(x + 4 + k * 8, 36, 3, '#fffaf0').krug(x + 4 + k * 8, 37, 1, '#d9cbd6');
+    p.r(x, 33, 32, 3, '#fffaf0');
+  }
 }
 
 /** Prazno mjesto na polici, s paučinom u kutu. */
