@@ -1,15 +1,15 @@
 import express, { Router, type RequestHandler } from 'express';
 import type { Baza } from '../baza/baza.ts';
 import { izracunajBodove } from '../bodovi.ts';
-import pravila from '../pravila.json' with { type: 'json' };
+import { koliko } from '../provjere/koliko.ts';
 import { provjeriRezultat } from '../provjere/rezultat.ts';
 
-/** Slanje rezultata i deset najboljih. */
+/** Slanje rezultata i popis najboljih, bez "?koliko=" njih deset. */
 export function ruteRezultata(baza: Baza, ogranicenje: RequestHandler): Router {
   const rute = Router();
 
-  rute.get('/', (_zahtjev, odgovor) => {
-    odgovor.json(baza.najbolji(pravila.naLjestvici));
+  rute.get('/', (zahtjev, odgovor) => {
+    odgovor.json(baza.najbolji(koliko(zahtjev.query.koliko)));
   });
 
   // Ograničenje je prvo, pa se previše zahtjeva odbije prije čitanja sadržaja.

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { jeDrzan, naGumb, pokaziGumbe, type Gumb } from './dodir';
+import { jeDrzan, naGumb, pokaziGumbe, prikazaniGumbi, type Gumb } from './dodir';
 
 type Tipke = Record<
   'lijevo' | 'desno' | 'gore' | 'dolje' | 'a' | 'd' | 'w' | 's' | 'trk',
@@ -36,7 +36,8 @@ export function preuzmi(dogadaj: KeyboardEvent): boolean {
 /** Tipke i gumbi na ekranu na jednom mjestu; scene ne moraju znati odakle pritisak dolazi. */
 export class Kontrole {
   private readonly tipke: Tipke;
-  private readonly gumbi: readonly Gumb[];
+  /** Prikazuju se nakon pauze; dok je otvoren popis, to su gumbi za biranje. */
+  private gumbi: readonly Gumb[];
   /** Bilježi se iz događaja, da se ne izgubi pritisak kraći od jednog kadra. */
   private readonly pritisci = new Set<Pritisak>();
   /** Dok je otvoren popis s izborom, sve pritiske osim pauze prima on. */
@@ -114,6 +115,7 @@ export class Kontrole {
   /** Na Esc zaustavi scenu i otvori pauzu. Vraća true ako je scena zaustavljena. */
   pauziraj(): boolean {
     if (!this.pritisci.delete('pauza')) return false;
+    this.gumbi = prikazaniGumbi();
     this.scena.scene.launch('Pauza', { iz: this.scena.scene.key });
     this.scena.scene.pause();
     return true;

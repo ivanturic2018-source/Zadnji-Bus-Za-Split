@@ -1,10 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { Rezultat } from '../provjere/rezultat.ts';
+import { ISPRED, POPIS, UNOS, zaPopis, zaUnos, type RedakBaze, type RedakLjestvice } from './upiti.ts';
 
-export interface RedakLjestvice extends Rezultat {
-  mjesto: number;
-  bodovi: number;
-}
+const MAPA = resolve(import.meta.dirname, '../../cloudflare/migracije');
+/** Iste datoteke stvaraju i tablicu na internetu. */
+const TABLICA = readFileSync(resolve(MAPA, '0001_rezultati.sql'), 'utf8');
 
 export interface Baza {
   /** Sprema rezultat i vraća njegovo mjesto na ljestvici. */
@@ -16,51 +18,22 @@ export interface Baza {
 /** @param putanja Datoteka baze, ili ":memory:" za privremenu bazu u testovima. */
 export function otvoriBazu(putanja: string): Baza {
   const baza = new DatabaseSync(putanja);
-  baza.exec(`
-    CREATE TABLE IF NOT EXISTS rezultati (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nadimak TEXT NOT NULL,
-      minute INTEGER NOT NULL,
-      kulen INTEGER NOT NULL,
-      suveniri INTEGER NOT NULL,
-      mama_pozivi INTEGER NOT NULL,
-      odlicne_mini_igre INTEGER NOT NULL,
-      bodovi INTEGER NOT NULL,
-      vrijeme_unosa TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-    ) STRICT;
-    CREATE INDEX IF NOT EXISTS poredak ON rezultati (bodovi DESC, minute, id);
-  `);
+  baza.exec(TABLICA);
+  // Baza napravljena prije nego što se pamtio put dobije samo novi stupac; rezultati ostaju.
+  const stupci = baza.prepare("SELECT name FROM pragma_table_info('rezultati')").all();
+  if (!stupci.some(({ name }) => name === 'put')) baza.exec('ALTER TABLE rezultati ADD COLUMN put TEXT');
 
-  // Vrijednosti idu samo kroz parametre, nikad spajanjem teksta.
-  const unos = baza.prepare(`
-    INSERT INTO rezultati (nadimak, minute, kulen, suveniri, mama_pozivi, odlicne_mini_igre, bodovi)
-    VALUES (:nadimak, :minute, :kulen, :suveniri, :mamaPozivi, :odlicneMiniIgre, :bodovi)
-  `);
-  // Kod istih bodova prvi je onaj s manje minuta, a zatim onaj koji je prije stigao.
-  const ispred = baza.prepare(`
-    SELECT COUNT(*) AS broj FROM rezultati
-    WHERE bodovi > :bodovi
-      OR (bodovi = :bodovi AND minute < :minute)
-      OR (bodovi = :bodovi AND minute = :minute AND id < :id)
-  `);
-  const popis = baza.prepare(`
-    SELECT nadimak, minute, kulen, suveniri, mama_pozivi AS mamaPozivi,
-      odlicne_mini_igre AS odlicneMiniIgre, bodovi
-    FROM rezultati
-    ORDER BY bodovi DESC, minute, id
-    LIMIT :koliko
-  `);
+  const unos = baza.prepare(UNOS);
+  const ispred = baza.prepare(ISPRED);
+  const popis = baza.prepare(POPIS);
 
   return {
-    spremi({ nadimak, minute, kulen, suveniri, mamaPozivi, odlicneMiniIgre }, bodovi) {
-      const id = unos.run({ nadimak, minute, kulen, suveniri, mamaPozivi, odlicneMiniIgre, bodovi }).lastInsertRowid;
-      const { broj } = ispred.get({ bodovi, minute, id }) as { broj: number };
+    spremi(rezultat, bodovi) {
+      const { id } = unos.get(...zaUnos(rezultat, bodovi)) as { id: number };
+      const { broj } = ispred.get(bodovi, rezultat.minute, id) as { broj: number };
       return broj + 1;
     },
-    najbolji(koliko) {
-      const redci = popis.all({ koliko }) as unknown as Omit<RedakLjestvice, 'mjesto'>[];
-      return redci.map((redak, i) => ({ mjesto: i + 1, ...redak }));
-    },
+    najbolji: (koliko) => zaPopis(popis.all(koliko) as unknown as RedakBaze[]),
     zatvori: () => baza.close(),
   };
 }

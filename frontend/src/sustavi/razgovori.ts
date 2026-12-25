@@ -106,6 +106,12 @@ export function tekstoviMjesta(mjesto: ImeMjesta): TekstoviMjesta {
   return mjesta[mjesto];
 }
 
+/** Kako se zvao odgovor kojim je riješen glavni problem mjesta, npr. "Popravi ogradu". */
+export function opisOdluke(mjesto: ImeMjesta, nacin: 'A' | 'B' | 'C'): string | undefined {
+  const glavni = Object.values(mjesta[mjesto].likovi).find((r): r is GlavniRazgovor => 'izbor' in r);
+  return glavni?.izbor[nacin].natpis;
+}
+
 export function razgovorS(mjesto: ImeMjesta, lik: ImeLika): Razgovor {
   const razgovor = mjesta[mjesto].likovi[lik];
   if (!razgovor) throw new Error(`Lik "${lik}" nema razgovor u mjestu "${mjesto}".`);

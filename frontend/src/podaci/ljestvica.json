@@ -8,6 +8,17 @@
   "tvoje": "Tvoje mjesto: {mjesto}. ({bodovi} bodova)",
   "ponovi": "Pokušaj ponovno",
   "natrag": "Glavni izbornik",
+  "uputa": "Odaberi putnika i vidi njegov put",
+  "putnik": {
+    "uneseno": "Upisano {datum}",
+    "sazetak": "Stigao {stigao}, kulen {kulen} %, bodova {bodovi}",
+    "stupci": { "mjesto": "Mjesto", "kako": "Kako je prošao", "igra": "Mini igra", "suvenir": "Suv.", "mama": "Mama" },
+    "ocjene": { "odlicno": "odlično", "prolaz": "prolaz", "lose": "loše" },
+    "da": "da",
+    "ne": "ne",
+    "bezPuta": "O ovom putu nema zapisanih pojedinosti.",
+    "natrag": "Natrag na ljestvicu"
+  },
   "nadimak": { "od": 2, "do": 15 },
   "upis": {
     "naslov": "Upiši se na ljestvicu",

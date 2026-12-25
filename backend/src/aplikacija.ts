@@ -3,6 +3,7 @@ import type { Baza } from './baza/baza.ts';
 import pravila from './pravila.json' with { type: 'json' };
 import { dopustiSamo } from './provjere/cors.ts';
 import { ogranici } from './provjere/ogranicenje.ts';
+import { PORUKE } from './poruke.ts';
 import { ruteRezultata } from './rute/rezultati.ts';
 import { rutaZdravlja } from './rute/zdravlje.ts';
 
@@ -18,12 +19,12 @@ const naGresku: ErrorRequestHandler = (greska: { status?: number; type?: string 
   if (odgovor.headersSent) {
     dalje(greska);
   } else if (greska.type === 'entity.too.large') {
-    odgovor.status(413).json({ greska: 'Poslani podaci su preveliki.' });
+    odgovor.status(413).json({ greska: PORUKE.preveliko });
   } else if (greska.status !== undefined && greska.status >= 400 && greska.status < 500) {
-    odgovor.status(400).json({ greska: 'Poslani podaci nisu ispravan JSON.' });
+    odgovor.status(400).json({ greska: PORUKE.nijeJson });
   } else {
     console.error(greska);
-    odgovor.status(500).json({ greska: 'Ljestvica trenutno ne radi. Pokušaj ponovno kasnije.' });
+    odgovor.status(500).json({ greska: PORUKE.kvar });
   }
 };
 
@@ -34,7 +35,7 @@ export function napraviAplikaciju({ baza, frontend, sada }: Dijelovi): Express {
   aplikacija.use('/api/zdravlje', rutaZdravlja());
   aplikacija.use('/api/rezultati', ruteRezultata(baza, ogranici({ ...pravila.slanje, ...(sada && { sada }) })));
   aplikacija.use((_zahtjev, odgovor) => {
-    odgovor.status(404).json({ greska: 'Ta adresa ne postoji.' });
+    odgovor.status(404).json({ greska: PORUKE.nemaAdrese });
   });
   aplikacija.use(naGresku);
   return aplikacija;

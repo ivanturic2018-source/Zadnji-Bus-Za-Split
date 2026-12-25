@@ -16,6 +16,7 @@ import { Obrat } from './scene/Obrat';
 import { Pauza } from './scene/Pauza';
 import { Postavke } from './scene/Postavke';
 import { Priprema } from './scene/Priprema';
+import { Putnik } from './scene/Putnik';
 import { Spica } from './scene/Spica';
 import { Trk } from './scene/Trk';
 import { Upis } from './scene/Upis';
@@ -61,6 +62,7 @@ const igra = new Phaser.Game({
     Uvod,
     Zbirka,
     Ljestvica,
+    Putnik,
     Mjesto,
     Traktor,
     TriTanjura,

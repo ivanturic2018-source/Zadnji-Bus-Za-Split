@@ -78,7 +78,9 @@ Uz to rade:
 - bodovi prema poglavlju 7, prikazani u odjavnoj špici
 - backend ljestvice: slanje rezultata, deset najboljih, provjere, ograničenje slanja i baza
 - ljestvica u igri i upis nadimka nakon špice, uz mogućnost preskakanja; bez backenda piše da nije dostupna
-- 129 automatskih testova u `frontend/testovi/` i 62 u `backend/testovi/`
+- gumbi gore, dolje i E za sve izbore na mobitelu
+- ljestvica s cijelim popisom (do 100 putnika) i pojedinostima svakog puta: kako je riješeno svako mjesto, ocjena mini igre, suvenir i mama
+- 130 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -116,6 +118,7 @@ Uz to rade:
 - [ ] Isprobati puni zaslon na pravom mobitelu. Provjeren je u Chromeu na računalu, simuliranim dodirom.
 - [x] Omogućiti ljestvicu na mobitelu u istoj mreži.
 - [x] Spremati i usred mjesta: "Nastavi" vraća Matu tamo gdje je bio nakon zadnje dovršene radnje.
+- [ ] Pustiti ljestvicu na internet, da radi i na objavljenoj igri. Kod je gotov i isproban (`backend/cloudflare/`), a treba još prijava na Cloudflare; koraci su u README-u.
 - [x] Napraviti git repozitorij, da postoji povijest promjena. Korijen mu je mapa `zadnji-bus`; `.env`, baza ljestvice, `node_modules` i `dist` ne spremaju se u njega.
 
 **Poznato ograničenje:** backend sam računa bodove, ali ne zna je li igra stvarno odigrana, pa se može poslati izmišljen rezultat unutar dopuštenih granica.
@@ -125,6 +128,7 @@ Uz to rade:
 **Općenito**
 
 - Radi se korak po korak; nakon svakog se čeka potvrda.
+- Kod izbora na mobitelu gumbi gore i dolje biraju, a E potvrđuje. Dodir retka prvo ga samo istakne, a idući ga potvrdi, da slučajan dodir ne potroši kulen. U izbornicima jedan dodir i dalje odmah otvara stavku.
 - Shift je trčanje, a jednostavna pauza dodana je već u koraku 1.
 - Na računalu se igra uvećava samo cijelim pikselima, pa oko slike može ostati rub. Na mobitelu slika uvijek ispuni visinu; rub ostaje samo lijevo i desno, jer su mobiteli duži od omjera 16:9, i u njemu su gumbi.
 - Ako igrač na mobitelu izađe iz punog zaslona, vraća ga sljedeći dodir. Preglednik puni zaslon dopušta samo na dodir, pa se ne može otvoriti sam.
@@ -170,6 +174,11 @@ Uz to rade:
 - Uvjeti i tekstovi završetaka su u `podaci/zavrseci.json`.
 
 **Ljestvica**
+
+- Za internet je odabran Cloudflare: besplatan je, radi i kad je računalo ugašeno, a baza D1 je također SQLite. Provjere, bodovi i upiti isti su kao u Express backendu (`backend/src/`), a različit je samo ulaz, `backend/cloudflare/ljestvica.ts`.
+- Uz rezultat se šalje i put po mjestima. Dokument ga ne traži, pa nije obavezan, ali se mora slagati s brojem suvenira, poziva i odličnih igara.
+- Na ljestvicu dolazi samo tko dovrši igru i upiše nadimak; nedovršeni putovi se ne bilježe.
+- Na internetu ljestvici smiju pristupiti dvije adrese: objavljena igra i igra na računalu.
 
 - Koristi se SQLite koji je ugrađen u Node.js, a TypeScript se pokreće izravno, bez prevođenja. Zato treba Node.js 24 ili noviji.
 - Slovo kojeg nema u fontu igre u tuđem nadimku prikaže se kao upitnik.

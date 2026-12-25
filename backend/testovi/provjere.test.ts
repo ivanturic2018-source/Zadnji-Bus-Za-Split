@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import karta from '../../frontend/src/podaci/karta.json' with { type: 'json' };
 import pravilaIgre from '../../frontend/src/podaci/pravila.json' with { type: 'json' };
 import { izracunajBodove } from '../src/bodovi.ts';
 import { procitajPostavke } from '../src/postavke.ts';
@@ -101,5 +102,37 @@ describe('postavke iz .env datoteke', () => {
     ['krivi port', { FRONTEND_ADRESA: 'http://localhost:5173', PORT: 'abc' }],
   ])('odbija: %s', (_opis, env) => {
     expect(() => procitajPostavke(env)).toThrow();
+  });
+});
+
+describe('put', () => {
+  const dionica = { nacin: 'B', ocjena: 'odlicno', suvenir: true, mama: true };
+  const osnova = { ...primjer, suveniri: 1, mamaPozivi: 1, odlicneMiniIgre: 1 };
+
+  it('prihvaća poznata mjesta i odbacuje nepoznata polja', () => {
+    expect(provjeriRezultat({ ...osnova, put: { zadar: { ...dionica, visak: '<b>' } } })).toEqual({
+      rezultat: { ...osnova, put: { zadar: dionica } },
+    });
+  });
+
+  it.each<[string, unknown]>([
+    ['nije objekt', 'zadar'],
+    ['prazan zapis', null],
+    ['nepoznato mjesto', { atlantida: dionica }],
+    ['ime koje postoji na svakom objektu', { constructor: dionica }],
+    ['nepoznat način', { zadar: { ...dionica, nacin: 'D' } }],
+    ['nepoznata ocjena', { zadar: { ...dionica, ocjena: 'super' } }],
+    ['suvenir koji nije da ili ne', { zadar: { ...dionica, suvenir: 1 } }],
+    ['ne slaže se s brojem suvenira', { zadar: { ...dionica, suvenir: false } }],
+    ['ne slaže se s brojem poziva', { zadar: { ...dionica, mama: false } }],
+    ['ne slaže se s brojem odličnih igara', { zadar: { ...dionica, ocjena: 'lose' } }],
+  ])('odbija: %s', (_opis, put) => {
+    expect(provjeriRezultat({ ...osnova, put })).toEqual({ greska: 'Podaci o putu nisu ispravni.' });
+  });
+
+  it('mjesta, načini i ocjene isti su kao u igri', () => {
+    expect(pravila.mjesta).toEqual(karta.ruta.map((m) => m.mjesto));
+    expect(pravila.ocjene).toEqual(Object.keys(pravilaIgre.miniIgre));
+    for (const nacin of pravila.nacini) expect(pravilaIgre.radnje).toHaveProperty(nacin);
   });
 });

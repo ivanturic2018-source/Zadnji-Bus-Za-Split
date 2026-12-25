@@ -39,6 +39,9 @@ export function pokaziGumbe(gumbi: readonly Gumb[]): void {
   crtaj(gumbi);
 }
 
+/** Što se trenutno prikazuje, da se nakon popisa ili pauze vrati isto. */
+export const prikazaniGumbi = (): readonly Gumb[] => vidljivi;
+
 /** Sučelje koje crta gumbe javi se jednom, pri pokretanju igre. */
 export function crtajGumbe(crtanje: (gumbi: readonly Gumb[]) => void): void {
   crtaj = crtanje;

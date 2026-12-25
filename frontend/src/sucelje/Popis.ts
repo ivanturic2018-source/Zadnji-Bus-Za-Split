@@ -37,6 +37,7 @@ const boja = (hex: string) => Phaser.Display.Color.HexStringToColor(hex).color;
 export class Popis<S extends Stavka> extends Phaser.GameObjects.Container {
   private odabran = 0;
   private aktivan = true;
+  private potvrdaDrugimDodirom = false;
   private readonly stavke: S[];
   private readonly pruga: Phaser.GameObjects.Rectangle;
   private readonly kulen: Phaser.GameObjects.Image;
@@ -88,10 +89,14 @@ export class Popis<S extends Stavka> extends Phaser.GameObjects.Container {
     }
     const zona = scena.add.zone(0, y, this.sirina, VISINA_RETKA).setOrigin(0);
     zona.setInteractive({ useHandCursor: true });
-    zona.on('pointerover', () => this.odaberi(i));
-    zona.on('pointerdown', () => {
+    // Prst nema "prelazak preko": Phaser ga javi zajedno s dodirom, pa bi redak uvijek već bio istaknut.
+    zona.on('pointerover', (pokazivac: Phaser.Input.Pointer) => {
+      if (!pokazivac.wasTouch) this.odaberi(i);
+    });
+    zona.on('pointerdown', (pokazivac: Phaser.Input.Pointer) => {
+      const samoIstakni = this.potvrdaDrugimDodirom && pokazivac.wasTouch && i !== this.odabran;
       this.odaberi(i);
-      this.potvrdi();
+      if (!samoIstakni) this.potvrdi();
     });
     this.add([redak.natpis, redak.stanje, redak.razina, ...redak.cijene, zona]);
     return redak;
@@ -104,6 +109,12 @@ export class Popis<S extends Stavka> extends Phaser.GameObjects.Container {
   prikvaciZaEkran(): this {
     this.setScrollFactor(0);
     for (const dio of this.list) (dio as Phaser.GameObjects.Zone).setScrollFactor(0);
+    return this;
+  }
+
+  /** Za odluke koje nešto koštaju: dodir drugog retka ga istakne, a tek idući ga potvrdi. */
+  prviDodirSamoIstakne(): this {
+    this.potvrdaDrugimDodirom = true;
     return this;
   }
 

@@ -1,5 +1,19 @@
 import pravila from '../pravila.json' with { type: 'json' };
 
+/** Kako je igrač prošao jedno mjesto. */
+export interface Dionica {
+  /** Kako je riješio glavni problem: A kulenom, B radom, C novcem. */
+  nacin?: string;
+  /** Ocjena mini igre. */
+  ocjena?: string;
+  suvenir: boolean;
+  /** Javio se mami. */
+  mama: boolean;
+}
+
+/** Dionice po imenu mjesta. */
+export type Put = Record<string, Dionica>;
+
 export interface Rezultat {
   nadimak: string;
   minute: number;
@@ -7,6 +21,8 @@ export interface Rezultat {
   suveniri: number;
   mamaPozivi: number;
   odlicneMiniIgre: number;
+  /** Nije obavezan; bez njega ljestvica ne zna pojedinosti o putu. */
+  put?: Put;
 }
 
 export type Provjera = { rezultat: Rezultat } | { greska: string };
@@ -15,6 +31,30 @@ type Brojka = keyof typeof pravila.granice;
 
 /** Slova bilo koje abecede, pa prolaze i č, ć, ž, š, đ. */
 const DOPUSTENO = /^[\p{L}0-9 _-]+$/u;
+
+const jeObjekt = (x: unknown): x is Record<string, unknown> =>
+  typeof x === 'object' && x !== null && !Array.isArray(x);
+const jeJedanOd = (x: unknown, dopusteno: string[]): x is string | undefined =>
+  x === undefined || (typeof x === 'string' && dopusteno.includes(x));
+
+/** Vraća samo poznata polja, ili `null` ako nešto nije u redu ili se ne slaže s brojkama. */
+function provjeriPut(zapis: unknown, r: Omit<Rezultat, 'nadimak' | 'put'>): Put | null {
+  if (!jeObjekt(zapis)) return null;
+  const put: Put = {};
+  for (const [mjesto, dionica] of Object.entries(zapis)) {
+    if (!pravila.mjesta.includes(mjesto) || !jeObjekt(dionica)) return null;
+    const { nacin, ocjena, suvenir, mama } = dionica;
+    if (!jeJedanOd(nacin, pravila.nacini) || !jeJedanOd(ocjena, pravila.ocjene)) return null;
+    if (typeof suvenir !== 'boolean' || typeof mama !== 'boolean') return null;
+    put[mjesto] = { ...(nacin && { nacin }), ...(ocjena && { ocjena }), suvenir, mama };
+  }
+  const koliko = (uvjet: (d: Dionica) => boolean) => Object.values(put).filter(uvjet).length;
+  const slazeSe =
+    koliko((d) => d.suvenir) === r.suveniri &&
+    koliko((d) => d.mama) === r.mamaPozivi &&
+    koliko((d) => d.ocjena === 'odlicno') === r.odlicneMiniIgre;
+  return slazeSe ? put : null;
+}
 
 /** Prihvaća samo ono što je igra stvarno mogla poslati; inače kaže što nije u redu. */
 export function provjeriRezultat(tijelo: unknown): Provjera {
@@ -43,5 +83,7 @@ export function provjeriRezultat(tijelo: unknown): Provjera {
     }
     brojke[ime] = broj;
   }
-  return { rezultat: { nadimak, ...brojke } };
+  if (podaci.put === undefined) return { rezultat: { nadimak, ...brojke } };
+  const put = provjeriPut(podaci.put, brojke);
+  return put ? { rezultat: { nadimak, ...brojke, put } } : { greska: 'Podaci o putu nisu ispravni.' };
 }

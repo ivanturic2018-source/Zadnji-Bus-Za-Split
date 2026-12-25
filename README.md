@@ -51,6 +51,19 @@ cd backend
 npm.cmd run dev
 ```
 
+## Ljestvica na internetu
+
+Objavljena igra ne može do ljestvice na tvom računalu, pa za nju postoji ista ljestvica za [Cloudflare](https://dash.cloudflare.com/sign-up) (besplatan račun). Postavlja se jednom:
+
+```powershell
+cd backend
+npx.cmd wrangler login
+npm.cmd run internet
+npx.cmd wrangler d1 migrations apply zadnji-bus-ljestvica --remote --config cloudflare/wrangler.jsonc
+```
+
+Adresu koju ispiše druga naredba (završava na `workers.dev`) upiši kao `VITE_LJESTVICA` i ponovno izgradi igru. Stranice koje smiju do ljestvice popisane su u `backend/cloudflare/wrangler.jsonc`.
+
 ## Kako se igra
 
 | | Računalo | Mobitel |
@@ -58,6 +71,7 @@ npm.cmd run dev
 | Hodanje | strelice ili A i D | gumbi sa strelicama |
 | Trčanje | Shift | gumb s dvostrukom strelicom |
 | Razgovor i radnja | E ili razmaknica | gumb E |
+| Biranje odgovora | strelice gore i dolje, pa E | gumbi gore i dolje, pa E |
 | Pauza | Esc | gumb za pauzu |
 
 Prije prve nove igre pokrene se kratka uvodna priča. Dalje se ide na E ili dodirom, a preskače se na Esc ili dodirom na "Preskoči". Poslije se može pogledati iz glavnog izbornika.

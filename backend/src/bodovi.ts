@@ -4,7 +4,7 @@ import type { Rezultat } from './provjere/rezultat.ts';
 const { rok, bodovi } = pravila;
 
 /** Bodovi prema poglavlju 7. Klijentu se ne vjeruje: računaju se uvijek ovdje. */
-export function izracunajBodove(r: Omit<Rezultat, 'nadimak'>): number {
+export function izracunajBodove(r: Omit<Rezultat, 'nadimak' | 'put'>): number {
   // Tko kasni, za vrijeme ne dobiva ništa.
   const ranije = Math.min(bodovi.najviseMinuta, Math.max(0, rok - r.minute));
   return (

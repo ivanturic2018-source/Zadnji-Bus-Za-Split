@@ -4,6 +4,7 @@ import { OSNOVNE } from '../grafika/palete';
 import { PLOCA_IZBORA as PLOCA } from '../grafika/registar';
 import { IKONA, TRAKA } from '../grafika/sucelje';
 import tekstovi from '../podaci/sucelje.json';
+import { pokaziGumbe, prikazaniGumbi, type Gumb } from '../sustavi/dodir';
 import type { Kontrole } from '../sustavi/kontrole';
 import { nedostaje, type Ucinak } from '../sustavi/pravila';
 import { opciTekstovi } from '../sustavi/razgovori';
@@ -25,6 +26,12 @@ interface Ponuda<T extends string> {
   /** Najviše dva retka objašnjenja, uz najviše dvije mogućnosti. */
   tekst?: string;
   mogucnosti: Mogucnost<T>[];
+}
+
+/** Umjesto gumba za hodanje: gore i dolje biraju redak, a E potvrđuje. Pauza ostaje gdje je bila. */
+function gumbiZaIzbor(mogucnosti: number, prije: readonly Gumb[]): Gumb[] {
+  const biranje: Gumb[] = mogucnosti > 1 ? ['gore', 'dolje', 'radnja'] : ['radnja'];
+  return prije.includes('pauza') ? [...biranje, 'pauza'] : biranje;
 }
 
 const predznak = (broj: number) => (broj > 0 ? `+${broj}` : `${broj}`);
@@ -60,6 +67,8 @@ export function ponudi<T extends string>(
 ): Promise<T> {
   return new Promise((odabrano) => {
     kontrole.popisOtvoren = true;
+    const prije = prikazaniGumbi();
+    pokaziGumbe(gumbiZaIzbor(mogucnosti.length, prije));
     const manjak = (m: Mogucnost<T>) => nedostaje(igra.sada, m.ucinak ?? {});
     const stavke = mogucnosti.map((m) => ({
       ...m,
@@ -85,11 +94,12 @@ export function ponudi<T extends string>(
         }
         ploca.destroy();
         kontrole.popisOtvoren = false;
+        pokaziGumbe(prije);
         odabrano(stavka.id);
       },
       () => natpis.setText(naslov),
     );
-    popis.prikvaciZaEkran();
+    popis.prikvaciZaEkran().prviDodirSamoIstakne();
     ploca.add([scena.add.image(0, 0, 'ploca-izbora').setOrigin(0), natpis, popis]);
     if (tekst) {
       ploca.add(napisi(scena, 24, PLOCA.nosac + 17, tekst, OSNOVNE.krema).setLineSpacing(-1));

@@ -26,6 +26,16 @@ body.dodir #gumbi {
 #gumbi .visina {
   flex-direction: column;
 }
+#gumbi.biranje .visina {
+  left: max(10px, env(safe-area-inset-left));
+  right: auto;
+}
+/* Kad pokraj slike nema ruba, gumbi stoje na njoj. */
+@media (max-aspect-ratio: 2/1) {
+  #gumbi.biranje button {
+    opacity: 0.55;
+  }
+}
 /* Ispod trake sa stanjem, da ne sakrije koliko je kulena ostalo. */
 #gumbi .vrh {
   right: max(10px, env(safe-area-inset-right));

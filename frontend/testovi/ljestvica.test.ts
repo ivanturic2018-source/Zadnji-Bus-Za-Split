@@ -12,6 +12,7 @@ const stanje: Stanje = {
   suveniri: ['vukovar', 'osijek'],
   mamaPozivi: ['vukovar'],
   miniIgre: { vukovar: 'odlicno', osijek: 'lose' },
+  odluke: { vukovar: 'A', osijek: 'C' },
 };
 const veza = vezaPremaLjestvici('http://localhost:3001/');
 const odgovori = (status: number, sadrzaj: unknown) => {
@@ -24,6 +25,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('igra i backend se slažu', () => {
   it('backend prihvaća ono što igra šalje i daje iste bodove', () => {
     const rezultat = rezultatIz(stanje, 'Mate');
+    expect(rezultat.put.osijek).toEqual({ nacin: 'C', ocjena: 'lose', suvenir: true, mama: false });
     expect(provjeriRezultat(rezultat)).toEqual({ rezultat });
     expect(bodoviBackenda(rezultat)).toBe(izracunajBodove(stanje).ukupno);
   });
@@ -44,6 +46,16 @@ describe('veza prema ljestvici', () => {
     const [adresa, zahtjev] = fetch.mock.calls[0]!;
     expect(adresa).toBe('http://localhost:3001/api/rezultati');
     expect(JSON.parse(zahtjev!.body as string)).toEqual(rezultatIz(stanje, 'Mate'));
+  });
+
+  it('čita cijeli popis, i stare rezultate bez puta, a pokvaren put odbije', async () => {
+    const redak = { mjesto: 1, nadimak: 'Mate', minute: 1290, kulen: 78, bodovi: 1100, suveniri: 2, mamaPozivi: 1 };
+    const put = rezultatIz(stanje, 'Mate').put;
+    const fetch = odgovori(200, [redak, { ...redak, mjesto: 2, uneseno: '2026-12-25T18:00:00Z', put }]);
+    expect(await veza.najbolji()).toMatchObject({ vrsta: 'ok', podaci: [redak, { put: { vukovar: { nacin: 'A' } } }] });
+    expect(fetch.mock.calls[0]![0]).toBe('http://localhost:3001/api/rezultati?koliko=100');
+    odgovori(200, [{ ...redak, put: { vukovar: { nacin: 'X', suvenir: true, mama: true } } }]);
+    expect(await veza.najbolji()).toEqual({ vrsta: 'nedostupno' });
   });
 
   it('prenosi poruku kad backend odbije', async () => {

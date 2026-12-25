@@ -17,5 +17,9 @@
     "odlicneMiniIgre": { "od": 0, "do": 9 }
   },
   "slanje": { "najvise": 10, "uSekundi": 60 },
-  "naLjestvici": 10
+  "naLjestvici": 10,
+  "najviseNaPopisu": 100,
+  "mjesta": ["vukovar", "osijek", "slavonski-brod", "zagreb", "karlovac", "gospic", "zadar", "sibenik", "split"],
+  "nacini": ["A", "B", "C"],
+  "ocjene": ["odlicno", "prolaz", "lose"]
 }

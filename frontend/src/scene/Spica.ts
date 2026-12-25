@@ -12,7 +12,7 @@ import { brojOdlicnih, izracunajBodove, NAJVISE_BODOVA } from '../sustavi/bodovi
 import { SIRINA, VISINA } from '../sustavi/ekran';
 import { Kontrole } from '../sustavi/kontrole';
 import { podaciMjesta, type ImeMjesta } from '../sustavi/mjesto';
-import { tekstoviMjesta, type GlavniRazgovor } from '../sustavi/razgovori';
+import { opisOdluke, tekstoviMjesta } from '../sustavi/razgovori';
 import { obrisiIgru } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
 import { danISat } from '../sustavi/vrijeme';
@@ -121,15 +121,14 @@ export class Spica extends Phaser.Scene {
   /** Što je igrač odlučio i kako je prošao u jednom mjestu. */
   private opisMjesta(mjesto: ImeMjesta): string {
     const { odluke, miniIgre, suveniri, mamaPozivi } = igra.sada;
-    const { likovi, mama } = tekstoviMjesta(mjesto);
-    const glavni = Object.values(likovi).find((razgovor): razgovor is GlavniRazgovor => 'izbor' in razgovor);
+    const { mama } = tekstoviMjesta(mjesto);
     const odluka = odluke[mjesto];
     const ocjena = miniIgre[mjesto];
     const t = spica.karta;
     const igraMjesta = miniigre[podaciMjesta(mjesto).miniigra as ImeMiniIgre].naziv;
     const poziv = !mama ? t.uzivo : mamaPozivi.includes(mjesto) ? t.javio : t.nijeJavio;
     return [
-      odluka && glavni ? `${glavni.izbor[odluka].natpis}.` : '',
+      odluka ? `${opisOdluke(mjesto, odluka)}.` : '',
       ocjena ? `${igraMjesta}: ${miniigre.zajednicko.ocjene[ocjena]}` : '',
       t.suvenir.replace('{ima}', suveniri.includes(mjesto) ? t.nasao : t.nijeNasao),
       t.mama.replace('{javio}', poziv),

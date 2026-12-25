@@ -55,7 +55,14 @@ describe('POST /api/rezultati', () => {
     const odgovor = await posalji(primjer);
     expect(odgovor.status).toBe(201);
     expect(await odgovor.json()).toEqual({ bodovi: 1635, mjesto: 1 });
-    expect(await ljestvica()).toEqual([{ mjesto: 1, ...primjer, bodovi: 1635 }]);
+    expect(await ljestvica()).toEqual([{ mjesto: 1, ...primjer, bodovi: 1635, uneseno: expect.stringMatching(/^\d{4}-/) }]);
+  });
+
+  it('uz rezultat zapamti i kako je igrač prošao put', async () => {
+    const put = { vukovar: { nacin: 'A', ocjena: 'odlicno', suvenir: true, mama: true }, split: { suvenir: false, mama: false } };
+    const rezultat = { ...primjer, suveniri: 1, mamaPozivi: 1, odlicneMiniIgre: 1, put };
+    expect((await posalji(rezultat)).status).toBe(201);
+    expect(await ljestvica()).toEqual([expect.objectContaining({ put })]);
   });
 
   it('bodove računa sam, ma što klijent poslao', async () => {
@@ -115,6 +122,14 @@ describe('GET /api/rezultati', () => {
       { bodovi: 1080, mjesto: 1 },
     ]);
     expect((await ljestvica()).map((r) => r.nadimak)).toEqual(['Najbolji', 'Brzi', 'Brzi drugi', 'Spori']);
+  });
+
+  it('na zahtjev vrati i cijeli popis, ali nikad više od sto', async () => {
+    for (let i = 1; i <= 105; i++) baza.spremi({ ...primjer, nadimak: `Igrač ${i}` }, i);
+    const koliko = async (upit: string) => ((await (await fetch(`${adresa}/rezultati?koliko=${upit}`)).json()) as unknown[]).length;
+    expect(await koliko('25')).toBe(25);
+    expect(await koliko('9999')).toBe(100);
+    for (const krivo of ['', '-5', '1e9', 'sve', '5;DROP']) expect(await koliko(encodeURIComponent(krivo))).toBe(10);
   });
 
   it('vrati samo deset najboljih, a mjesto javi i onima ispod', async () => {
@@ -200,6 +215,27 @@ describe('ostalo', () => {
 });
 
 describe('datoteka baze', () => {
+  it('stara baza bez podataka o putu dobije stupac, a rezultati ostanu', () => {
+    const mapa = mkdtempSync(join(tmpdir(), 'ljestvica-'));
+    try {
+      const putanja = join(mapa, 'stara.db');
+      const stara = new DatabaseSync(putanja);
+      stara.exec(`CREATE TABLE rezultati (id INTEGER PRIMARY KEY AUTOINCREMENT, nadimak TEXT NOT NULL, minute INTEGER NOT NULL,
+        kulen INTEGER NOT NULL, suveniri INTEGER NOT NULL, mama_pozivi INTEGER NOT NULL, odlicne_mini_igre INTEGER NOT NULL,
+        bodovi INTEGER NOT NULL, vrijeme_unosa TEXT NOT NULL DEFAULT '2026-12-24T10:00:00Z') STRICT;
+        INSERT INTO rezultati (nadimak, minute, kulen, suveniri, mama_pozivi, odlicne_mini_igre, bodovi)
+        VALUES ('Stari', 1290, 78, 7, 5, 4, 1635)`);
+      stara.close();
+      for (let i = 0; i < 2; i++) {
+        const nova = otvoriBazu(putanja);
+        expect(nova.najbolji(10)).toEqual([expect.objectContaining({ nadimak: 'Stari', bodovi: 1635 })]);
+        nova.zatvori();
+      }
+    } finally {
+      rmSync(mapa, { recursive: true });
+    }
+  });
+
   it('ima stupce iz dokumenta, a rezultati ostaju i nakon ponovnog pokretanja', () => {
     const mapa = mkdtempSync(join(tmpdir(), 'ljestvica-'));
     try {
@@ -208,7 +244,9 @@ describe('datoteka baze', () => {
       prva.spremi(primjer, 1635);
       prva.zatvori();
       const druga = otvoriBazu(putanja);
-      expect(druga.najbolji(10)).toEqual([{ mjesto: 1, ...primjer, bodovi: 1635 }]);
+      expect(druga.najbolji(10)).toEqual([
+        { mjesto: 1, ...primjer, bodovi: 1635, uneseno: expect.any(String) },
+      ]);
       druga.zatvori();
 
       const izravno = new DatabaseSync(putanja);
@@ -216,6 +254,7 @@ describe('datoteka baze', () => {
       izravno.close();
       expect(Object.keys(redak)).toEqual([
         'id', 'nadimak', 'minute', 'kulen', 'suveniri', 'mama_pozivi', 'odlicne_mini_igre', 'bodovi', 'vrijeme_unosa',
+        'put',
       ]);
       expect(redak.vrijeme_unosa).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
     } finally {

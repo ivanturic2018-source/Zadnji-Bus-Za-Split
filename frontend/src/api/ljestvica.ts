@@ -1,6 +1,15 @@
+import karta from '../podaci/karta.json';
 import podaci from '../podaci/ljestvica.json';
 import { brojOdlicnih } from '../sustavi/bodovi';
-import type { Stanje } from '../sustavi/pravila';
+import type { Nacin, Ocjena, Stanje } from '../sustavi/pravila';
+
+/** Kako je igrač prošao jedno mjesto. */
+export interface Dionica {
+  nacin?: Nacin;
+  ocjena?: Ocjena;
+  suvenir: boolean;
+  mama: boolean;
+}
 
 export interface Rezultat {
   nadimak: string;
@@ -9,6 +18,8 @@ export interface Rezultat {
   suveniri: number;
   mamaPozivi: number;
   odlicneMiniIgre: number;
+  /** Dionice po mjestima. */
+  put: Record<string, Dionica>;
 }
 
 export interface RedakLjestvice {
@@ -17,6 +28,12 @@ export interface RedakLjestvice {
   minute: number;
   kulen: number;
   bodovi: number;
+  suveniri: number;
+  mamaPozivi: number;
+  /** Kada je rezultat upisan. */
+  uneseno?: string;
+  /** Rezultati bez podataka o putu i dalje vrijede. */
+  put?: Record<string, Dionica>;
 }
 
 export interface Plasman {
@@ -31,16 +48,36 @@ export type Odgovor<T> =
   | { vrsta: 'nedostupno' };
 
 const CEKAJ_NAJVISE = 5000;
+/** Cijela evidencija, a ne samo deset najboljih. */
+const KOLIKO = 100;
 
 type Objekt = Record<string, unknown>;
 const jeObjekt = (x: unknown): x is Objekt => typeof x === 'object' && x !== null;
 const imaBrojeve = (x: unknown, ...polja: string[]): x is Objekt =>
   jeObjekt(x) && polja.every((polje) => typeof x[polje] === 'number');
 
+const jeJedanOd = (x: unknown, dopusteno: string[]) => x === undefined || dopusteno.includes(x as string);
+const jePut = (x: unknown): boolean =>
+  jeObjekt(x) &&
+  Object.values(x).every(
+    (d) =>
+      jeObjekt(d) &&
+      jeJedanOd(d.nacin, ['A', 'B', 'C']) &&
+      jeJedanOd(d.ocjena, ['odlicno', 'prolaz', 'lose']) &&
+      typeof d.suvenir === 'boolean' &&
+      typeof d.mama === 'boolean',
+  );
+
 const jePlasman = (x: unknown): x is Plasman => imaBrojeve(x, 'mjesto', 'bodovi');
 const jeLjestvica = (x: unknown): x is RedakLjestvice[] =>
   Array.isArray(x) &&
-  x.every((r) => imaBrojeve(r, 'mjesto', 'minute', 'kulen', 'bodovi') && typeof r.nadimak === 'string');
+  x.every(
+    (r) =>
+      imaBrojeve(r, 'mjesto', 'minute', 'kulen', 'bodovi', 'suveniri', 'mamaPozivi') &&
+      typeof r.nadimak === 'string' &&
+      (r.uneseno === undefined || typeof r.uneseno === 'string') &&
+      (r.put === undefined || jePut(r.put)),
+  );
 
 async function upitaj<T>(adresa: string, jeIspravno: (x: unknown) => x is T, zahtjev?: RequestInit): Promise<Odgovor<T>> {
   try {
@@ -61,7 +98,7 @@ export function vezaPremaLjestvici(osnova: string | undefined) {
   const adresa = osnova && `${osnova.replace(/\/+$/, '')}/api/rezultati`;
   return {
     async najbolji(): Promise<Odgovor<RedakLjestvice[]>> {
-      return adresa ? upitaj(adresa, jeLjestvica) : { vrsta: 'nedostupno' };
+      return adresa ? upitaj(`${adresa}?koliko=${KOLIKO}`, jeLjestvica) : { vrsta: 'nedostupno' };
     },
     async posalji(rezultat: Rezultat): Promise<Odgovor<Plasman>> {
       if (!adresa) return { vrsta: 'nedostupno' };
@@ -93,6 +130,17 @@ export function rezultatIz(stanje: Stanje, nadimak: string): Rezultat {
     suveniri: stanje.suveniri.length,
     mamaPozivi: stanje.mamaPozivi.length,
     odlicneMiniIgre: brojOdlicnih(stanje),
+    put: Object.fromEntries(
+      karta.ruta.map(({ mjesto }) => [
+        mjesto,
+        {
+          nacin: stanje.odluke[mjesto],
+          ocjena: stanje.miniIgre[mjesto],
+          suvenir: stanje.suveniri.includes(mjesto),
+          mama: stanje.mamaPozivi.includes(mjesto),
+        },
+      ]),
+    ),
   };
 }
 
