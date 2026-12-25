@@ -57,6 +57,23 @@ export function podaciMjesta(ime: ImeMjesta): PodaciMjesta {
   return mjesta[ime];
 }
 
+/** Kazaljke javnog sata; (x, y) je sredina brojčanika. */
+export function nacrtajKazaljke(
+  crtez: Phaser.GameObjects.Graphics,
+  { x, y }: Polozaj,
+  { sati, minute }: { sati: number; minute: number },
+): void {
+  const kazaljka = (krug: number, duljina: number) => {
+    const kut = krug * Math.PI * 2;
+    for (let i = 0; i <= duljina; i++) {
+      crtez.fillRect(x + Math.round(Math.sin(kut) * i), y - Math.round(Math.cos(kut) * i), 1, 1);
+    }
+  };
+  crtez.clear().fillStyle(Number(OSNOVNE.obrub.replace('#', '0x')));
+  kazaljka(((sati % 12) + minute / 60) / 12, 3);
+  kazaljka(minute / 60, 4);
+}
+
 /**
  * Pozadina i predmeti jednog mjesta u zadanom trenutku. Izbornik i igra koriste isti
  * prizor pa je prijelaz između njih neprimjetan.
@@ -112,7 +129,7 @@ export class Prizor {
 
   /** Pomiče kazaljke na satu i po potrebi mijenja nebo i svjetlo. */
   postaviVrijeme(minute: number): void {
-    this.nacrtajKazaljke(minute);
+    if (this.mjesto.sat) nacrtajKazaljke(this.kazaljke, this.mjesto.sat, sat(minute));
     const doba = dobaDana(minute, this.ime);
     if (doba === this.doba) return;
 
@@ -136,21 +153,6 @@ export class Prizor {
 
   private dodajNebo(): Phaser.GameObjects.Image {
     return this.scena.add.image(0, 0, `nebo-${this.doba}`).setOrigin(0).setScrollFactor(0).setDepth(-10);
-  }
-
-  private nacrtajKazaljke(minute: number): void {
-    if (!this.mjesto.sat) return;
-    const { x, y } = this.mjesto.sat;
-    const s = sat(minute);
-    const kazaljka = (krug: number, duljina: number) => {
-      const kut = krug * Math.PI * 2;
-      for (let i = 0; i <= duljina; i++) {
-        this.kazaljke.fillRect(x + Math.round(Math.sin(kut) * i), y - Math.round(Math.cos(kut) * i), 1, 1);
-      }
-    };
-    this.kazaljke.clear().fillStyle(Number(OSNOVNE.obrub.replace('#', '0x')));
-    kazaljka(((s.sati % 12) + s.minute / 60) / 12, 3);
-    kazaljka(s.minute / 60, 4);
   }
 
   private dodajOblake(): void {

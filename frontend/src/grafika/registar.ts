@@ -24,6 +24,7 @@ import * as putem from './putem';
 import * as split from './split';
 import * as sucelje from './sucelje';
 import { AUTO, BUS, TRAKTOR, nacrtajAuto, nacrtajBusSNatpisom, nacrtajTraktor } from './vozila';
+import * as uvod from './uvod';
 import * as vitrina from './vitrina';
 import * as vukovar from './vukovar';
 import * as zagreb from './zagreb';
@@ -36,7 +37,7 @@ interface Slika {
   crtaj: (p: Platno, kadar: number) => void;
 }
 
-export const PLOCA_IZBORNIKA = { sirina: 168, visina: 112, nosac: 6 };
+export const PLOCA_IZBORNIKA = { sirina: 168, visina: 125, nosac: 6 };
 export const PLOCA_PAUZE = { sirina: 128, visina: 67, nosac: 52 };
 export const PLOCA_POSTAVKI = { sirina: 216, visina: 118, nosac: 24 };
 export const PLOCA_RAZGOVORA = { sirina: 304, visina: 50, nosac: 3 };
@@ -260,6 +261,9 @@ const SLIKE: Record<string, Slika> = {
   puz: { sirina: 18, visina: 12, kadrova: 2, crtaj: putem.nacrtajPuza },
   dim: { sirina: 7, visina: 7, crtaj: putem.nacrtajDim },
   karta: { sirina: 320, visina: 180, crtaj: nacrtajKartu },
+
+  'uvod-stol': { ...uvod.UVOD_STOL, crtaj: uvod.nacrtajUvodStol },
+  'uvod-misao': { ...uvod.UVOD_MISAO, crtaj: uvod.nacrtajUvodMisao },
 
   soba: { sirina: 320, visina: 180, crtaj: vitrina.nacrtajSobu },
   'suvenir-nepoznat': { sirina: 32, visina: 32, crtaj: vitrina.nacrtajPraznuPolicu },

@@ -1,0 +1,82 @@
+{
+  "preskoci": "Esc: preskoči",
+  "preskociDodir": "Preskoči",
+  "polazak": "18:00",
+  "kadrovi": [
+    {
+      "sat": "16:40",
+      "tekst": "Vukovar, petak. Sutra se u Splitu udaje Matina sestra Ana. Obećao joj je dar kakav nema nitko: kulen tete Kate.",
+      "svjetlo": "dan",
+      "dijelovi": [
+        { "slika": "nebo-dan", "x": 0, "y": 0 },
+        { "slika": "oblak", "x": 52, "y": 6 },
+        { "slika": "vukovar-daleko", "x": 0, "y": -46 },
+        { "slika": "vukovar-sredina", "x": -100, "y": -46 },
+        { "slika": "vukovar-tlo", "x": 0, "y": -46 },
+        { "slika": "kuca-kate", "x": 34, "dno": 101 },
+        { "slika": "ograda", "x": 226, "dno": 102 },
+        { "slika": "ograda", "x": 286, "dno": 102 },
+        { "slika": "jozo", "x": 256, "dno": 82, "lijevo": true },
+        { "slika": "kokos", "x": 118, "dno": 107, "animacija": "kokos-kljuca" },
+        { "slika": "lik-kata", "x": 164, "dno": 106, "animacija": "kata-stoji" },
+        { "slika": "mate", "x": 188, "dno": 107, "animacija": "mate-stoji", "lijevo": true },
+        { "slika": "kulen", "x": 178, "dno": 99 }
+      ]
+    },
+    {
+      "sat": "17:35",
+      "tekst": "Kulen je zamotan, karta za bus plaćena. Mate se pozdravio i krenuo na kolodvor. Sve ide po planu.",
+      "svjetlo": "dan",
+      "dijelovi": [
+        { "slika": "nebo-zlatno", "x": -178, "y": -6 },
+        { "slika": "slavonija-daleko", "x": -30, "y": -50 },
+        { "slika": "slavonija-sredina", "x": -90, "y": -64 },
+        { "slika": "mate", "x": 26, "dno": 76, "animacija": "mate-hoda", "ideDo": 150, "trajanje": 8000 },
+        { "slika": "uvod-stol", "x": 0, "y": 0 },
+        { "slika": "jozo", "x": 112, "dno": 75 }
+      ]
+    },
+    {
+      "sat": "17:46",
+      "tekst": "Bus je tu. Vozač je tu. Mate je tu.\nA kulen je...",
+      "svjetlo": "zlatno",
+      "kazaljke": { "x": 261, "y": 50 },
+      "dijelovi": [
+        { "slika": "nebo-zlatno", "x": 0, "y": 0 },
+        { "slika": "vukovar-daleko", "x": 0, "y": -46 },
+        { "slika": "vukovar-sredina", "x": 0, "y": -46 },
+        { "slika": "vukovar-tlo", "x": 0, "y": -46 },
+        { "slika": "stablo", "x": 24, "dno": 100 },
+        { "slika": "klupa", "x": 78, "dno": 102 },
+        { "slika": "kolodvor", "x": 208, "dno": 101 },
+        { "slika": "mate", "x": 136, "dno": 107, "animacija": "mate-stoji" },
+        { "slika": "bus", "x": 192, "dno": 128 },
+        { "slika": "uvod-misao", "x": 100, "y": 34, "naKraju": true }
+      ]
+    },
+    {
+      "sat": "17:55",
+      "tekst": "Natrag po kulen, pa opet na kolodvor.\nZadnji bus za Split kreće točno u 18:00.",
+      "svjetlo": "zalazak",
+      "dijelovi": [
+        { "slika": "nebo-zalazak", "x": 0, "y": -46 },
+        { "slika": "slavonija-daleko", "x": 0, "y": -46, "brzina": 14 },
+        { "slika": "slavonija-sredina", "x": 0, "y": -46, "brzina": 44 },
+        { "slika": "cesta", "x": 0, "y": -46, "brzina": 118 },
+        { "slika": "kokos", "x": 62, "dno": 120, "animacija": "kokos-bjezi" },
+        { "slika": "jozo", "x": 92, "dno": 121, "animacija": "jozo-trci" },
+        { "slika": "mate", "x": 168, "dno": 121, "animacija": "mate-trci", "nosiKulen": true }
+      ]
+    }
+  ],
+  "cilj": {
+    "sat": "17:59",
+    "naslov": "Tvoj cilj",
+    "stavke": [
+      { "ikona": "sat", "tekst": "U Split do sutra u {rok}.\nNajlakše busom." },
+      { "ikona": "kulen", "tekst": "Sačuvaj kulen. Svi će ga\nputem htjeti probati." },
+      { "ikona": "novac", "tekst": "Imaš {novac} €. Ako ponestane,\nzaradi usput." },
+      { "ikona": "energija", "tekst": "Čuvaj energiju. Bez nje\nMate zaspi i gubi sate." }
+    ]
+  }
+}

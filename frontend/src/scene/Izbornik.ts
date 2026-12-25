@@ -13,6 +13,7 @@ import { Prizor, podaciMjesta } from '../sustavi/mjesto';
 import { ucitajIgru, type SpremljenaIgra, type Zapis } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
 import { danISat } from '../sustavi/vrijeme';
+import { uvodVidjen } from '../sustavi/uvod';
 import { imaVoznju, nazivMjesta } from '../sustavi/voznje';
 import { ucitajZbirku } from '../sustavi/zbirka';
 import { zavrseci } from '../sustavi/zavrsetak';
@@ -102,6 +103,8 @@ export class Izbornik extends Phaser.Scene {
     } else if (id === 'postavke') {
       this.scene.launch('Postavke', { iz: this.scene.key });
       this.scene.pause();
+    } else if (id === 'uvod') {
+      await this.pokreniUvod('izbornik');
     } else if (id === 'nova') {
       if (zapis.vrsta !== 'igra' || (await this.pitaj('zamjena'))) await this.novaIgra();
     } else if (id === 'nastavi' && zapis.vrsta === 'igra') {
@@ -133,8 +136,16 @@ export class Izbornik extends Phaser.Scene {
 
   private async novaIgra(): Promise<void> {
     igra.novaIgra();
+    if (!uvodVidjen()) return this.pokreniUvod('igra');
     await this.pomakniPlocu(true);
     this.scene.start('Mjesto', { ime: 'vukovar', uvod: true });
+  }
+
+  /** Prvi put uvod dolazi sam prije nove igre, a poslije samo iz izbornika. */
+  private async pokreniUvod(zatim: 'igra' | 'izbornik'): Promise<void> {
+    await this.pomakniPlocu(true);
+    await this.tama.zatamni();
+    this.scene.start('Uvod', { zatim });
   }
 
   private async nastavi({ mjesto, gotovaMiniIgra, x, stanje }: SpremljenaIgra): Promise<void> {

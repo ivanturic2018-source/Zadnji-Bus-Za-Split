@@ -60,6 +60,8 @@ npm.cmd run dev
 | Razgovor i radnja | E ili razmaknica | gumb E |
 | Pauza | Esc | gumb za pauzu |
 
+Prije prve nove igre pokrene se kratka uvodna priča. Dalje se ide na E ili dodirom, a preskače se na Esc ili dodirom na "Preskoči". Poslije se može pogledati iz glavnog izbornika.
+
 Igra se sprema sama: pri dolasku u mjesto, nakon svake dovršene radnje u njemu i nakon svake mini igre. "Nastavi" vraća tamo gdje je Mate stao.
 
 **Puni zaslon na mobitelu:** na Androidu i iPadu otvori ga prvi dodir. Safari na iPhoneu to ne dopušta stranicama, pa tamo odaberi Podijeli, zatim Dodaj na početni zaslon, i igru otvaraj s te ikone. Igra dodana na početni zaslon ima svoju spremljenu igru, odvojenu od one u Safariju.

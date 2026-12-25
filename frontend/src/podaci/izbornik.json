@@ -9,6 +9,12 @@
     },
     { "id": "nastavi", "natpis": "Nastavi", "opis": "" },
     {
+      "id": "uvod",
+      "natpis": "Uvodna priča",
+      "stanje": "16:40",
+      "opis": "Kako je Mate ostao bez busa\ni što sad mora napraviti."
+    },
+    {
       "id": "ljestvica",
       "natpis": "Ljestvica",
       "stanje": "top 10",

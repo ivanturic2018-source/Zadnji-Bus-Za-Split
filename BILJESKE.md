@@ -62,6 +62,7 @@ Nakon Splita idu jedan od šest završetaka, scena s busom i drugim kulenom te o
 
 Uz to rade:
 
+- uvodna priča od pet kadrova: što se dogodilo prije 18:00 i koji je cilj igre
 - glavni izbornik, pauza, traka sa stanjem i karta Hrvatske
 - razgovori s portretima i izbori s unaprijed prikazanom cijenom
 - sitni posao, hrana i suvenir u svakom mjestu, a mamin poziv u svakom osim u Splitu
@@ -77,7 +78,7 @@ Uz to rade:
 - bodovi prema poglavlju 7, prikazani u odjavnoj špici
 - backend ljestvice: slanje rezultata, deset najboljih, provjere, ograničenje slanja i baza
 - ljestvica u igri i upis nadimka nakon špice, uz mogućnost preskakanja; bez backenda piše da nije dostupna
-- 126 automatskih testova u `frontend/testovi/` i 62 u `backend/testovi/`
+- 129 automatskih testova u `frontend/testovi/` i 62 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -135,6 +136,8 @@ Uz to rade:
 - Kad Jozo probudi Matu, energija se vraća na 40.
 - Mama zove kad Mate prvi put prođe određenu točku; propušten poziv ne može se nadoknaditi.
 - Karta se sama zatvori nakon par sekundi ili na E.
+- Uvodna priča sama se pokrene samo prije prve nove igre, a poslije je u izborniku pod "Uvodna priča". Preskače se na Esc ili dodirom na "Preskoči".
+- U uvodu vrijeme pokazuje preklopna ploča iz naslova igre. Zadnji kadar završi u 17:59, pa se igra nastavi točno kad bus ode u 18:00. Kadrovi i tekst su u `frontend/src/podaci/uvod.json`, a kuhinja tete Kate u `grafika/uvod.ts`.
 - Nova igra pita za potvrdu ako već postoji spremljena. Spremljena igra briše se tek na kraju špice.
 - "Lakše mini igre" mijenjaju brzine i broj prepreka, a pragovi za ocjenu ostaju isti. "Ovce" tada traju 90 sekundi, a orgulje opraštaju dvije pogreške.
 - U "Noćnom tramvaju" i "Ovcama" gumbi su prozirniji, da se ispod njih vidi Mate. I dalje može ići i prema prstu na polju.
