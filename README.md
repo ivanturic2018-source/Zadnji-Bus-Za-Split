@@ -62,7 +62,9 @@ npm.cmd run dev
 
 Igra se sprema sama: pri dolasku u mjesto, nakon svake dovršene radnje u njemu i nakon svake mini igre. "Nastavi" vraća tamo gdje je Mate stao.
 
-**Na mobitelu** (u istoj Wi-Fi mreži): pokreni `npm.cmd run dev -- --host` i na mobitelu otvori adresu ispisanu pod `Network`. Radi i ljestvica, zajednička s računalom. Dok je igra tako pokrenuta, može je otvoriti svatko u istoj mreži, zato to radi samo na mreži kojoj vjeruješ.
+**Puni zaslon na mobitelu:** na Androidu i iPadu otvori ga prvi dodir. Safari na iPhoneu to ne dopušta stranicama, pa tamo odaberi Podijeli, zatim Dodaj na početni zaslon, i igru otvaraj s te ikone. Igra dodana na početni zaslon ima svoju spremljenu igru, odvojenu od one u Safariju.
+
+**Na mobitelu, s ljestvicom** (u istoj Wi-Fi mreži): pokreni `npm.cmd run dev -- --host` i na mobitelu otvori adresu ispisanu pod `Network`. Radi i ljestvica, zajednička s računalom. Dok je igra tako pokrenuta, može je otvoriti svatko u istoj mreži, zato to radi samo na mreži kojoj vjeruješ.
 
 ## Postavke
 

@@ -6,6 +6,7 @@ import { crtajGumbe, igraSeDodirom, pritisni, pusti, ukljuciDodir, type Gumb } f
 import { SIRINA } from '../sustavi/ekran';
 import { utisaj } from '../sustavi/zvuk';
 import './gumbi.css';
+import { jePrekoCijelogZaslona, mozePuniZaslon } from './puniZaslon';
 
 /** Gumbi iste skupine stoje zajedno, a prst smije kliznuti s jednoga na drugi. */
 const SKUPINE: Record<string, Gumb[]> = {
@@ -140,13 +141,15 @@ function napraviGumbe(igra: Phaser.Game): () => void {
 
 function napraviPoruku(): HTMLElement {
   const [naslov, tekst] = tekstovi.mobitel.okreni as [string, string];
+  const { dodir, pocetniZaslon } = tekstovi.mobitel.puniZaslon;
+  const savjet = jePrekoCijelogZaslona() ? [] : mozePuniZaslon() ? dodir : pocetniZaslon;
   const poruka = document.createElement('div');
   poruka.id = 'okreni';
   poruka.hidden = true;
   poruka.setAttribute('role', 'img');
-  poruka.setAttribute('aria-label', `${naslov}. ${tekst}`);
-  const { slika, platno } = novoPlatno(OKRETANJE.sirina, OKRETANJE.visina);
-  nacrtajOkretanje(platno, [naslov, tekst]);
+  poruka.setAttribute('aria-label', `${naslov}. ${tekst} ${savjet.join(' ')}`.trim());
+  const { slika, platno } = novoPlatno(OKRETANJE.sirina, OKRETANJE.visina + savjet.length * OKRETANJE.red);
+  nacrtajOkretanje(platno, [naslov, tekst], savjet);
   poruka.append(slika);
   document.body.append(poruka);
   return poruka;

@@ -53,6 +53,10 @@
   },
   "mobitel": {
     "okreni": ["Okreni mobitel", "Bus za Split vozi samo vodoravno."],
+    "puniZaslon": {
+      "dodir": ["Dodirni za cijeli zaslon."],
+      "pocetniZaslon": ["Za cijeli zaslon: Podijeli,", "pa Dodaj na početni zaslon."]
+    },
     "gumbi": {
       "lijevo": "Lijevo",
       "desno": "Desno",

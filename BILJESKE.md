@@ -73,6 +73,7 @@ Uz to rade:
 - vitrina sa suvenirima i završecima, koja ostaje i nakon nove igre
 - postavke (glazba, zvukovi, brzina teksta, lakše mini igre), iz izbornika i iz pauze
 - gumbi na ekranu mobitela i poruka da ga treba okrenuti; uspravan mobitel zaustavlja igru
+- puni zaslon na mobitelu: otvara ga prvi dodir i polaže igru vodoravno; za iPhone uputa i ikona za početni zaslon
 - bodovi prema poglavlju 7, prikazani u odjavnoj špici
 - backend ljestvice: slanje rezultata, deset najboljih, provjere, ograničenje slanja i baza
 - ljestvica u igri i upis nadimka nakon špice, uz mogućnost preskakanja; bez backenda piše da nije dostupna
@@ -110,7 +111,8 @@ Uz to rade:
 
 - [ ] Odigrati cijelu igru i javiti je li težina dobra. Izmjerena je automatskim igračima koji sve vide s 0,2 s zakašnjenja: "Kanu" je bio pretežak (0 od 20 prolaza), pa je olakšan. "Picigin" im je bio lak (12 od 12 odlično).
 - [ ] Poslušati melodije i zvukove. Glasnoća je ujednačena mjerenjem, a ne uhom.
-- [ ] Isprobati na pravom mobitelu. Provjeren je samo simulirani prikaz.
+- [x] Isprobati na pravom mobitelu: igra radi.
+- [ ] Isprobati puni zaslon na pravom mobitelu. Provjeren je u Chromeu na računalu, simuliranim dodirom.
 - [x] Omogućiti ljestvicu na mobitelu u istoj mreži.
 - [x] Spremati i usred mjesta: "Nastavi" vraća Matu tamo gdje je bio nakon zadnje dovršene radnje.
 - [x] Napraviti git repozitorij, da postoji povijest promjena. Korijen mu je mapa `zadnji-bus`; `.env`, baza ljestvice, `node_modules` i `dist` ne spremaju se u njega.
@@ -123,7 +125,8 @@ Uz to rade:
 
 - Radi se korak po korak; nakon svakog se čeka potvrda.
 - Shift je trčanje, a jednostavna pauza dodana je već u koraku 1.
-- Igra se uvećava samo cijelim pikselima, pa oko slike može ostati rub.
+- Na računalu se igra uvećava samo cijelim pikselima, pa oko slike može ostati rub. Na mobitelu slika uvijek ispuni visinu; rub ostaje samo lijevo i desno, jer su mobiteli duži od omjera 16:9, i u njemu su gumbi.
+- Ako igrač na mobitelu izađe iz punog zaslona, vraća ga sljedeći dodir. Preglednik puni zaslon dopušta samo na dodir, pa se ne može otvoriti sam.
 
 **Pravila i tijek**
 

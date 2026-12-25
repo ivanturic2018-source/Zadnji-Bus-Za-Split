@@ -104,10 +104,10 @@ export function nacrtajGumb(p: Platno, gumb: Gumb, pritisnut: boolean): void {
   }
 }
 
-export const OKRETANJE = { sirina: 164, visina: 128 };
+export const OKRETANJE = { sirina: 164, visina: 128, red: 13 };
 
-/** Poruka za uspravan mobitel: položen mobitel, a na njegovom ekranu bus. */
-export function nacrtajOkretanje(p: Platno, [naslov, tekst]: readonly [string, string]): void {
+/** Poruka za uspravan mobitel: položen mobitel, a na njegovom ekranu bus. Savjet produžuje sliku za svoje redove. */
+export function nacrtajOkretanje(p: Platno, [naslov, tekst]: readonly [string, string], savjet: readonly string[]): void {
   // Uspravan mobitel i strelica koja ga polaže
   p.okvir(4, 2, 22, 40, '#8d83a3', O).r(7, 6, 16, 30, OSNOVNE.plocaTamna).r(13, 38, 4, 2, OSNOVNE.plocaTekst);
   for (let i = 0; i < 24; i++) p.r(34 + i, 26 - Math.round(12 * Math.sin((i / 23) * Math.PI)), 2, 2, OSNOVNE.zlatna);
@@ -116,7 +116,8 @@ export function nacrtajOkretanje(p: Platno, [naslov, tekst]: readonly [string, s
   p.r(14, 36, 142, 64, O).okvir(12, 38, 146, 60, '#8d83a3', O).r(18, 42, 126, 52, '#83ccf8').r(18, 74, 126, 20, '#5c5578');
   p.r(18, 73, 126, 2, '#74b345').r(149, 62, 4, 12, OSNOVNE.plocaTekst);
   p.pomaknuto(22, 40, (q) => nacrtajBusSNatpisom(q, 2));
-  for (const [redak, y, boja] of [[naslov, 100, OSNOVNE.zlatna], [tekst, 113, OSNOVNE.krema]] as const) {
-    p.tekst(redak, Math.round((OKRETANJE.sirina - sirinaTeksta(redak)) / 2), y, boja);
-  }
+  [naslov, tekst, ...savjet].forEach((redak, i) => {
+    const boja = i === 0 ? OSNOVNE.zlatna : i === 1 ? OSNOVNE.krema : OSNOVNE.plocaTekst;
+    p.tekst(redak, Math.round((OKRETANJE.sirina - sirinaTeksta(redak)) / 2), 100 + i * OKRETANJE.red, boja);
+  });
 }

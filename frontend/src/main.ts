@@ -23,13 +23,22 @@ import { Voznja } from './scene/Voznja';
 import { Zavrsetak } from './scene/Zavrsetak';
 import { Zbirka } from './scene/Zbirka';
 import { pripremiDodir } from './sucelje/gumbi';
+import { pripremiPuniZaslon } from './sucelje/puniZaslon';
+import { igraSeDodirom } from './sustavi/dodir';
 import { SIRINA, VISINA } from './sustavi/ekran';
 import { pripremiZvuk } from './sustavi/zvuk';
 
-/** Najveće uvećanje pri kojem je svaki piksel igre cijeli broj piksela ekrana. */
+/** Ekran mobitela je toliko gust da se nejednaki pikseli od ovog uvećanja nadalje ne primijete. */
+const DOVOLJNO_GUSTO = 4;
+
+/**
+ * Najveće uvećanje pri kojem je svaki piksel igre cijeli broj piksela ekrana.
+ * Na mobitelu je važnije da slika ispuni ekran, pa se tamo ne zaokružuje.
+ */
 function uvecanje(): number {
   const gustoca = window.devicePixelRatio || 1;
   const stane = Math.min(window.innerWidth / SIRINA, window.innerHeight / VISINA) * gustoca;
+  if (igraSeDodirom() && stane >= DOVOLJNO_GUSTO) return stane / gustoca;
   return Math.max(1, Math.floor(stane)) / gustoca;
 }
 
@@ -72,8 +81,12 @@ const igra = new Phaser.Game({
   ],
 });
 
-window.addEventListener('resize', () => igra.scale.setZoom(uvecanje()));
+const uvecaj = () => igra.scale.setZoom(uvecanje());
+window.addEventListener('resize', uvecaj);
 pripremiZvuk();
+pripremiPuniZaslon();
 pripremiDodir(igra);
+// Tek se sada zna igra li se prstima.
+igra.events.once('ready', uvecaj);
 
 if (import.meta.env.DEV) Object.assign(window, { igra });
