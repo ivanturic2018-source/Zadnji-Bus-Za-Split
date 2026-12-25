@@ -87,7 +87,8 @@ Uz to rade:
 - ljestvica s cijelim popisom (do 100 putnika) i pojedinostima svakog puta: kako je riješeno svako mjesto, ocjena mini igre, suvenir i mama
 - Rijeka: kišni level s lukom, novim rokom, busom koji ode unatrag i vožnjom u kojoj kiša stane po crti
 - tajni Varaždin 1776: otključavanje na Trgu, zlatni tramvaj, grad, mini igra "Kante", anđeosko pero i posljedice do kraja igre
-- 152 automatska testa u `frontend/testovi/` i 82 u `backend/testovi/`
+- pomoć za tajni level u izborniku, nakon prve prijeđene igre
+- 159 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -148,7 +149,8 @@ Uz to rade:
 - Kad Jozo probudi Matu, energija se vraća na 40.
 - Mama zove kad Mate prvi put prođe određenu točku; propušten poziv ne može se nadoknaditi.
 - Karta se sama zatvori nakon par sekundi ili na E.
-- Uvodna priča sama se pokrene samo prije prve nove igre, a poslije je u izborniku pod "Uvodna priča". Preskače se na Esc ili dodirom na "Preskoči".
+- Uvodna priča pokrene se prije svake nove igre. Dok igra još nije nijednom prijeđena, može se pogledati i iz izbornika. Preskače se na Esc ili dodirom na "Preskoči".
+- Nakon prvog završetka (bilo kojeg) stavku "Uvodna priča" u izborniku zamijeni "Secret Level": tri koraka do Varaždina, a zvjezdice pokazuju što je u spremljenoj igri već obavljeno. Tekst je u `frontend/src/podaci/tajna.json`, a pravila u `sustavi/trag.ts`.
 - U uvodu vrijeme pokazuje preklopna ploča iz naslova igre. Zadnji kadar završi u 17:59, pa se igra nastavi točno kad bus ode u 18:00. Kadrovi i tekst su u `frontend/src/podaci/uvod.json`, a kuhinja tete Kate u `grafika/uvod.ts`.
 - Nova igra pita za potvrdu ako već postoji spremljena. Spremljena igra briše se tek na kraju špice.
 - "Lakše mini igre" mijenjaju brzine i broj prepreka, a pragovi za ocjenu ostaju isti. "Ovce" tada traju 90 sekundi, a orgulje opraštaju dvije pogreške.
@@ -157,7 +159,7 @@ Uz to rade:
 **Podešavanje težine**
 
 - "Dizalica": automatski igrač s ljudskim zakašnjenjem prenese sva četiri tereta za oko 35 od 60 sekundi. "Kante": odlično u trećini pokušaja, inače prolaz; uz lakše mini igre uvijek odlično.
-- "Ovce" su na mobitelu lakše nego na računalu: 90 sekundi umjesto 60, ovca izbliza ne jurne u stranu i malo sama vuče prema vratima. Brojke su u `miniigre.json`, u odjeljku `prstima`. Automatski igrač s gumbima prije je utjerao prosječno 1 ovcu od 12, a sada svih 12 za oko 36 sekundi. Pragovi za ocjenu su isti.
+- "Ovce" i na mobitelu traju 60 sekundi (90 uz lakše mini igre), ali su lakše nego na računalu: ovca izbliza ne jurne u stranu i malo sama vuče prema vratima. Brojke su u `miniigre.json`, u odjeljku `prstima`. Automatski igrač s gumbima prije je utjerao prosječno 1 ovcu od 12, a sada svih 12 za oko 37 sekundi. Pragovi za ocjenu su isti.
 - Melodije zadataka su u `podaci/melodije-zadataka.json`. Sviraju od "Ajmo" do ocjene, a inače svira glazba kraja. "Morske orgulje" ostaju bez glazbe, jer se ondje melodija pamti po sluhu.
 - Brojke mini igara su u `frontend/src/podaci/miniigre.json`, u odjeljku svake igre; `lakse` sadrži samo ono što je u lakšoj inačici drukčije.
 - Upute u toj datoteci same preuzmu brojke, npr. `{trajanje}` u "Ovcama" i "Skalama".

@@ -20,6 +20,7 @@ import { Postavke } from './scene/Postavke';
 import { Priprema } from './scene/Priprema';
 import { Putnik } from './scene/Putnik';
 import { Spica } from './scene/Spica';
+import { Tajna } from './scene/Tajna';
 import { Trk } from './scene/Trk';
 import { Upis } from './scene/Upis';
 import { Uvod } from './scene/Uvod';
@@ -64,6 +65,7 @@ const igra = new Phaser.Game({
     Priprema,
     Izbornik,
     Uvod,
+    Tajna,
     Zbirka,
     Ljestvica,
     Putnik,

@@ -14,9 +14,8 @@ import { ucitajIgru, type SpremljenaIgra, type Zapis } from '../sustavi/spremanj
 import { igra } from '../sustavi/stanje';
 import { danISat } from '../sustavi/vrijeme';
 import { nakonMiniIgre } from '../sustavi/tajna';
-import { uvodVidjen } from '../sustavi/uvod';
 import { imaVoznju, nazivMjesta } from '../sustavi/voznje';
-import { ucitajZbirku } from '../sustavi/zbirka';
+import { prosaoIgru, ucitajZbirku } from '../sustavi/zbirka';
 import { zavrseci } from '../sustavi/zavrsetak';
 import { glazba } from '../sustavi/zvuk';
 
@@ -68,7 +67,9 @@ export class Izbornik extends Phaser.Scene {
   }
 
   private stavke(): StavkaIzbornika[] {
-    return tekstovi.stavke.map((stavka) => {
+    // Tko je već stigao do kraja priču zna, pa na njezinu mjestu dobije pomoć za tajni level.
+    const suvisna = prosaoIgru() ? 'uvod' : 'tajna';
+    return tekstovi.stavke.filter(({ id }) => id !== suvisna).map((stavka) => {
       if (stavka.id === 'nastavi') return { ...stavka, ...this.opisSpremljene() };
       if (stavka.id === 'suveniri') {
         const { suveniri, zavrseci: otkljucani } = ucitajZbirku();
@@ -107,6 +108,8 @@ export class Izbornik extends Phaser.Scene {
       this.scene.pause();
     } else if (id === 'uvod') {
       await this.pokreniUvod('izbornik');
+    } else if (id === 'tajna') {
+      this.scene.start('Tajna');
     } else if (id === 'nova') {
       if (zapis.vrsta !== 'igra' || (await this.pitaj('zamjena'))) await this.novaIgra();
     } else if (id === 'nastavi' && zapis.vrsta === 'igra') {
@@ -138,12 +141,10 @@ export class Izbornik extends Phaser.Scene {
 
   private async novaIgra(): Promise<void> {
     igra.novaIgra();
-    if (!uvodVidjen()) return this.pokreniUvod('igra');
-    await this.pomakniPlocu(true);
-    this.scene.start('Mjesto', { ime: 'vukovar', uvod: true });
+    await this.pokreniUvod('igra');
   }
 
-  /** Prvi put uvod dolazi sam prije nove igre, a poslije samo iz izbornika. */
+  /** Uvod dolazi prije svake nove igre, a do prvog završetka može se pogledati i zasebno. */
   private async pokreniUvod(zatim: 'igra' | 'izbornik'): Promise<void> {
     await this.pomakniPlocu(true);
     await this.tama.zatamni();

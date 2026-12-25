@@ -1,0 +1,14 @@
+{
+  "naslov": "Secret Level",
+  "koraci": [
+    { "gdje": "Slavonski Brod", "tekst": "Uzmi staru knjigu bajki.\nSvjetluca kod klupe." },
+    { "gdje": "Zagreb, Trg", "tekst": "Prije mini igre tri puta\npozdravi sat na Trgu." },
+    { "gdje": "Zagreb, stanica", "tekst": "Odigraj mini igru i uđi\nu zlatni tramvaj broj 0." }
+  ],
+  "savjet": {
+    "jos": "Stigneš i u spremljenoj igri.\nU izborniku odaberi \"Nastavi\".",
+    "nova": "Kreni s \"Nova igra\". Sve tri\nstvari moraju biti u istoj igri.",
+    "otkriven": "Varaždin 1776. već poznaješ.\nTramvaj vozi i u novoj igri."
+  },
+  "natrag": "Natrag"
+}

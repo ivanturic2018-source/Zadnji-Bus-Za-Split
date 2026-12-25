@@ -15,6 +15,12 @@
       "opis": "Kako je Mate ostao bez busa\ni što sad mora napraviti."
     },
     {
+      "id": "tajna",
+      "natpis": "Secret Level",
+      "stanje": "linija 0",
+      "opis": "Postoji stanica koje nema na karti.\nOvdje piše kako do nje."
+    },
+    {
       "id": "ljestvica",
       "natpis": "Ljestvica",
       "stanje": "top 10",

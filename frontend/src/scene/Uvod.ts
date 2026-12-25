@@ -15,7 +15,6 @@ import { preuzmi } from '../sustavi/kontrole';
 import { nacrtajKazaljke } from '../sustavi/mjesto';
 import { slovaUSekundi } from '../sustavi/postavke';
 import { popuni } from '../sustavi/tekst';
-import { zapamtiUvod } from '../sustavi/uvod';
 import { danISat } from '../sustavi/vrijeme';
 import { glazba, sviraj } from '../sustavi/zvuk';
 
@@ -232,7 +231,6 @@ export class Uvod extends Phaser.Scene {
   private async zavrsi(docekao = false): Promise<void> {
     if (this.gotov) return;
     this.gotov = true;
-    zapamtiUvod();
     if (docekao) {
       sviraj('korak', 1.7);
       this.sat.postavi(podaci.polazak);

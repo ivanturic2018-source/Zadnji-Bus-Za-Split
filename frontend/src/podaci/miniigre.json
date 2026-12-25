@@ -135,12 +135,11 @@
     "lakse": { "trajanje": 90 },
     "pomoc": 0,
     "prstima": {
-      "trajanje": 90,
       "strah": 46,
       "panika": 0,
       "pomoc": 0.1,
       "vrata": { "blizina": 44, "privlacnost": 32 },
-      "lakse": { "trajanje": 120, "pomoc": 0.4 }
+      "lakse": { "pomoc": 0.4 }
     },
     "okretnost": 5,
     "panika": 24,

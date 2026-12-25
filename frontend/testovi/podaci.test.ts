@@ -110,10 +110,16 @@ describe('tajni Varaždin', () => {
 });
 
 describe('brojke za igru prstima', () => {
+  /** Prstima se ovce tjeraju jednako dugo kao tipkama. */
+  const podaciTrajanje = (lakse: boolean) => {
+    const { prstima, ...ovce } = igre.ovce;
+    return { ...ovce, ...(lakse && ovce.lakse), ...prstima, ...(lakse && prstima.lakse) }.trajanje;
+  };
+
   it('olakšavaju igru, ali ne mijenjaju pragove ni broj ovaca', () => {
     const { prstima, ...ovce } = igre.ovce;
-    expect(prstima.trajanje).toBeGreaterThan(ovce.trajanje);
-    expect(prstima.lakse.trajanje).toBeGreaterThan(prstima.trajanje);
+    expect(podaciTrajanje(false)).toBe(60);
+    expect(podaciTrajanje(true)).toBe(90);
     expect(prstima.panika).toBe(0);
     for (const polje of ['utjeranih', 'ovaca']) expect(prstima).not.toHaveProperty(polje);
     for (const polje of Object.keys(prstima)) expect(Object.keys(ovce)).toContain(polje);

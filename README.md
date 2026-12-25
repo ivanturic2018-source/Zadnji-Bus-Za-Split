@@ -85,7 +85,7 @@ Za vlastitu kopiju na drugom računu napravi bazu s `npx.cmd wrangler d1 create`
 | Biranje odgovora | strelice gore i dolje, pa E | gumbi gore i dolje, pa E |
 | Pauza | Esc | gumb za pauzu |
 
-Prije prve nove igre pokrene se kratka uvodna priča. Dalje se ide na E ili dodirom, a preskače se na Esc ili dodirom na "Preskoči". Poslije se može pogledati iz glavnog izbornika.
+Prije svake nove igre pokrene se kratka uvodna priča. Dalje se ide na E ili dodirom, a preskače se na Esc ili dodirom na "Preskoči". Nakon prve prijeđene igre u glavnom izborniku pojavi se "Secret Level", pomoć za pronalazak tajnog levela.
 
 Igra se sprema sama: pri dolasku u mjesto, nakon svake dovršene radnje u njemu i nakon svake mini igre. "Nastavi" vraća tamo gdje je Mate stao.
 

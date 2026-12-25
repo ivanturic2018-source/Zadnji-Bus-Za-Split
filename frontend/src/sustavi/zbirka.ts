@@ -20,6 +20,9 @@ export function ucitajZbirku(): Zbirka {
   return provjeriZbirku(procitaj(KLJUC));
 }
 
+/** Bar jednom je stigao do nekog završetka. */
+export const prosaoIgru = (): boolean => ucitajZbirku().zavrseci.length > 0;
+
 export function dodajUZbirku(sto: keyof Zbirka, id: string): void {
   const zbirka = ucitajZbirku();
   if (zbirka[sto].includes(id)) return;

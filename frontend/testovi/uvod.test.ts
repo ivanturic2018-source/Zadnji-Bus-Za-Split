@@ -1,16 +1,11 @@
 /// <reference types="vite/client" />
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import registar from '../src/grafika/registar.ts?raw';
 import priprema from '../src/scene/Priprema.ts?raw';
 import sucelje from '../src/grafika/sucelje.ts?raw';
 import likovi from '../src/podaci/likovi.json';
 import uvod from '../src/podaci/uvod.json';
-import { obrisi, pohraniSamoUMemoriju, zapisi } from '../src/sustavi/pohrana';
 import { danISat } from '../src/sustavi/vrijeme';
-import { uvodVidjen, zapamtiUvod } from '../src/sustavi/uvod';
-
-pohraniSamoUMemoriju();
-beforeEach(() => obrisi('uvod'));
 
 const dijelovi = uvod.kadrovi.flatMap((kadar) => kadar.dijelovi as { slika: string; animacija?: string }[]);
 const imaKljuc = (izvor: string, ime: string) => new RegExp(`(^|[\\s{('])${ime}'?(:|',)`, 'm').test(izvor);
@@ -32,13 +27,5 @@ describe('uvodna priča', () => {
     }
     const ikone = /IKONA = \{(.*)\}/.exec(sucelje)![1]!;
     for (const { ikona } of uvod.cilj.stavke) expect(ikone).toContain(`${ikona}:`);
-  });
-
-  it('sama se pokrene samo prvi put, a oštećen zapis znači da nije viđena', () => {
-    expect(uvodVidjen()).toBe(false);
-    zapamtiUvod();
-    expect(uvodVidjen()).toBe(true);
-    zapisi('uvod', { nesto: 1 });
-    expect(uvodVidjen()).toBe(false);
   });
 });
