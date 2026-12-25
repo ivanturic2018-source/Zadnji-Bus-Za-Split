@@ -59,7 +59,6 @@ const boja = (hex: string) => Phaser.Display.Color.HexStringToColor(hex).color;
 
 /** Kako je Mate ostao bez busa: pet slika, a između njih se okreće sat na ploči polazaka. */
 export class Uvod extends Phaser.Scene {
-  private zatim: 'igra' | 'izbornik' = 'igra';
   private redni = 0;
   private gotov = false;
   private slika!: Phaser.GameObjects.Container;
@@ -77,9 +76,7 @@ export class Uvod extends Phaser.Scene {
     super('Uvod');
   }
 
-  /** @param ulaz `zatim`: iz izbornika se uvod može pogledati i bez nove igre. */
-  create({ zatim }: { zatim: 'igra' | 'izbornik' }): void {
-    this.zatim = zatim;
+  create(): void {
     this.redni = 0;
     this.gotov = false;
     pokaziGumbe([]);
@@ -237,7 +234,6 @@ export class Uvod extends Phaser.Scene {
       await cekaj(this, 1100);
     }
     await this.tama.zatamni();
-    if (this.zatim === 'igra') this.scene.start('Mjesto', { ime: 'vukovar', uvod: true });
-    else this.scene.start('Izbornik');
+    this.scene.start('Mjesto', { ime: 'vukovar', uvod: true });
   }
 }

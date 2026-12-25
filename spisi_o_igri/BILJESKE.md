@@ -87,7 +87,7 @@ Uz to rade:
 - ljestvica s cijelim popisom (do 100 putnika) i pojedinostima svakog puta: kako je riješeno svako mjesto, ocjena mini igre, suvenir i mama
 - Rijeka: kišni level s lukom, novim rokom, busom koji ode unatrag i vožnjom u kojoj kiša stane po crti
 - tajni Varaždin 1776: otključavanje na Trgu, zlatni tramvaj, grad, mini igra "Kante", anđeosko pero i posljedice do kraja igre
-- pomoć za tajni level u izborniku, nakon prve prijeđene igre
+- pomoć za tajni level u izborniku, zaključana do prve prijeđene igre
 - 159 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
@@ -149,8 +149,8 @@ Uz to rade:
 - Kad Jozo probudi Matu, energija se vraća na 40.
 - Mama zove kad Mate prvi put prođe određenu točku; propušten poziv ne može se nadoknaditi.
 - Karta se sama zatvori nakon par sekundi ili na E.
-- Uvodna priča pokrene se prije svake nove igre. Dok igra još nije nijednom prijeđena, može se pogledati i iz izbornika. Preskače se na Esc ili dodirom na "Preskoči".
-- Nakon prvog završetka (bilo kojeg) stavku "Uvodna priča" u izborniku zamijeni "Secret Level": tri koraka do Varaždina, a zvjezdice pokazuju što je u spremljenoj igri već obavljeno. Tekst je u `frontend/src/podaci/tajna.json`, a pravila u `sustavi/trag.ts`.
+- Uvodna priča pokrene se prije svake nove igre. U izborniku više nema svoju stavku. Preskače se na Esc ili dodirom na "Preskoči".
+- "Secret Level" je u izborniku od početka, ali zaključan do prvog završetka (bilo kojeg). Otključan pokazuje tri koraka do Varaždina, a zvjezdice pokazuju što je u spremljenoj igri već obavljeno. Tekst je u `frontend/src/podaci/tajna.json`, a pravila u `sustavi/trag.ts`.
 - U uvodu vrijeme pokazuje preklopna ploča iz naslova igre. Zadnji kadar završi u 17:59, pa se igra nastavi točno kad bus ode u 18:00. Kadrovi i tekst su u `frontend/src/podaci/uvod.json`, a kuhinja tete Kate u `grafika/uvod.ts`.
 - Nova igra pita za potvrdu ako već postoji spremljena. Spremljena igra briše se tek na kraju špice.
 - "Lakše mini igre" mijenjaju brzine i broj prepreka, a pragovi za ocjenu ostaju isti. "Ovce" tada traju 90 sekundi, a orgulje opraštaju dvije pogreške.

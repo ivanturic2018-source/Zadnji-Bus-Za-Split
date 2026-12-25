@@ -9,12 +9,6 @@
     },
     { "id": "nastavi", "natpis": "Nastavi", "opis": "" },
     {
-      "id": "uvod",
-      "natpis": "Uvodna priča",
-      "stanje": "16:40",
-      "opis": "Kako je Mate ostao bez busa\ni što sad mora napraviti."
-    },
-    {
       "id": "tajna",
       "natpis": "Secret Level",
       "stanje": "linija 0",
@@ -34,6 +28,7 @@
     },
     { "id": "postavke", "natpis": "Postavke", "opis": "Glasnoća, brzina teksta\ni lakše mini igre." }
   ],
+  "zakljucano": { "stanje": "zaključano", "opis": "Prvo jednom dovedi Matu do kraja puta.\nTek se onda otključa." },
   "nastavi": {
     "nema": { "stanje": "prazno", "opis": "Još nema spremljene igre.\nSprema se sama putem, ne moraš ništa raditi." },
     "ostecena": { "stanje": "oštećeno", "opis": "Spremljena igra ne može se pročitati." },

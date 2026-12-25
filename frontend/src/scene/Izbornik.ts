@@ -67,10 +67,10 @@ export class Izbornik extends Phaser.Scene {
   }
 
   private stavke(): StavkaIzbornika[] {
-    // Tko je već stigao do kraja priču zna, pa na njezinu mjestu dobije pomoć za tajni level.
-    const suvisna = prosaoIgru() ? 'uvod' : 'tajna';
-    return tekstovi.stavke.filter(({ id }) => id !== suvisna).map((stavka) => {
+    return tekstovi.stavke.map((stavka) => {
       if (stavka.id === 'nastavi') return { ...stavka, ...this.opisSpremljene() };
+      // Vidi se od početka, da igrač zna da ga nešto čeka.
+      if (stavka.id === 'tajna' && !prosaoIgru()) return { ...stavka, ...tekstovi.zakljucano, nedostupna: true };
       if (stavka.id === 'suveniri') {
         const { suveniri, zavrseci: otkljucani } = ucitajZbirku();
         // Tajni suvenir nije u ovom zbroju, da se ne oda.
@@ -106,9 +106,7 @@ export class Izbornik extends Phaser.Scene {
     } else if (id === 'postavke') {
       this.scene.launch('Postavke', { iz: this.scene.key });
       this.scene.pause();
-    } else if (id === 'uvod') {
-      await this.pokreniUvod('izbornik');
-    } else if (id === 'tajna') {
+    } else if (id === 'tajna' && prosaoIgru()) {
       this.scene.start('Tajna');
     } else if (id === 'nova') {
       if (zapis.vrsta !== 'igra' || (await this.pitaj('zamjena'))) await this.novaIgra();
@@ -141,14 +139,9 @@ export class Izbornik extends Phaser.Scene {
 
   private async novaIgra(): Promise<void> {
     igra.novaIgra();
-    await this.pokreniUvod('igra');
-  }
-
-  /** Uvod dolazi prije svake nove igre, a do prvog završetka može se pogledati i zasebno. */
-  private async pokreniUvod(zatim: 'igra' | 'izbornik'): Promise<void> {
     await this.pomakniPlocu(true);
     await this.tama.zatamni();
-    this.scene.start('Uvod', { zatim });
+    this.scene.start('Uvod');
   }
 
   private async nastavi({ mjesto, gotovaMiniIgra, x, stanje }: SpremljenaIgra): Promise<void> {
