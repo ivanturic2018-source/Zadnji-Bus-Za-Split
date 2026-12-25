@@ -1,0 +1,38 @@
+{
+  "slavonija": {
+    "tempo": 126,
+    "jacina": 2.3,
+    "njihaj": 0,
+    "glazbalo": "tamburica",
+    "pratnja": "um-ca",
+    "akordi": ["D", "A", "D", "A", "G", "D", "A", "D"],
+    "note": "F#5:1 G5:1 A5:2 A5:1 B5:1 A5:2 G5:1 F#5:1 E5:2 C#5:1 E5:1 G5:2 F#5:2 D5:1 E5:1 F#5:1 A5:1 F#5:2 E5:3 F#5:1 E5:4 B5:1 A5:1 G5:2 B5:1 D6:1 B5:2 A5:1 G5:1 F#5:2 A5:2 D5:2 E5:1 F#5:1 G5:1 E5:1 C#5:2 A4:2 D5:3 E5:1 D5:4"
+  },
+  "zagreb": {
+    "tempo": 104,
+    "jacina": 0.9,
+    "njihaj": 0.3,
+    "glazbalo": "klarinet",
+    "pratnja": "hod",
+    "akordi": ["Am", "D", "G", "C", "Am", "E", "Am", "Am"],
+    "note": "E5:3 D5:1 C5:2 A4:2 F#4:1 A4:1 C5:2 B4:1 A4:1 -:2 B4:3 D5:1 G5:2 F#5:2 E5:4 -:2 G4:1 A4:1 C5:2 E5:1 C5:1 A4:2 -:2 G#4:1 B4:1 D5:2 C5:1 B4:1 G#4:2 A4:1 B4:1 C5:1 E5:1 D5:2 B4:2 A4:5 -:3"
+  },
+  "lika": {
+    "tempo": 76,
+    "jacina": 0.6,
+    "njihaj": 0,
+    "glazbalo": "frula",
+    "pratnja": "prebiranje",
+    "akordi": ["Em", "C", "G", "D", "Em", "C", "D", "Em"],
+    "note": "B4:4 E5:3 F#5:1 G5:4 E5:4 D5:3 E5:1 D5:2 B4:2 A4:8 B4:3 D5:1 E5:4 G5:3 F#5:1 E5:2 C5:2 D5:4 F#5:2 A4:2 E5:6 -:2"
+  },
+  "dalmacija": {
+    "tempo": 122,
+    "jacina": 1.75,
+    "njihaj": 0,
+    "glazbalo": "mandolina",
+    "pratnja": "poskok",
+    "akordi": ["F", "Bb", "C", "F", "Dm", "Bb", "C", "F"],
+    "note": "C5:1 F5:1 A5:1 F5:1 C6:2 A5:2 Bb5:1 A5:1 G5:1 F5:1 D5:2 F5:2 E5:1 G5:1 C6:1 G5:1 Bb5:2 G5:2 A5:3 G5:1 F5:2 -:2 D5:1 F5:1 A5:1 D6:1 C6:2 A5:2 Bb5:2 D6:1 Bb5:1 G5:2 F5:2 G5:1 A5:1 Bb5:1 G5:1 E5:2 C5:2 F5:3 A5:1 F5:4"
+  }
+}

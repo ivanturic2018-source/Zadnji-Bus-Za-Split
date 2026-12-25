@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1a38" />
+    <title>Zadnji bus za Split</title>
+    <script>
+      // Vite umjesto oznake upiše način rada. Ako je ostala, stranica je otvorena bez njega
+      // (npr. Live Server ili dvoklik), a preglednik ne zna pokrenuti TypeScript.
+      if ('%MODE%'[0] === '%') {
+        const igra = 'http://localhost:5173/';
+        // Pokrenuta igra ima i ljestvicu; inače se otvori gotova verzija iz mape dist.
+        fetch(igra, { mode: 'no-cors', signal: AbortSignal.timeout(1000) }).then(
+          () => location.replace(igra),
+          () => location.replace('dist/index.html'),
+        );
+      }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #2a1a38;
+        overflow: hidden;
+        touch-action: none;
+      }
+      #igra {
+        height: 100%;
+        height: 100dvh;
+        display: grid;
+        place-items: center;
+      }
+      canvas {
+        display: block;
+        image-rendering: pixelated;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="igra"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

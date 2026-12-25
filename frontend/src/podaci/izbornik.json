@@ -1,0 +1,66 @@
+{
+  "naslov": ["ZADNJI BUS", "ZA SPLIT"],
+  "stavke": [
+    {
+      "id": "nova",
+      "natpis": "Nova igra",
+      "stanje": "18:00",
+      "opis": "Petak je, 18:00. Svadba je sutra,\na kulen je ostao na stolu."
+    },
+    { "id": "nastavi", "natpis": "Nastavi", "opis": "" },
+    {
+      "id": "ljestvica",
+      "natpis": "Ljestvica",
+      "stanje": "top 10",
+      "opis": "Tko je stigao na vrijeme,\na tko samo priča da jest."
+    },
+    {
+      "id": "suveniri",
+      "natpis": "Suveniri i završeci",
+      "stanje": "{broj} od {ukupno}",
+      "opis": "Mamina vitrina: što je Mate pronašao\ni kako je sve završilo."
+    },
+    { "id": "postavke", "natpis": "Postavke", "opis": "Glasnoća, brzina teksta\ni lakše mini igre." }
+  ],
+  "nastavi": {
+    "nema": { "stanje": "prazno", "opis": "Još nema spremljene igre.\nSprema se sama putem, ne moraš ništa raditi." },
+    "ostecena": { "stanje": "oštećeno", "opis": "Spremljena igra ne može se pročitati." },
+    "igra": "Spremljeno: {vrijeme}, {novac} €, kulen {kulen} %.\n{kamo}",
+    "dolazak": "Nastavljaš od dolaska u mjesto.",
+    "usred": "Nastavljaš tamo gdje je Mate stao.",
+    "voznja": "Mini igra je gotova, slijedi vožnja.",
+    "trk": "Mini igra je gotova, slijedi trk do crkve."
+  },
+  "zamjena": {
+    "naslov": "Već imaš spremljenu igru: {mjesto}.",
+    "tekst": "Nova igra će je zamijeniti.\nSuveniri i završeci u vitrini ostaju.",
+    "da": "Kreni ispočetka",
+    "ne": "Natrag"
+  },
+  "ostecena": {
+    "naslov": "Spremljena igra je oštećena.",
+    "tekst": "Ne može se nastaviti, ali možeš krenuti ispočetka.\nSuveniri i završeci u vitrini ostaju.",
+    "da": "Nova igra",
+    "ne": "Natrag"
+  },
+  "pauza": {
+    "naslov": "Pauza",
+    "stavke": [
+      { "id": "nastavi", "natpis": "Nastavi" },
+      { "id": "postavke", "natpis": "Postavke" },
+      { "id": "izbornik", "natpis": "Glavni izbornik" }
+    ]
+  },
+  "mobitel": {
+    "okreni": ["Okreni mobitel", "Bus za Split vozi samo vodoravno."],
+    "gumbi": {
+      "lijevo": "Lijevo",
+      "desno": "Desno",
+      "gore": "Gore",
+      "dolje": "Dolje",
+      "radnja": "Razgovor i radnja",
+      "trk": "Trčanje",
+      "pauza": "Pauza"
+    }
+  }
+}

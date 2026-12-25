@@ -1,0 +1,466 @@
+{
+  "vukovar": {
+    "do": "osijek",
+    "minute": 90,
+    "vozilo": "zaprega",
+    "brzina": 24,
+    "vozi": "Djed Marijan, traktor",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "marijan", "tekst": "Drži se, sinko. Sad ćeš vidit što je brzina." },
+          { "tko": "mate", "tekst": "Djede, ja vidim svaku travku posebno." },
+          { "tko": "marijan", "tekst": "To je zato što imaš dobre oči." }
+        ]
+      },
+      {
+        "dogadaj": "bicikl",
+        "redci": [
+          { "tko": null, "tekst": "Pretekla vas je baka na biciklu. Vozi jednom rukom, drugom maše." },
+          { "tko": "marijan", "tekst": "Ona vara. Njoj je nizbrdo." },
+          { "tko": "mate", "tekst": "Djede, Slavonija je ravna." },
+          { "tko": "marijan", "tekst": "Eto vidiš koliko je dobra u tome." }
+        ]
+      },
+      {
+        "dogadaj": "puz",
+        "redci": [
+          { "tko": "mate", "tekst": "Djede, ono je puž." },
+          { "tko": "marijan", "tekst": "Di?" },
+          { "tko": "mate", "tekst": "Ispred nas. Sad već dosta ispred nas." },
+          { "tko": "marijan", "tekst": "Nego, reci ti meni pošteno, sinko." }
+        ]
+      }
+    ],
+    "pitanje": "Letimo li mi ili ne letimo?",
+    "odgovori": [
+      {
+        "natpis": "Letimo, djede!",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": "marijan", "tekst": "Znao sam da si pametan! Evo, uzmi jastuk. To mi je za posebne putnike." }
+        ]
+      },
+      {
+        "natpis": "Pretekao nas je puž.",
+        "ucinak": { "novac": 2 },
+        "poslije": [
+          { "tko": "marijan", "tekst": "Taj trenira. Evo ti dva eura, pa mu plati sok kad ga stignemo." },
+          { "tko": "mate", "tekst": "Nećemo ga stići, djede." }
+        ]
+      },
+      {
+        "natpis": "Kulen bi ga ubrzao.",
+        "ucinak": { "kulen": -3 },
+        "poslije": [
+          { "tko": "marijan", "tekst": "Traktor zahvaljuje. Pojeo sam u njegovo ime." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zadrijemao na sijenu.\nU snu je traktor stvarno letio."
+  },
+  "osijek": {
+    "do": "slavonski-brod",
+    "minute": 75,
+    "vozilo": "auto",
+    "brzina": 95,
+    "vozi": "Dario, stari crveni auto",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "dario", "tekst": "E, sad kad smo sami. Moja aplikacija. Otvoriš je, i ona ti kaže jesi li gladan." },
+          { "tko": "mate", "tekst": "A ne bi li to čovjek i sam osjetio?" },
+          { "tko": "dario", "tekst": "To su me i u banci pitali. Nemaju ljudi viziju." }
+        ]
+      },
+      {
+        "dogadaj": "bus",
+        "redci": [
+          { "tko": null, "tekst": "Pretekao vas je bus za Split. Stipe veselo maše." },
+          { "tko": "mate", "tekst": "Dario, to je moj bus! Prati ga!" },
+          { "tko": "dario", "tekst": "Ne mogu brže, nisam došao do najboljeg dijela. Postoji i plaćena verzija!" },
+          { "tko": "dario", "tekst": "Ona ti kaže i šta bi jeo. Uvijek je čobanac. Baka je radila testiranje." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "mate", "tekst": "Dario, jesi li ti udahnuo otkad smo krenuli?" },
+          { "tko": "dario", "tekst": "Jednom, kod Đakova. Nego, iskreno mi reci." }
+        ]
+      }
+    ],
+    "pitanje": "Bi li ti koristio takvu aplikaciju?",
+    "odgovori": [
+      {
+        "natpis": "Ulažem dva eura!",
+        "ucinak": { "energija": 5, "novac": -2 },
+        "poslije": [
+          { "tko": "dario", "tekst": "Moj prvi ulagač! Ostao sam bez riječi." },
+          { "tko": null, "tekst": "Stvarno je ostao bez riječi. Mate se odmorio punih pet minuta." }
+        ]
+      },
+      {
+        "natpis": "Meni to kaže mama.",
+        "ucinak": { "novac": 3 },
+        "poslije": [
+          { "tko": "dario", "tekst": "Mama! Pa to je to! Aplikacija samo nazove mamu! Evo ti tri eura za ideju." }
+        ]
+      },
+      {
+        "natpis": "Evo kulena, samo šuti.",
+        "ucinak": { "energija": 5, "kulen": -4 },
+        "poslije": [
+          { "tko": "dario", "tekst": "Mmm. Mm-hm. Mmm!" },
+          { "tko": null, "tekst": "Nastavio je pričati punih usta, ali barem tiše." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao na pola rečenice.\nDario to nije primijetio."
+  },
+  "slavonski-brod": {
+    "do": "zagreb",
+    "minute": 150,
+    "vozilo": "kamion",
+    "brzina": 80,
+    "vozi": "Đuro, kamion s lubenicama",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "djuro", "tekst": "Sprijeda sjede Branka i Nada, one vole pogled. Iza je Štefica, njoj bude mučno." },
+          { "tko": "mate", "tekst": "I sve ih razlikuješ?" },
+          { "tko": "djuro", "tekst": "A ti svoju rodbinu ne razlikuješ?" }
+        ]
+      },
+      {
+        "dogadaj": "lubenica",
+        "redci": [
+          { "tko": "mate", "tekst": "Đuro, pretekla nas je lubenica." },
+          { "tko": "djuro", "tekst": "To je Ružica! Uvijek je bila samostalna." },
+          { "tko": "mate", "tekst": "Kako ona ide brže od kamiona?" },
+          { "tko": "djuro", "tekst": "Ona ne plaća cestarinu." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "djuro", "tekst": "Noć je duga, a ja s tobom pričam ko s bratom. Izaberi jednu lubenicu. Ti joj daj ime." }
+        ]
+      }
+    ],
+    "pitanje": "Kako će se zvati?",
+    "odgovori": [
+      {
+        "natpis": "Ana, po sestri.",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": "djuro", "tekst": "Lijepo. Sad mi je u oku nešto. Vjerojatno koštica." },
+          { "tko": "mate", "tekst": "I meni, Đuro. I meni." }
+        ]
+      },
+      {
+        "natpis": "Nediljka, po mami.",
+        "ucinak": { "novac": 3 },
+        "poslije": [
+          { "tko": "djuro", "tekst": "Nediljka! Već me gleda kao da nisam jeo. Evo ti tri eura za sendvič, ona inzistira." }
+        ]
+      },
+      {
+        "natpis": "Večera.",
+        "ucinak": { "energija": 5, "kulen": -3 },
+        "poslije": [
+          { "tko": null, "tekst": "Nastala je duga tišina. Mate se ispričao kriškom kulena." },
+          { "tko": "djuro", "tekst": "Dobro. Oprošteno. Ali to nemoj ponoviti pred Brankom." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao s lubenicom u krilu.\nĐuro im je obojici pjevao uspavanku."
+  },
+  "zagreb": {
+    "do": "karlovac",
+    "minute": 45,
+    "vozilo": "kombi",
+    "brzina": 90,
+    "krajolik": "brezuljci",
+    "vozi": "Folklorno društvo, kombi",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "stef", "tekst": "Društvo, ovo je Mate, naš novi tamburaš! Od početka, jen, dva, tri!" },
+          { "tko": "mate", "tekst": "Ljudi, nisam stigao ni sjesti." },
+          { "tko": "stef", "tekst": "Folklor se ne sjedi. Folklor se skače. Pazi glavu, krov je nizak." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": null, "tekst": "Mate svira. Kombi poskakuje u ritmu, a ritam je Matin, pa nitko ne zna kad." },
+          { "tko": "stef", "tekst": "Zanimljivo! Koja je to pjesma?" },
+          { "tko": "mate", "tekst": "Mislio sam da ćete vi meni reći." },
+          { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo na krovu jedini lupa nogom u pravom ritmu.)" }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "stef", "tekst": "Publika na zadnjem sjedalu traži još jednu. Birajte, maestro." }
+        ]
+      }
+    ],
+    "pitanje": "Što ćeš zasvirati?",
+    "odgovori": [
+      {
+        "natpis": "Nešto brzo!",
+        "ucinak": { "energija": -5, "novac": 5 },
+        "poslije": [
+          { "tko": "stef", "tekst": "Kombi se skoro prevrnuo! Predivno! Društvo je skupilo pet eura u šešir." }
+        ]
+      },
+      {
+        "natpis": "Uspavanku.",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": null, "tekst": "Zaspali su svi osim vozača. Vozač se jako trudio." },
+          { "tko": "stef", "tekst": "Pst. Ovo je prva tišina od osnutka društva." }
+        ]
+      },
+      {
+        "natpis": "Pauza za kulen.",
+        "ucinak": { "kulen": -4, "energija": 5 },
+        "poslije": [
+          { "tko": "stef", "tekst": "Najljepša pauza ove sezone. Tekst je malo mastan, ali melodija ostaje." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao s tamburicom u rukama.\nTako je, kažu, svirao najbolje."
+  },
+  "karlovac": {
+    "do": "gospic",
+    "minute": 120,
+    "vozilo": "pcelar",
+    "brzina": 75,
+    "krajolik": "lika",
+    "vozi": "Pčelar Joso, kombi s košnicama",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "joso", "tekst": "Samo se nemoj micat." },
+          { "tko": "mate", "tekst": "Koliko dugo?" },
+          { "tko": "joso", "tekst": "Do Gospića." }
+        ]
+      },
+      {
+        "dogadaj": "pcela",
+        "redci": [
+          { "tko": "mate", "tekst": "Joso. Jedna mi je na nosu." },
+          { "tko": "joso", "tekst": "To je Marta. Provjerava jesi li iskren." },
+          { "tko": "mate", "tekst": "Kako da znam jesam li prošao?" },
+          { "tko": "joso", "tekst": "Znat ćeš po nosu." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "joso", "tekst": "Dobro ti ide. Zadnji suputnik je izašao u vožnji." },
+          { "tko": "joso", "tekst": "Marta pita bi li ti nešto. Pristojno je odgovoriti." }
+        ]
+      }
+    ],
+    "pitanje": "Što ćeš reći Marti?",
+    "odgovori": [
+      {
+        "natpis": "Malo meda, molim.",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": "joso", "tekst": "Odobreno. Žlica je u pretincu. Pomiči samo ruku. Polako." }
+        ]
+      },
+      {
+        "natpis": "Ništa, hvala, dobro sam.",
+        "ucinak": { "novac": 3 },
+        "poslije": [
+          { "tko": "joso", "tekst": "Skroman! Pčele to cijene. Evo ti tri eura od meda, kažu da si zaslužio." }
+        ]
+      },
+      {
+        "natpis": "Može kriška kulena?",
+        "ucinak": { "kulen": -2, "energija": 5 },
+        "poslije": [
+          { "tko": null, "tekst": "Marta je sjela na krišku i odnijela je. Cijelu. Nitko ne zna kako." },
+          { "tko": "joso", "tekst": "Jaka je ona. Trenira na lipama." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao, a da nije pomaknuo ni obrvu.\nPčele su ga proglasile cvijetom."
+  },
+  "gospic": {
+    "do": "zadar",
+    "minute": 75,
+    "vozilo": "terenac",
+    "brzina": 100,
+    "krajolik": "velebit",
+    "vozi": "Teta Manda, terenac",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "manda", "tekst": "Drž se. Ne za vrata, ona se otvaraju." },
+          { "tko": "mate", "tekst": "Teta Manda, vozite jednom rukom!" },
+          { "tko": "manda", "tekst": "Pa u drugoj mi je sir." }
+        ]
+      },
+      {
+        "dogadaj": "kapa",
+        "redci": [
+          { "tko": "mate", "tekst": "Nečija kapa je proletjela pokraj nas!" },
+          { "tko": "manda", "tekst": "To je od susjeda. Prolazi svaki petak i subotu." },
+          { "tko": "mate", "tekst": "I to još uvijek nije bura?" },
+          { "tko": "manda", "tekst": "To je zrak koji ima posla." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "mate", "tekst": "Teta Manda, zavoj!" },
+          { "tko": "manda", "tekst": "Znam. Tu sam rođena. Ne baš u zavoju, al blizu." },
+          { "tko": "manda", "tekst": "Nego, drži mi nešto. Biraj šta: volan, sir ili jezik za zubima." }
+        ]
+      }
+    ],
+    "pitanje": "Što ćeš držati?",
+    "odgovori": [
+      {
+        "natpis": "Volan!",
+        "ucinak": { "energija": -5, "novac": 5 },
+        "poslije": [
+          { "tko": "manda", "tekst": "Vidi ti njega! Šest zavoja, a samo dva puta sam zažmirila. Evo pet eura, šoferu." }
+        ]
+      },
+      {
+        "natpis": "Sir.",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": "manda", "tekst": "Držiš li ga? A di je pola?" },
+          { "tko": "mate", "tekst": "Odnijela ga bura." },
+          { "tko": "manda", "tekst": "Brzo učiš." }
+        ]
+      },
+      {
+        "natpis": "Kulen, objema rukama.",
+        "ucinak": { "kulen": -2, "energija": 5 },
+        "poslije": [
+          { "tko": "manda", "tekst": "Pametno. A ova kriška što viri, ona bi ionako otpala na idućem zavoju." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao tek kad je vidio more.\nIli je more bilo san. Bit će jasno uskoro."
+  },
+  "zadar": {
+    "do": "sibenik",
+    "minute": 60,
+    "vozilo": "kamper",
+    "brzina": 60,
+    "krajolik": "dalmacija",
+    "vozi": "Klaus i Helga, kamper",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "klaus", "tekst": "Vidiš, mali, ovo ti je najlipša cesta na svitu. Zato vozin četrdeset." },
+          { "tko": "mate", "tekst": "Iza nas je kolona do Zadra." },
+          { "tko": "klaus", "tekst": "Neka i oni vide." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "helga", "tekst": "Reci ti meni, kako se kaže kad je vruće, a ne da ti se ništa?" },
+          { "tko": "mate", "tekst": "Pa... vruće mi je i ne da mi se ništa?" },
+          { "tko": "helga", "tekst": "Fjaka, dušo. FJAKA. Klaus, di su ga oni odgojili?" },
+          { "tko": "mate", "tekst": "Znam što je fjaka! Ja sam iz Splita!" },
+          { "tko": "klaus", "tekst": "Je, je. I mi smo prve godine tako govorili." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "helga", "tekst": "Ajde, da te provjerimo. Šta je to šugaman?" }
+        ]
+      }
+    ],
+    "pitanje": "Šta je to šugaman?",
+    "odgovori": [
+      {
+        "natpis": "Ručnik, naravno!",
+        "ucinak": { "novac": 4 },
+        "poslije": [
+          { "tko": "helga", "tekst": "Točno! Bravo! Evo četiri eura za sladoled, prošao si za prvi stupanj." }
+        ]
+      },
+      {
+        "natpis": "Vrsta ribe?",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": "klaus", "tekst": "Ajme! Lezi ti malo straga, sunce te udrilo. Jastuk je u ormariću." }
+        ]
+      },
+      {
+        "natpis": "Ne znam. Kulena?",
+        "ucinak": { "energija": 5, "kulen": -3 },
+        "poslije": [
+          { "tko": "helga", "tekst": "E, to je pravi odgovor na svako pitanje. Tko te to naučio?" },
+          { "tko": "mate", "tekst": "Zadnjih šesto kilometara." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je zaspao u ležaljci, na šugamanu.\nHelga mu je stavila kremu na nos."
+  },
+  "sibenik": {
+    "do": "split",
+    "minute": 75,
+    "vozilo": "brod",
+    "brzina": 55,
+    "krajolik": "more",
+    "vozi": "Barba Šime, ribarski brod",
+    "dijelovi": [
+      {
+        "redci": [
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Kapa je na glavi, more je ispod broda. Sad je svit u redu." },
+          { "tko": "mate", "tekst": "Barba Šime, kapa vam miriše na galeba." },
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "I on sad miriše na mene. Pošteno." }
+        ]
+      },
+      {
+        "dogadaj": "hrid",
+        "redci": [
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Vidiš onu hrid? To je Jure. S njim ne pričan od osamdeset i četvrte." },
+          { "tko": "mate", "tekst": "Zašto?" },
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Zna on zašto. JURE! ZNAŠ TI DOBRO ZAŠTO!" },
+          { "tko": null, "tekst": "Hrid nije odgovorila. Šime kaže da je to tipično." }
+        ]
+      },
+      {
+        "redci": [
+          { "tko": "mate", "tekst": "Barba, vidi se Marjan! Vidi se Split!" },
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Vidi. Al prvo mi reci, kad smo već kod Jure. Ko je u pravu?" }
+        ]
+      }
+    ],
+    "pitanje": "Tko je u pravu, Šime ili hrid?",
+    "odgovori": [
+      {
+        "natpis": "Vi, barba Šime!",
+        "ucinak": { "novac": 4 },
+        "poslije": [
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Čuješ, Jure? Svidok! Evo ti četiri eura, mali, za sudske troškove." }
+        ]
+      },
+      {
+        "natpis": "Hrid ima dobre argumente.",
+        "ucinak": { "energija": 5 },
+        "poslije": [
+          { "tko": null, "tekst": "Šime je uvrijeđeno šutio pet minuta. Mate se prvi put odmorio." },
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Dobro. Možda je ima jedan. Al to osta među nama." }
+        ]
+      },
+      {
+        "natpis": "Pomirite se uz kulen.",
+        "ucinak": { "energija": 5, "kulen": -2 },
+        "poslije": [
+          { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Bacija san mu krišku. Nije je bacija nazad. To je napredak." }
+        ]
+      }
+    ],
+    "dolazak": "Mate je na trenutak zaklopio oči.\nKad ih je otvorio, mirisalo je na doma."
+  }
+}

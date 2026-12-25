@@ -1,0 +1,134 @@
+{
+  "uvod": [
+    { "tko": "stef", "tekst": "Karlovac! Dečko, ti si najgori tamburaš s kojim sam se najbolje proveo." },
+    { "tko": "mate", "tekst": "Hvala, Štef. Mislim." },
+    { "tko": "stef", "tekst": "Traži pčelara Josu, on vozi prema Lici. I hodaj u ritmu!" },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo gleda izlazak sunca. Ovo je inače njegov posao, ali danas ima godišnji.)" }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "U Karlovcu, mama. Sad ću doručkovati. Čitav je." },
+      { "tko": "mama", "tekst": "Nisi doručkovao? A što si radio cijelu noć?" },
+      { "tko": "mate", "tekst": "Svirao tamburicu u kombiju." },
+      { "tko": "mama", "tekst": "Znala sam da će te taj internet uništit." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "U Karlovcu, mama. Sad ću doručkovati. Kulen... isto." },
+      { "tko": "mama", "tekst": "Kulen će doručkovati, ili će bit doručak?" },
+      { "tko": "mate", "tekst": "Prekidaš se, mama. Magla." },
+      { "tko": "mama", "tekst": "Magla ne prekida mobitel, Mate. Magla prekida brodove." }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi toplu kiflu",
+      "prizor": "Vruća iz peći.\nPrvi put na ovom putu nitko nije lagao.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Unesi vreće brašna Višnji",
+      "prizor": "Dvanaest vreća po dvadeset kila.\nMate je sad bijel ko Jozina savjest.",
+      "poslije": [
+        { "tko": "visnja", "tekst": "Zlatan si! Evo deset eura. I obriši nos, izgledaš ko krafna." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto blista kraj vrbe",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-karlovac",
+          "naslov": "Suvenir: privjesak u obliku zvijezde",
+          "tekst": "Zvijezda sa šest krakova, kao stari grad na karti. Privjesak bez ključa, u gradu gdje je ključ bez privjeska."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "U kanu? Kad nađeš ključ, odmah se kreće.",
+    "kreni": "Porini kanu",
+    "scena": [
+      { "tko": "joso", "tekst": "Prati strelice na bovama, struja je sve nosila istim putem." },
+      { "tko": "mate", "tekst": "A ako promašim?" },
+      { "tko": "joso", "tekst": "Onda pozdravi more. Ti ionako ideš tamo." }
+    ]
+  },
+  "likovi": {
+    "visnja": {
+      "uputa": "Razgovaraj s pekaricom Višnjom",
+      "prvi": [
+        { "tko": "visnja", "tekst": "Dobro jutro! Prvi si danas. Ako ne računamo pijetla, a on nije platio." },
+        { "tko": "mate", "tekst": "Dobro jutro. Tražim pčelara Josu." },
+        { "tko": "visnja", "tekst": "Uz vodu je, gleda u rijeku i priča s njom. Ključ mu je upao, pa pregovaraju." },
+        { "tko": "visnja", "tekst": "Je li to kulen? Znaš kakvo bi to bilo pecivo? Ne, šuti, sad ću cijeli dan misliti na to." }
+      ],
+      "poslije": [
+        { "tko": "visnja", "tekst": "Smislila sam ime: kulenjača. Vrati se kad ti ostane komad." }
+      ]
+    },
+    "ivo": {
+      "uputa": "Razgovaraj s ribičem Ivom",
+      "prvi": [
+        { "tko": "mate", "tekst": "Grize li što?" },
+        { "tko": "ivo", "tekst": "Komarci." },
+        { "tko": "mate", "tekst": "A ribe?" },
+        { "tko": "ivo", "tekst": "Ribe me poznaju. Mahnu mi kad prolaze. Trideset godina, i još nijedna nije htjela smetati." },
+        { "tko": "ivo", "tekst": "Vidio sam ja i Josin ključ kad je prošao. Lijepo je plivao. Znam i kamo, ali na prazan želudac slabo pamtim. A kod tebe nešto miriše." }
+      ],
+      "poslije": [
+        { "tko": "ivo", "tekst": "Pst. Jedna me upravo gleda. Ne. Čizma." }
+      ]
+    },
+    "joso": {
+      "uputa": "Razgovaraj s pčelarom Josom",
+      "prvi": [
+        { "tko": "joso", "tekst": "Polako. Polako. Ne trči, ne maši i ne misli ništa ružno." },
+        { "tko": "mate", "tekst": "Zašto?" },
+        { "tko": "joso", "tekst": "Pčele sve čuju. Tebe već vole, mirišeš im na papriku." },
+        { "tko": "mate", "tekst": "Čuo sam da vozite prema Lici." },
+        { "tko": "joso", "tekst": "Vozio bih, da imam čime upaliti. Ključ mi je ispao s mosta i otplivao bez pozdrava." },
+        { "tko": "joso", "tekst": "Kanu imam. Živaca nemam. A rezervni ključ je u jednoj od košnica, samo ne znam u kojoj." }
+      ],
+      "podsjetnik": [
+        { "tko": "joso", "tekst": "Opet ti. Polako. Matica te dvaput spomenula." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Kulen Ivi za doručak",
+          "prizor": "Ivo je doručkovao i odjednom se svega sjetio.\nČak i imena prve ribe koja mu je pobjegla.",
+          "poslije": [
+            { "tko": "ivo", "tekst": "Ključ je zapeo niže, iza velikih stijena. Prati bove, to sam ja označio. Za ribe." },
+            { "tko": "joso", "tekst": "Eto vidiš. Reci kad si spreman za kanu. Polako." }
+          ]
+        },
+        "B": {
+          "natpis": "Presloži košnice s Josom",
+          "prizor": "Trideset košnica, trideset tisuća pčela.\nRezervnog ključa nema, ali svi su se upoznali.",
+          "poslije": [
+            { "tko": "joso", "tekst": "Ni jedan ubod! Rezervni ključ nismo našli, ali si dobio trideset tisuća prijateljica." },
+            { "tko": "mate", "tekst": "Jedna mi još sjedi na uhu." },
+            { "tko": "joso", "tekst": "To je Marta. Ona ide s tobom. Reci kad si spreman za kanu." }
+          ]
+        },
+        "C": {
+          "natpis": "Unajmi bolji kanu",
+          "prizor": "Osam eura za kanu koji ne propušta.\nStari je bio besplatan, i vidjelo se zašto.",
+          "poslije": [
+            { "tko": "joso", "tekst": "Lijep je. Ovaj ima čak i dno. Reci kad si spreman, i polako s veslom." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "joso", "tekst": "Misli, ali tiho. Marta spava." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "joso", "tekst": "Rijeka je mirna, pčele su mirne. Jesi li i ti miran?" }
+      ],
+      "obavijest": "Kanu čeka na obali.\nJavi se Josi kad si spreman za spust."
+    }
+  }
+}

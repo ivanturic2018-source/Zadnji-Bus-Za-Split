@@ -1,0 +1,174 @@
+# Bilješke: Zadnji bus za Split
+
+Stanje na 25. 12. 2026., nakon svih 12 koraka. Upute za pokretanje su u [README.md](README.md), a puni zahtjevi u [PROMPT.md](PROMPT.md).
+
+## Što je igra
+
+2D pixel art avantura na hrvatskom. Mate (27) propustio je u Vukovaru zadnji bus za Split, a sestra Ana udaje se sutra u 17:00. Ima 20 €, slab mobitel i domaći kulen koji svi žele probati, pa stopom ide preko Hrvatske.
+
+- **Stanje igrača:** vrijeme (petak 18:00, rok 1380 minuta), novac, energija i kulen. Vrijeme teče samo kroz radnje.
+- **Svako mjesto:** uvod, hodanje po mapi i razgovori, glavni problem na jedan od tri načina (A kulen, B rad, C novac), mini igra, vožnja.
+- **Kraj:** šest završetaka, a zatim obrat s busom i drugim kulenom.
+- **Fore koje se ponavljaju:** mama Nediljka, bus i vozač Stipe, pijetao Jozo.
+
+Tehnologija: Phaser 3, TypeScript i Vite u `frontend/`; Express, TypeScript i SQLite u `backend/`.
+
+## Pokretanje
+
+Iz mape `Moja_Igra CLAUDE`:
+
+```powershell
+cd zadnji-bus/frontend
+```
+```powershell
+npm.cmd run dev
+```
+
+- U VS Codeu isto radi `F5` (postavke su u `.vscode/launch.json`, i u mapi `zadnji-bus` i u mapi `Moja_Igra CLAUDE`, pa može biti otvorena bilo koja).
+- `frontend/index.html` otvoren izravno (Live Server ili dvoklik) prebaci na pokrenutu igru, a ako ne radi, na gotovu verziju u `dist/`. Zato nakon promjena treba pokrenuti `npm.cmd run build`. Ta verzija nema ljestvicu.
+- `npm.cmd test` pokreće testove, `npm.cmd run provjera` provjerava tipove, a `npm.cmd run build` radi gotovu verziju u `dist/`.
+- Za isprobavanje na mobitelu: `npm.cmd run dev -- --host`, pa na mobitelu u istoj Wi-Fi mreži otvori adresu koju ispiše pod `Network`. Ako se ne otvori, Windows vatrozid treba dopustiti Node.js na privatnoj mreži.
+- Koristi se `npm.cmd`, jer PowerShell često blokira `npm`.
+- Node.js 26.15.1 instaliran je wingetom u koraku 1. Ako terminal ne nalazi `npm`, ponovno otvori VS Code.
+
+**Ljestvica (backend)** pokreće se i gasi sama uz igru, i uz `dev` i uz `preview`. To radi dodatak `pokreniLjestvicu` u `frontend/vite.config.js`. Zasebno se pokreće s `npm.cmd run dev` u mapi `backend`; ako već radi, igra koristi nju.
+
+- Radi na `http://localhost:3001`. Port, adresa igre i datoteka baze su u `backend/.env` (predložak je `.env.example`).
+- I ovdje `npm.cmd test` pokreće testove, a `npm.cmd run provjera` provjerava tipove.
+- Rezultati su u `backend/ljestvica.db`; za praznu ljestvicu zaustavi igru i obriši tu datoteku.
+
+**Prečaci za isprobavanje** (rade samo uz `npm.cmd run dev`):
+
+- `http://localhost:5173/?mjesto=split` kreće od zadanog mjesta. Može i `&kulen=30` ili `&minute=1400`.
+- `http://localhost:5173/?zavrsetak=legenda` otvara završetak: `legenda`, `junak`, `brat`, `spaga`, `gulas` ili `sudje`.
+- Uz prečac se ništa trajno ne sprema, pa prava spremljena igra i vitrina ostaju netaknute.
+
+## Što je napravljeno (koraci 1-12)
+
+| Mjesto | Mini igra | Vožnja dalje |
+|---|---|---|
+| Vukovar | Traktor | Djed Marijan, traktor |
+| Osijek | Tri tanjura | Dario, stari auto |
+| Slavonski Brod | Lubenice | Đuro, kamion |
+| Zagreb | Noćni tramvaj | Folklorno društvo, kombi |
+| Karlovac | Kanu | Pčelar Joso |
+| Gospić | Ovce | Teta Manda, terenac |
+| Zadar | Morske orgulje | Klaus i Helga, kamper |
+| Šibenik | Skale i galeb | Barba Šime, brod |
+| Split | Picigin | trk kroz Palaču do crkve |
+
+Nakon Splita idu jedan od šest završetaka, scena s busom i drugim kulenom te odjavna špica s kartom puta i odlukama igrača.
+
+Uz to rade:
+
+- glavni izbornik, pauza, traka sa stanjem i karta Hrvatske
+- razgovori s portretima i izbori s unaprijed prikazanom cijenom
+- sitni posao, hrana i suvenir u svakom mjestu, a mamin poziv u svakom osim u Splitu
+- spavanje kad energija padne na 0
+- nebo i svjetlo prema dobu dana
+- sva grafika i font nacrtani kodom; PNG istog imena u `public/slike/` zamjenjuje crtež
+- melodija za svaki kraj i osam zvukova, sve generirano kodom, tek nakon prvog pritiska
+- automatsko spremanje pri dolasku u mjesto, nakon svake radnje u njemu i nakon mini igre, i stavka Nastavi; oštećena igra nudi novu
+- vitrina sa suvenirima i završecima, koja ostaje i nakon nove igre
+- postavke (glazba, zvukovi, brzina teksta, lakše mini igre), iz izbornika i iz pauze
+- gumbi na ekranu mobitela i poruka da ga treba okrenuti; uspravan mobitel zaustavlja igru
+- bodovi prema poglavlju 7, prikazani u odjavnoj špici
+- backend ljestvice: slanje rezultata, deset najboljih, provjere, ograničenje slanja i baza
+- ljestvica u igri i upis nadimka nakon špice, uz mogućnost preskakanja; bez backenda piše da nije dostupna
+- 126 automatskih testova u `frontend/testovi/` i 62 u `backend/testovi/`
+
+## Usporedba s dokumentom (PROMPT.md)
+
+**Napravljeno, po poglavljima**
+
+| Poglavlje | Stanje |
+|---|---|
+| 1. Tehnologija i podjela | gotovo: `frontend/` i `backend/`, adrese u `.env`, igra radi i bez backenda |
+| 2. Priča i fore | gotovo: kulen, mama, bus i Stipe, Jozo, obrat s drugim kulenom |
+| 3. Pravila | gotovo: vrijeme, novac, energija, kulen, cijene radnji, spavanje, lakše mini igre |
+| 4. Vožnje | gotovo: karta i svih 8 vožnji s odgovorima |
+| 5. Mjesta | gotovo: svih 9 mjesta, 9 mini igara i 9 suvenira |
+| 6. Završeci | gotovo: svih 6, mamina dodatna rečenica, zajednička scena i špica |
+| 7. Bodovi | gotovo: u igri i ponovno na backendu |
+| 8. Izgled | gotovo: sve nacrtano kodom, slike se mogu zamijeniti PNG-om |
+| 9. Sučelje | gotovo |
+| 10. Zvuk | gotovo: 4 melodije i 8 zvukova |
+| 11. Spremanje | gotovo |
+| 12. Ljestvica | gotovo: rute, provjere, baza, sigurnost, upis nadimka |
+| 13. Kvaliteta koda | gotovo: tekstovi i brojke su u JSON-u, a test pada ako se tekst vrati u kod |
+| 14. Koraci | svih 12 napravljeno |
+
+**Traži se u dokumentu, a još nije do kraja**
+
+- [x] Svi tekstovi i brojke u JSON-u. U kodu su ostali samo raspored na ekranu, sitnice u kretanju i natpisi nacrtani na slikama (npr. "Odmorište").
+- [x] Gumbi na mobitelu: imaju ih i "Noćni tramvaj" i "Ovce". "Morske orgulje" se sviraju dodirom stepenica, pa im gumbi ne trebaju.
+- [ ] Legenda, "svi likovi s puta dolaze na svadbu": nema tete Kate ni Stipe. Namjerno, zbog obrata s drugim kulenom.
+- [x] Split u "zlatno popodne": od 12 do 18 h u Splitu su nebo i svjetlo zlatni, i u piciginu, trku i Legendi.
+
+**Treba doraditi u igri**
+
+- [ ] Odigrati cijelu igru i javiti je li težina dobra. Izmjerena je automatskim igračima koji sve vide s 0,2 s zakašnjenja: "Kanu" je bio pretežak (0 od 20 prolaza), pa je olakšan. "Picigin" im je bio lak (12 od 12 odlično).
+- [ ] Poslušati melodije i zvukove. Glasnoća je ujednačena mjerenjem, a ne uhom.
+- [ ] Isprobati na pravom mobitelu. Provjeren je samo simulirani prikaz.
+- [x] Omogućiti ljestvicu na mobitelu u istoj mreži.
+- [x] Spremati i usred mjesta: "Nastavi" vraća Matu tamo gdje je bio nakon zadnje dovršene radnje.
+- [x] Napraviti git repozitorij, da postoji povijest promjena. Korijen mu je mapa `zadnji-bus`; `.env`, baza ljestvice, `node_modules` i `dist` ne spremaju se u njega.
+
+**Poznato ograničenje:** backend sam računa bodove, ali ne zna je li igra stvarno odigrana, pa se može poslati izmišljen rezultat unutar dopuštenih granica.
+
+## Odluke koje smo donijeli
+
+**Općenito**
+
+- Radi se korak po korak; nakon svakog se čeka potvrda.
+- Shift je trčanje, a jednostavna pauza dodana je već u koraku 1.
+- Igra se uvećava samo cijelim pikselima, pa oko slike može ostati rub.
+
+**Pravila i tijek**
+
+- Osnovnih 30 minuta piše iznad izbora i naplati se zajedno s njim.
+- Razgovor s glavnim likom mjesta ne košta vrijeme. Sporedni lik košta 5 minuta samo prvi put.
+- Kad Jozo probudi Matu, energija se vraća na 40.
+- Mama zove kad Mate prvi put prođe određenu točku; propušten poziv ne može se nadoknaditi.
+- Karta se sama zatvori nakon par sekundi ili na E.
+- Nova igra pita za potvrdu ako već postoji spremljena. Spremljena igra briše se tek na kraju špice.
+- "Lakše mini igre" mijenjaju brzine i broj prepreka, a pragovi za ocjenu ostaju isti. "Ovce" tada traju 90 sekundi, a orgulje opraštaju dvije pogreške.
+- U "Noćnom tramvaju" i "Ovcama" gumbi su prozirniji, da se ispod njih vidi Mate. I dalje može ići i prema prstu na polju.
+
+**Podešavanje težine**
+
+- Brojke mini igara su u `frontend/src/podaci/miniigre.json`, u odjeljku svake igre; `lakse` sadrži samo ono što je u lakšoj inačici drukčije.
+- Upute u toj datoteci same preuzmu brojke, npr. `{trajanje}` u "Ovcama" i "Skalama".
+- Cijene radnji i brzina hodanja su u `pravila.json`, a natpisi karte, izbora i trake sa stanjem u `sucelje.json`.
+
+**Po mjestima**
+
+- Vukovar: u mini igri vozi Mate, a u vožnji djed.
+- Osijek: glavni izbor je kod bake, Dario je sporedni lik. Bus vas pretekne u vožnji.
+- Slavonski Brod: pada 20 lubenica, a broje se one koje ostanu na prikolici.
+- Zagreb: prvi tramvaj nikad nije pravi; hvatanje kod Bože troši pokušaj; način A, B ili C ne mijenja mini igru.
+- Karlovac: bove pokazuju put, ali ne utječu na ocjenu.
+- Gospić: glavni izbor vodi Mile; "Ovce" završavaju čim je svih 12 u toru.
+- Zadar: melodija počinje s dva tona; glazba tada utihne, da ne smeta pamćenju.
+- Šibenik: skale se slažu nasumično; pad u rupu vraća na zadnju skalu.
+- Split: glavni izbor je kod Tonija. Ana je na prozoru, pa kulen vidi tek u crkvi. Umjesto poziva mama stoji na Rivi.
+- Split je zlatan tek od podneva; tko stigne ranije, vidi običan dan. Sat i popis mjesta su u `pravila.json` (`zlatnoPopodne`).
+- Picigin: igra se s tri loptice, a broje se samo Matini udarci. Bacak vrijedi dva boda umjesto jednog. Partija završava kod 25 bodova.
+
+**Kraj igre**
+
+- Trk kroz Palaču ne troši vrijeme i može se preskočiti na E. Završetak se bira prema stanju nakon Picigina.
+- U završetku Legenda na svadbi nema tete Kate ni Stipe, jer oni tek šalju i voze drugi kulen.
+- Dodan je mladoženja Duje, jer dokument spominje samo da je Stipe njegov ujak.
+- Uvjeti i tekstovi završetaka su u `podaci/zavrseci.json`.
+
+**Ljestvica**
+
+- Koristi se SQLite koji je ugrađen u Node.js, a TypeScript se pokreće izravno, bez prevođenja. Zato treba Node.js 24 ili noviji.
+- Slovo kojeg nema u fontu igre u tuđem nadimku prikaže se kao upitnik.
+- Backend sluša samo ovo računalo. Mobitel ljestvicu zove preko adrese igre, a Vite upit proslijedi backendu; radi uz `dev` i `preview`.
+- Zato svi mobiteli i računalo dijele isto ograničenje od 10 slanja u minuti.
+- Uz iste bodove i iste minute prvi je onaj tko je rezultat poslao prije.
+- Isti nadimak smije se pojaviti više puta, jer nema registracije.
+- U ograničenje od 10 slanja u minuti broje se i neispravna. Adrese se pamte samo u memoriji i ne zapisuju se u bazu.
+- Pravila bodovanja postoje i u igri i u backendu; test pada ako se razlikuju.

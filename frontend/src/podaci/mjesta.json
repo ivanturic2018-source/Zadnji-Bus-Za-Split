@@ -1,0 +1,375 @@
+{
+  "vukovar": {
+    "naziv": "Vukovar",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 150,
+    "miniigra": "traktor",
+    "slojevi": [
+      { "slika": "vukovar-daleko", "brzina": 0.2 },
+      { "slika": "vukovar-sredina", "brzina": 0.5 },
+      { "slika": "vukovar-tlo", "brzina": 1 }
+    ],
+    "oblaci": [
+      { "kadar": 0, "x": 196, "y": 18, "brzina": 2.5 },
+      { "kadar": 1, "x": 268, "y": 42, "brzina": 1.6 },
+      { "kadar": 1, "x": 40, "y": 30, "brzina": 1.8 },
+      { "kadar": 0, "x": 104, "y": 8, "brzina": 2.2 }
+    ],
+    "predmeti": [
+      { "slika": "stablo", "x": 24, "y": 146 },
+      { "slika": "klupa", "x": 92, "y": 148 },
+      { "slika": "automat", "x": 184, "y": 147 },
+      { "slika": "kolodvor", "x": 208, "y": 147 },
+      { "slika": "stablo", "x": 356, "y": 146 },
+      { "slika": "kuca-kate", "x": 450, "y": 147 },
+      { "slika": "ograda", "x": 576, "y": 148 },
+      { "slika": "ograda", "x": 636, "y": 148 },
+      { "slika": "kosara", "x": 612, "y": 150 },
+      { "slika": "stablo", "x": 716, "y": 146 },
+      { "slika": "bala", "x": 784, "y": 147 },
+      { "slika": "prikolica", "x": 820, "y": 149 },
+      { "slika": "traktor", "x": 866, "y": 149 },
+      { "slika": "bala", "x": 960, "y": 147 },
+      { "slika": "putokaz", "x": 1040, "y": 148 }
+    ],
+    "sat": { "x": 261, "y": 96 },
+    "likovi": [
+      { "lik": "ljubica", "x": 292 },
+      { "lik": "kata", "x": 548 },
+      { "lik": "marijan", "x": 940 }
+    ],
+    "tocke": { "hrana": 192, "posao": 619, "posaoSlika": "kosara", "suvenir": 48 },
+    "mamaZoveX": 400,
+    "jozo": { "x": 655, "y": 128 },
+    "kokosi": [
+      { "x": 590, "y": 150 },
+      { "x": 640, "y": 152 },
+      { "x": 700, "y": 151 }
+    ],
+    "bus": { "x": 192, "y": 174 },
+    "polazak": { "x": 820, "y": 149, "sakrij": ["traktor", "prikolica"], "vozac": "marijan" },
+    "uputa": "Hodaj strelicama ili tipkama A i D.\nShift je trčanje, E razgovor, Esc pauza.",
+    "uputaDodir": "Hodaj gumbima lijevo i desno.\nDvostruka strelica je trčanje, E razgovor."
+  },
+  "osijek": {
+    "naziv": "Osijek",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 190,
+    "miniigra": "tanjuri",
+    "slojevi": [
+      { "slika": "osijek-daleko", "brzina": 0.2 },
+      { "slika": "osijek-sredina", "brzina": 0.5 },
+      { "slika": "osijek-tlo", "brzina": 1 }
+    ],
+    "oblaci": [
+      { "kadar": 1, "x": 60, "y": 26, "brzina": 1.6 },
+      { "kadar": 0, "x": 190, "y": 14, "brzina": 2.1 }
+    ],
+    "predmeti": [
+      { "slika": "kapija", "x": 14, "y": 147 },
+      { "slika": "lampa", "x": 96, "y": 149, "svjetla": true },
+      { "slika": "pekara", "x": 218, "y": 148, "svjetla": true },
+      { "slika": "secesija-zuta", "x": 280, "y": 147, "svjetla": true },
+      { "slika": "kafic", "x": 370, "y": 147, "svjetla": true },
+      { "slika": "suncobran", "x": 474, "y": 150 },
+      { "slika": "pladanj", "x": 512, "y": 150 },
+      { "slika": "lampa", "x": 530, "y": 149, "svjetla": true },
+      { "slika": "secesija-zelena", "x": 566, "y": 147, "svjetla": true },
+      { "slika": "stablo", "x": 656, "y": 146 },
+      { "slika": "kuca-marice", "x": 710, "y": 147, "svjetla": true },
+      { "slika": "kotao", "x": 842, "y": 150, "svjetla": true },
+      { "slika": "drva", "x": 880, "y": 148 },
+      { "slika": "auto", "x": 926, "y": 151 },
+      { "slika": "lampa", "x": 1012, "y": 149, "svjetla": true },
+      { "slika": "stablo", "x": 1050, "y": 146 }
+    ],
+    "likovi": [
+      { "lik": "zvonko", "x": 440 },
+      { "lik": "marica", "x": 824 },
+      { "lik": "dario", "x": 914 }
+    ],
+    "tocke": { "hrana": 236, "posao": 519, "posaoSlika": "pladanj", "suvenir": 1090 },
+    "mamaZoveX": 620,
+    "jozo": { "x": 958, "y": 119 },
+    "kokosi": [],
+    "dolazak": { "x": 44, "y": 175, "vozilo": "zaprega" },
+    "uputa": ""
+  },
+  "slavonski-brod": {
+    "naziv": "Slavonski Brod",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 190,
+    "miniigra": "lubenice",
+    "slojevi": [
+      { "slika": "brod-daleko", "brzina": 0.2 },
+      { "slika": "brod-sredina", "brzina": 0.5 },
+      { "slika": "brod-tlo", "brzina": 1 }
+    ],
+    "oblaci": [{ "kadar": 1, "x": 90, "y": 24, "brzina": 1.4 }],
+    "predmeti": [
+      { "slika": "stablo", "x": 2, "y": 146 },
+      { "slika": "klupa", "x": 92, "y": 148 },
+      { "slika": "lampa", "x": 150, "y": 149, "svjetla": true },
+      { "slika": "trgovina", "x": 238, "y": 147, "svjetla": true },
+      { "slika": "grill", "x": 420, "y": 148, "svjetla": true },
+      { "slika": "orkestar", "x": 540, "y": 151 },
+      { "slika": "pumpa", "x": 612, "y": 149, "svjetla": true },
+      { "slika": "kanta", "x": 762, "y": 151 },
+      { "slika": "lampa", "x": 784, "y": 149, "svjetla": true },
+      { "slika": "kamion-prazan", "x": 836, "y": 151 },
+      { "slika": "prosute", "x": 816, "y": 153 },
+      { "slika": "tabla-zagreb", "x": 1040, "y": 148 }
+    ],
+    "likovi": [
+      { "lik": "snjezana", "x": 344 },
+      { "lik": "orkestar", "x": 526 },
+      { "lik": "djuro", "x": 1006 }
+    ],
+    "tocke": { "hrana": 440, "posao": 769, "posaoSlika": "kanta", "suvenir": 62 },
+    "mamaZoveX": 480,
+    "jozo": { "x": 108, "y": 133 },
+    "kokosi": [],
+    "busCeka": { "x": 640, "y": 176, "bjeziOdX": 612 },
+    "sakrijKadRijeseno": ["prosute"],
+    "dolazak": { "x": 70, "y": 173, "vozilo": "auto" },
+    "uputa": ""
+  },
+  "zagreb": {
+    "naziv": "Zagreb",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 206,
+    "miniigra": "tramvaj",
+    "slojevi": [
+      { "slika": "zagreb-daleko", "brzina": 0.2 },
+      { "slika": "zagreb-sredina", "brzina": 0.5 },
+      { "slika": "zagreb-tlo", "brzina": 1 }
+    ],
+    "oblaci": [
+      { "kadar": 0, "x": 30, "y": 20, "brzina": 1.5 },
+      { "kadar": 1, "x": 210, "y": 34, "brzina": 1.1 }
+    ],
+    "predmeti": [
+      { "slika": "zgrada-siva", "x": 6, "y": 147, "svjetla": true },
+      { "slika": "zgrada-plava", "x": 88, "y": 147, "svjetla": true },
+      { "slika": "lampa", "x": 176, "y": 149, "svjetla": true },
+      { "slika": "kip", "x": 262, "y": 149 },
+      { "slika": "lampa", "x": 344, "y": 149, "svjetla": true },
+      { "slika": "letci", "x": 442, "y": 151 },
+      { "slika": "burek", "x": 480, "y": 148, "svjetla": true },
+      { "slika": "zgrada-plava", "x": 532, "y": 147, "svjetla": true },
+      { "slika": "stajaliste", "x": 624, "y": 149, "svjetla": true },
+      { "slika": "zgrada-siva", "x": 736, "y": 147, "svjetla": true },
+      { "slika": "lampa", "x": 824, "y": 149, "svjetla": true },
+      { "slika": "zdenac", "x": 846, "y": 151 },
+      { "slika": "folkloras", "x": 926, "y": 152 },
+      { "slika": "zgrada-plava", "x": 976, "y": 147, "svjetla": true },
+      { "slika": "klupa", "x": 1070, "y": 148 }
+    ],
+    "likovi": [
+      { "lik": "petra", "x": 414 },
+      { "lik": "bozo", "x": 668 },
+      { "lik": "stef", "x": 912 }
+    ],
+    "tocke": { "hrana": 500, "posao": 451, "posaoSlika": "letci", "suvenir": 1096 },
+    "mamaZoveX": 590,
+    "jozo": { "x": 292, "y": 88 },
+    "kokosi": [],
+    "dolazak": { "x": 38, "y": 174, "vozilo": "kamion" },
+    "uputa": ""
+  },
+  "karlovac": {
+    "naziv": "Karlovac",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 200,
+    "miniigra": "kanu",
+    "slojevi": [
+      { "slika": "karlovac-daleko", "brzina": 0.2 },
+      { "slika": "karlovac-sredina", "brzina": 0.5 },
+      { "slika": "karlovac-tlo", "brzina": 1 }
+    ],
+    "oblaci": [{ "kadar": 1, "x": 150, "y": 22, "brzina": 1.2 }],
+    "predmeti": [
+      { "slika": "vrba", "x": 8, "y": 148 },
+      { "slika": "klupa", "x": 112, "y": 148 },
+      { "slika": "pekara", "x": 254, "y": 148, "svjetla": true },
+      { "slika": "vrece", "x": 344, "y": 151 },
+      { "slika": "vrba", "x": 396, "y": 148 },
+      { "slika": "most", "x": 480, "y": 148 },
+      { "slika": "pecanje", "x": 656, "y": 151 },
+      { "slika": "vrba", "x": 700, "y": 148 },
+      { "slika": "kosnice", "x": 800, "y": 150 },
+      { "slika": "kombi-pcelar", "x": 926, "y": 151 },
+      { "slika": "kanu-obala", "x": 1050, "y": 152 }
+    ],
+    "likovi": [
+      { "lik": "visnja", "x": 314 },
+      { "lik": "ivo", "x": 646 },
+      { "lik": "joso", "x": 900 }
+    ],
+    "tocke": { "hrana": 272, "posao": 354, "posaoSlika": "vrece", "suvenir": 42 },
+    "mamaZoveX": 440,
+    "jozo": { "x": 126, "y": 133 },
+    "kokosi": [],
+    "dolazak": { "x": 60, "y": 174, "vozilo": "kombi" },
+    "uputa": ""
+  },
+  "gospic": {
+    "naziv": "Gospić",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 200,
+    "miniigra": "ovce",
+    "slojevi": [
+      { "slika": "velebit-daleko", "brzina": 0.2 },
+      { "slika": "gospic-sredina", "brzina": 0.5 },
+      { "slika": "gospic-tlo", "brzina": 1 }
+    ],
+    "oblaci": [
+      { "kadar": 0, "x": 60, "y": 20, "brzina": 5 },
+      { "kadar": 1, "x": 220, "y": 30, "brzina": 6.5 }
+    ],
+    "predmeti": [
+      { "slika": "stog", "x": 20, "y": 148 },
+      { "slika": "ograda-drvena", "x": 90, "y": 149 },
+      { "slika": "stala", "x": 270, "y": 148 },
+      { "slika": "stol-sir", "x": 400, "y": 151 },
+      { "slika": "ograda-drvena", "x": 470, "y": 149 },
+      { "slika": "ograda-drvena", "x": 534, "y": 149 },
+      { "slika": "pas", "x": 652, "y": 152 },
+      { "slika": "stado", "x": 690, "y": 178 },
+      { "slika": "stog", "x": 760, "y": 148 },
+      { "slika": "kuca-mande", "x": 836, "y": 148 },
+      { "slika": "kosa", "x": 962, "y": 151 },
+      { "slika": "terenac", "x": 986, "y": 151 },
+      { "slika": "ograda-drvena", "x": 1064, "y": 149 }
+    ],
+    "likovi": [
+      { "lik": "turist", "x": 370 },
+      { "lik": "mile", "x": 632 },
+      { "lik": "manda", "x": 920 }
+    ],
+    "tocke": { "hrana": 416, "posao": 968, "posaoSlika": "kosa", "suvenir": 1096 },
+    "mamaZoveX": 480,
+    "jozo": { "x": 153, "y": 129 },
+    "kokosi": [],
+    "dolazak": { "x": 56, "y": 174, "vozilo": "pcelar" },
+    "uputa": ""
+  },
+  "zadar": {
+    "naziv": "Zadar",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 200,
+    "miniigra": "orgulje",
+    "slojevi": [
+      { "slika": "more-daleko", "brzina": 0.2 },
+      { "slika": "zadar-sredina", "brzina": 0.5 },
+      { "slika": "dalmacija-tlo", "brzina": 1 }
+    ],
+    "oblaci": [{ "kadar": 1, "x": 120, "y": 24, "brzina": 1 }],
+    "predmeti": [
+      { "slika": "palma", "x": 14, "y": 149 },
+      { "slika": "palma", "x": 110, "y": 149 },
+      { "slika": "kamena-kuca", "x": 224, "y": 148 },
+      { "slika": "stand-zorka", "x": 330, "y": 150 },
+      { "slika": "gajbe", "x": 410, "y": 151 },
+      { "slika": "sladoled", "x": 452, "y": 149 },
+      { "slika": "donat", "x": 510, "y": 148 },
+      { "slika": "kofer", "x": 676, "y": 152 },
+      { "slika": "palma", "x": 716, "y": 149 },
+      { "slika": "stepenice-orgulje", "x": 776, "y": 156 },
+      { "slika": "lik-helga", "x": 926, "y": 152 },
+      { "slika": "kamper", "x": 968, "y": 151 },
+      { "slika": "palma", "x": 1074, "y": 149 }
+    ],
+    "likovi": [
+      { "lik": "zorka", "x": 322 },
+      { "lik": "roko", "x": 664 },
+      { "lik": "klaus", "x": 914 }
+    ],
+    "tocke": { "hrana": 468, "posao": 421, "posaoSlika": "gajbe", "suvenir": 38 },
+    "mamaZoveX": 560,
+    "jozo": { "x": 820, "y": 135 },
+    "kokosi": [],
+    "dolazak": { "x": 70, "y": 174, "vozilo": "terenac" },
+    "uputa": ""
+  },
+  "sibenik": {
+    "naziv": "Šibenik",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 200,
+    "miniigra": "skale",
+    "slojevi": [
+      { "slika": "more-daleko", "brzina": 0.2 },
+      { "slika": "sibenik-sredina", "brzina": 0.5 },
+      { "slika": "dalmacija-tlo", "brzina": 1 }
+    ],
+    "oblaci": [{ "kadar": 0, "x": 40, "y": 18, "brzina": 1.1 }],
+    "predmeti": [
+      { "slika": "kamena-kuca", "x": 6, "y": 148 },
+      { "slika": "mreza", "x": 114, "y": 151 },
+      { "slika": "katedrala-sibenik", "x": 246, "y": 148 },
+      { "slika": "stol-konoba", "x": 402, "y": 151 },
+      { "slika": "kuca-nona", "x": 460, "y": 148 },
+      { "slika": "klapa-pjeva", "x": 650, "y": 152 },
+      { "slika": "kamena-kuca", "x": 714, "y": 148 },
+      { "slika": "skale", "x": 846, "y": 149 },
+      { "slika": "palma", "x": 1050, "y": 149 }
+    ],
+    "likovi": [
+      { "lik": "nona", "x": 506, "y": 96, "doKoljena": true },
+      { "lik": "klapa", "x": 638 },
+      { "lik": "sime", "x": 826 }
+    ],
+    "tocke": { "hrana": 419, "posao": 130, "posaoSlika": "mreza", "suvenir": 1096 },
+    "mamaZoveX": 560,
+    "jozo": { "x": 780, "y": 68 },
+    "kokosi": [],
+    "busCeka": { "x": -200, "y": 176, "bjeziOdX": 700, "prolazi": true },
+    "dolazak": { "x": 60, "y": 174, "vozilo": "kamper" },
+    "uputa": ""
+  },
+  "split": {
+    "naziv": "Split",
+    "sirina": 1120,
+    "tlo": 153,
+    "pocetakX": 200,
+    "miniigra": "picigin",
+    "slojevi": [
+      { "slika": "more-daleko", "brzina": 0.2 },
+      { "slika": "split-sredina", "brzina": 0.5 },
+      { "slika": "split-tlo", "brzina": 1 }
+    ],
+    "oblaci": [{ "kadar": 1, "x": 200, "y": 22, "brzina": 1 }],
+    "predmeti": [
+      { "slika": "palma", "x": 20, "y": 149 },
+      { "slika": "palma", "x": 120, "y": 149 },
+      { "slika": "kava-riva", "x": 214, "y": 150 },
+      { "slika": "zvonik", "x": 440, "y": 148 },
+      { "slika": "palaca", "x": 286, "y": 148 },
+      { "slika": "palma", "x": 540, "y": 149 },
+      { "slika": "stolice", "x": 596, "y": 151 },
+      { "slika": "klupa-dide", "x": 660, "y": 150 },
+      { "slika": "palma", "x": 728, "y": 149 },
+      { "slika": "ekipa-picigin", "x": 898, "y": 146 }
+    ],
+    "likovi": [
+      { "lik": "ana", "x": 359, "y": 98, "doKoljena": true },
+      { "lik": "mama", "x": 520 },
+      { "lik": "pave", "x": 693, "y": 144, "doKoljena": true },
+      { "lik": "toni", "x": 980, "y": 146, "doKoljena": true }
+    ],
+    "tocke": { "hrana": 236, "posao": 609, "posaoSlika": "stolice", "suvenir": 1096 },
+    "jozo": { "x": 772, "y": 119 },
+    "kokosi": [],
+    "dolazak": { "x": 30, "y": 179, "vozilo": "brod" },
+    "svijetloTlo": true,
+    "uputa": ""
+  }
+}

@@ -1,0 +1,225 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { napraviAplikaciju } from '../src/aplikacija.ts';
+import { otvoriBazu, type Baza } from '../src/baza/baza.ts';
+
+const IGRA = 'http://localhost:5173';
+const primjer = { nadimak: 'Mate', minute: 1290, kulen: 78, suveniri: 7, mamaPozivi: 5, odlicneMiniIgre: 4 };
+
+let baza: Baza;
+let server: Server;
+let adresa: string;
+let sada: number;
+
+async function pokreni(novaBaza: Baza): Promise<void> {
+  baza = novaBaza;
+  sada = 1_000_000;
+  const aplikacija = napraviAplikaciju({ baza, frontend: IGRA, sada: () => sada });
+  server = await new Promise((gotovo) => {
+    const s = aplikacija.listen(0, '127.0.0.1', () => gotovo(s));
+  });
+  adresa = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+}
+
+beforeEach(() => pokreni(otvoriBazu(':memory:')));
+afterEach(async () => {
+  server.closeAllConnections();
+  await new Promise((gotovo) => server.close(gotovo));
+  baza.zatvori();
+});
+
+function posalji(tijelo: unknown, zaglavlja: Record<string, string> = {}): Promise<Response> {
+  return fetch(`${adresa}/rezultati`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...zaglavlja },
+    body: typeof tijelo === 'string' ? tijelo : JSON.stringify(tijelo),
+  });
+}
+const ljestvica = async () => (await (await fetch(`${adresa}/rezultati`)).json()) as Record<string, unknown>[];
+
+describe('GET /api/zdravlje', () => {
+  it('javi da radi', async () => {
+    const odgovor = await fetch(`${adresa}/zdravlje`);
+    expect(odgovor.status).toBe(200);
+    expect(await odgovor.json()).toEqual({ ok: true });
+  });
+});
+
+describe('POST /api/rezultati', () => {
+  it('spremi rezultat i vrati bodove i mjesto', async () => {
+    const odgovor = await posalji(primjer);
+    expect(odgovor.status).toBe(201);
+    expect(await odgovor.json()).toEqual({ bodovi: 1635, mjesto: 1 });
+    expect(await ljestvica()).toEqual([{ mjesto: 1, ...primjer, bodovi: 1635 }]);
+  });
+
+  it('bodove računa sam, ma što klijent poslao', async () => {
+    const odgovor = await posalji({ ...primjer, bodovi: 999999, mjesto: 1 });
+    expect(await odgovor.json()).toMatchObject({ bodovi: 1635 });
+  });
+
+  it('neispravne podatke odbije s 400 i ne spremi ih', async () => {
+    const odgovor = await posalji({ ...primjer, kulen: 101 });
+    expect(odgovor.status).toBe(400);
+    expect(await odgovor.json()).toEqual({ greska: 'Polje "kulen" mora biti cijeli broj od 0 do 100.' });
+    expect(await ljestvica()).toEqual([]);
+  });
+
+  it('odbije ono što nije JSON', async () => {
+    for (const odgovor of [
+      await posalji('{"nadimak":'),
+      await posalji('"Mate"'),
+      // Takav upit preglednik šalje s bilo koje stranice, bez pitanja.
+      await posalji(JSON.stringify(primjer), { 'Content-Type': 'text/plain' }),
+    ]) {
+      expect(odgovor.status).toBe(400);
+      expect(await odgovor.json()).toEqual({ greska: expect.stringContaining('JSON') });
+    }
+    expect(await ljestvica()).toEqual([]);
+  });
+
+  it('odbije prevelik sadržaj', async () => {
+    expect((await posalji({ ...primjer, visak: 'x'.repeat(3000) })).status).toBe(413);
+  });
+
+  it('SQL u nadimku ne prođe provjeru, a ni u bazi ne može napraviti štetu', async () => {
+    const nadimak = "x'); DROP TABLE rezultati; --";
+    expect((await posalji({ ...primjer, nadimak })).status).toBe(400);
+    baza.spremi({ ...primjer, nadimak }, 1);
+    expect(await ljestvica()).toEqual([expect.objectContaining({ nadimak })]);
+  });
+});
+
+describe('GET /api/rezultati', () => {
+  it('kod istih bodova prvi je onaj s manje minuta, a zatim raniji unos', async () => {
+    // Kulen 58 i 40 minuta ranije vrijedi jednako kao kulen 66 točno na vrijeme.
+    const osnova = { ...primjer, suveniri: 0, mamaPozivi: 0, odlicneMiniIgre: 0 };
+    const mjesta = [];
+    for (const [nadimak, minute, kulen] of [
+      ['Spori', 1380, 66],
+      ['Brzi', 1340, 58],
+      ['Brzi drugi', 1340, 58],
+      ['Najbolji', 1340, 100],
+    ] as const) {
+      mjesta.push(await (await posalji({ ...osnova, nadimak, minute, kulen })).json());
+    }
+    expect(mjesta).toEqual([
+      { bodovi: 660, mjesto: 1 },
+      { bodovi: 660, mjesto: 1 },
+      { bodovi: 660, mjesto: 2 },
+      { bodovi: 1080, mjesto: 1 },
+    ]);
+    expect((await ljestvica()).map((r) => r.nadimak)).toEqual(['Najbolji', 'Brzi', 'Brzi drugi', 'Spori']);
+  });
+
+  it('vrati samo deset najboljih, a mjesto javi i onima ispod', async () => {
+    for (let i = 1; i <= 12; i++) baza.spremi({ ...primjer, nadimak: `Igrač ${i}` }, i * 100);
+    const popis = await ljestvica();
+    expect(popis).toHaveLength(10);
+    expect(popis.map((r) => r.mjesto)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(popis[0]).toMatchObject({ nadimak: 'Igrač 12', bodovi: 1200 });
+    const zadnji = { ...primjer, minute: 5000, kulen: 0, suveniri: 0, mamaPozivi: 0, odlicneMiniIgre: 0 };
+    expect(await (await posalji(zadnji)).json()).toEqual({ bodovi: 0, mjesto: 13 });
+  });
+});
+
+describe('ograničenje slanja', () => {
+  it('dopusti 10 slanja u minuti, i neispravna se broje, a čitanje ostaje slobodno', async () => {
+    for (let i = 0; i < 10; i++) {
+      sada += 1000;
+      expect((await posalji(i % 2 ? primjer : {})).status).toBe(i % 2 ? 201 : 400);
+    }
+    const odgovor = await posalji(primjer);
+    expect(odgovor.status).toBe(429);
+    expect(odgovor.headers.get('Retry-After')).toBe('51');
+    expect(await odgovor.json()).toEqual({ greska: 'Previše slanja. Pokušaj ponovno za 51 s.' });
+    expect(await ljestvica()).toHaveLength(5);
+
+    sada += 50_999;
+    expect((await posalji(primjer)).status).toBe(429);
+    sada += 1;
+    expect((await posalji(primjer)).status).toBe(201);
+  });
+
+  it('ne može se zaobići lažnom adresom u zaglavlju', async () => {
+    const statusi = [];
+    for (let i = 0; i < 11; i++) statusi.push((await posalji(primjer, { 'X-Forwarded-For': `10.0.0.${i}` })).status);
+    expect(statusi.at(-1)).toBe(429);
+  });
+});
+
+describe('CORS', () => {
+  const pitaj = (izvor: string) =>
+    fetch(`${adresa}/rezultati`, {
+      method: 'OPTIONS',
+      headers: { Origin: izvor, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' },
+    });
+
+  it('igri dopusti čitanje i slanje', async () => {
+    const odgovor = await pitaj(IGRA);
+    expect(odgovor.headers.get('Access-Control-Allow-Origin')).toBe(IGRA);
+    expect(odgovor.headers.get('Access-Control-Allow-Methods')).toContain('POST');
+    expect(odgovor.headers.get('Access-Control-Allow-Headers')).toBe('Content-Type');
+    // I odgovor s greškom igra mora moći pročitati.
+    expect((await posalji({}, { Origin: IGRA })).headers.get('Access-Control-Allow-Origin')).toBe(IGRA);
+  });
+
+  it.each(['http://localhost:5174', 'https://localhost:5173', 'http://localhost:5173.zlo.hr', 'null'])(
+    'drugoj stranici ne dopusti: %s',
+    async (izvor) => {
+      expect((await pitaj(izvor)).headers.get('Access-Control-Allow-Origin')).toBeNull();
+      const odgovor = await fetch(`${adresa}/rezultati`, { headers: { Origin: izvor } });
+      expect(odgovor.headers.get('Access-Control-Allow-Origin')).toBeNull();
+    },
+  );
+});
+
+describe('ostalo', () => {
+  it('nepoznata adresa vrati 404 kao JSON', async () => {
+    const odgovor = await fetch(`${adresa}/nema`);
+    expect(odgovor.status).toBe(404);
+    expect(await odgovor.json()).toHaveProperty('greska');
+  });
+
+  it('kvar baze ne otkrije pojedinosti', async () => {
+    const dnevnik = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(baza, 'najbolji').mockImplementation(() => {
+      throw new Error('tajna putanja C:/ljestvica.db');
+    });
+    const odgovor = await fetch(`${adresa}/rezultati`);
+    expect(odgovor.status).toBe(500);
+    expect(await odgovor.text()).not.toContain('tajna');
+    expect(dnevnik).toHaveBeenCalledOnce();
+    vi.restoreAllMocks();
+  });
+});
+
+describe('datoteka baze', () => {
+  it('ima stupce iz dokumenta, a rezultati ostaju i nakon ponovnog pokretanja', () => {
+    const mapa = mkdtempSync(join(tmpdir(), 'ljestvica-'));
+    try {
+      const putanja = join(mapa, 'proba.db');
+      const prva = otvoriBazu(putanja);
+      prva.spremi(primjer, 1635);
+      prva.zatvori();
+      const druga = otvoriBazu(putanja);
+      expect(druga.najbolji(10)).toEqual([{ mjesto: 1, ...primjer, bodovi: 1635 }]);
+      druga.zatvori();
+
+      const izravno = new DatabaseSync(putanja);
+      const redak = izravno.prepare('SELECT * FROM rezultati').get()!;
+      izravno.close();
+      expect(Object.keys(redak)).toEqual([
+        'id', 'nadimak', 'minute', 'kulen', 'suveniri', 'mama_pozivi', 'odlicne_mini_igre', 'bodovi', 'vrijeme_unosa',
+      ]);
+      expect(redak.vrijeme_unosa).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+    } finally {
+      rmSync(mapa, { recursive: true });
+    }
+  });
+});

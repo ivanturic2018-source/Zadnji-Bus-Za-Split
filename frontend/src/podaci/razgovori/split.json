@@ -1,0 +1,142 @@
+{
+  "uvod": [
+    { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Eto te, mali. Split. Moga si i busom, al onda ne bi upozna Juru." },
+    { "tko": "mate", "tekst": "Hvala, barba Šime. Pozdravite hrid." },
+    { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Neću. Al reć ću joj da si pita." },
+    { "tko": null, "tekst": "Riva je ista kao u petak. Samo Mate sad miriše na pola Hrvatske." }
+  ],
+  "tocke": {
+    "hrana": {
+      "uputa": "Popij kavu na Rivi",
+      "prizor": "Mate je popio kavu za pet minuta.\nKonobar je pitao treba li zvati hitnu.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Složi stolice za svadbu",
+      "prizor": "Sto dvadeset stolica, svaka s mašnom.\nNa zadnju je odmah sjeo Jozo.",
+      "poslije": [
+        { "tko": "mama", "tekst": "Vidi ti njega, zna i raditi! Evo deset eura od strica Jakova. Nemoj sve na kavu." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto žuto pluta uz obalu",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-split",
+          "naslov": "Suvenir: loptica za picigin",
+          "tekst": "Mala, oguljena i još mokra. Preživjela je više ljeta nego što Toni ima izgovora."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Zadnja loptica, pa pravac crkva?",
+    "kreni": "Uđi u more",
+    "scena": [
+      { "tko": "toni", "tekst": "Ajde, Mate, u krug! Zadnja loptica, majke mi!" },
+      { "tko": "mate", "tekst": "Na svadbu idemo, Toni. Na SVADBU." },
+      { "tko": "toni", "tekst": "Pa zato i igramo. Za mladence." },
+      { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo ostaje na šugamanu i čuva kulen. Kupači ih zaobilaze u širokom luku.)" }
+    ]
+  },
+  "likovi": {
+    "ana": {
+      "uputa": "Dovikni Ani na prozor",
+      "prvi": [
+        { "tko": "ana", "tekst": "Mate! Živ si! Ne mogu dolje, frizerka me drži za kosu!" },
+        { "tko": "mate", "tekst": "Ana! Izgledaš... visoko. Ta frizura, mislim." },
+        { "tko": "ana", "tekst": "Jel kulen... Ne, čekaj! Nemoj mi reći. Reći ćeš mi u crkvi." },
+        { "tko": "ana", "tekst": "Toni ima prstenje, a Tonija nema. Ti znaš gdje je." },
+        { "tko": "mate", "tekst": "Na Bačvicama." },
+        { "tko": "ana", "tekst": "Na moj dan! Dovedi ga. Može i mokar." }
+      ],
+      "poslije": [
+        { "tko": "ana", "tekst": "Toni, Mate! Bačvice su ti desno, ako si zaboravio!" }
+      ]
+    },
+    "mama": {
+      "uputa": "Javi se mami uživo",
+      "prvi": [
+        { "tko": "mama", "tekst": "Di si?" },
+        { "tko": "mate", "tekst": "Mama, tu sam. Stojim ispred tebe." },
+        { "tko": "mama", "tekst": "Vidim. Jesi jeo?" },
+        { "tko": "mate", "tekst": "Od Vukovara do Splita nisam radio ništa drugo." },
+        { "tko": "mama", "tekst": "Mršav si. A kulen? Ne, šuti. Vidjet ću u crkvi, da me ne boli dvaput." },
+        { "tko": "mama", "tekst": "Evo ti tatina košulja. I trk po Tonija!" }
+      ],
+      "poslije": [
+        { "tko": "mama", "tekst": "Još si tu? U moje vrijeme se na svadbu trčalo." }
+      ]
+    },
+    "pave": {
+      "uputa": "Razgovaraj s didama na klupi",
+      "prvi": [
+        { "tko": "pave", "tekst": "Evo ga. Nediljkin mali. Otiša u petak po kulen." },
+        { "tko": "luka", "tekst": "Ja bi to riješija do četvrtka." },
+        { "tko": "frane", "tekst": "Ja bi osta doma." },
+        { "tko": "mate", "tekst": "Dobar dan. Žurim, svadba je." },
+        { "tko": "pave", "tekst": "Žuri. Jeste čuli? U Splitu." },
+        { "tko": "luka", "tekst": "Kulen mu se lipo drži. Bolje nego on." },
+        { "tko": "frane", "tekst": "Toni ti je na Bačvicama. Ne vidimo ga odavde, al znamo." }
+      ],
+      "poslije": [
+        { "tko": "pave", "tekst": "Vratija se." },
+        { "tko": "luka", "tekst": "Reka san da će se vratit." },
+        { "tko": "frane", "tekst": "Nisi." }
+      ]
+    },
+    "toni": {
+      "uputa": "Razgovaraj s Tonijem",
+      "prvi": [
+        { "tko": "mate", "tekst": "Toni, svadba je!" },
+        { "tko": "toni", "tekst": "Pomalo. Još jedna." },
+        { "tko": "mate", "tekst": "Ti si kum! Prstenje je kod tebe!" },
+        { "tko": "toni", "tekst": "Je. U kupaćima. Najsigurnije misto u gradu." },
+        { "tko": "toni", "tekst": "Al partija je partija. Ne moš izać dok loptica leti. To je zakon stariji od braka." },
+        { "tko": "mate", "tekst": "A koliko će još letjeti?" },
+        { "tko": "toni", "tekst": "Zna i do devetog miseca. Nego, šta ti to miriše iz ruksaka?" }
+      ],
+      "podsjetnik": [
+        { "tko": "toni", "tekst": "Evo me odma. Još jedna. Šta si odlučija?" }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Podijeli ekipi kulen",
+          "prizor": "Ekipa je prvi put u povijesti izašla iz mora\nprije nego što je loptica pala.",
+          "poslije": [
+            { "tko": "toni", "tekst": "Za ovaki kulen pristaju na zadnju lopticu. Jednu. Možda tri." },
+            { "tko": "toni", "tekst": "Reci kad si spreman." }
+          ]
+        },
+        "B": {
+          "natpis": "Odigraj cijelu partiju",
+          "prizor": "Partija je trajala četrdeset minuta.\nNitko nije pitao ni za rezultat ni za svadbu.",
+          "poslije": [
+            { "tko": "toni", "tekst": "E, to je picigin! Sad još samo zadnja loptica i gotovi smo." },
+            { "tko": "toni", "tekst": "Reci kad si spreman. Ja san rođen spreman." }
+          ]
+        },
+        "C": {
+          "natpis": "Časti ekipu pićem",
+          "prizor": "Četiri soka, osam eura i jedna zdravica:\nmladencima, kulenu i plićaku.",
+          "poslije": [
+            { "tko": "toni", "tekst": "Kad se ovako lipo pita, može. Zadnja loptica, pa letimo." },
+            { "tko": "toni", "tekst": "Reci kad si spreman." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "toni", "tekst": "Misli, misli. Mi ćemo dotad još jednu." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "toni", "tekst": "Zadnja loptica! Jesi spreman?" }
+      ],
+      "obavijest": "Toni pristaje na zadnju lopticu.\nJavi mu se kad si spreman."
+    }
+  }
+}

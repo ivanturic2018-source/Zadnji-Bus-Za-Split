@@ -1,0 +1,141 @@
+{
+  "uvod": [
+    { "tko": "djuro", "tekst": "Zagreb, Mate. Dalje ja ne mogu, Štefica se boji tramvaja." },
+    { "tko": "mate", "tekst": "Hvala ti, Đuro. Pozdravi Branku." },
+    { "tko": "djuro", "tekst": "Mahni joj. Vidi kako se drži, a u sebi plače." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo se popeo na konja usred Trga. Gleda grad kao da ga je on osnovao.)" }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "U Zagrebu. Jesam. Čitav je. Mama, zašto ti ne spavaš?" },
+      { "tko": "mama", "tekst": "Kako ću spavat kad ti ne spavaš?" },
+      { "tko": "mate", "tekst": "Ja bih spavao da ti ne zoveš." },
+      { "tko": "mama", "tekst": "Eto vidiš, oboje smo budni zbog tebe." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "U Zagrebu. Jesam. Kulen je čitav... u duši." },
+      { "tko": "mama", "tekst": "Kulen nema dušu, Mate." },
+      { "tko": "mate", "tekst": "Ovaj ima. I sve je lakši." },
+      { "tko": "mama", "tekst": "Palim svijeću. Za kulen, ne za tebe." }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi burek",
+      "prizor": "Burek sa sirom u ovo doba noći.\nNitko nije pitao za porijeklo sira.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Podijeli letke za Petru",
+      "prizor": "Sto letaka, četiri prolaznika.\nJedan je uzeo devedeset, za peć.",
+      "poslije": [
+        { "tko": "petra", "tekst": "Sve si podijelio! Evo deset eura. To mi je pola stipendije." },
+        { "tko": "mate", "tekst": "A za što su bili letci?" },
+        { "tko": "petra", "tekst": "Za tečaj spavanja." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto crveno viri iza klupe",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-zagreb",
+          "naslov": "Suvenir: licitarsko srce",
+          "tekst": "Na njemu piše \"Za uvijek\". Ne jede se, iako si gladan i iako je to kolač."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Ideš na tramvaj? Kombi čeka na drugom kraju.",
+    "kreni": "Kreni na stanicu",
+    "scena": [
+      { "tko": "stef", "tekst": "Ja idem biciklom, vi tramvajem. Dobro pogledajte i broj i smjer, dečko." },
+      { "tko": "mate", "tekst": "Jesu li noću svi tramvaji isti?" },
+      { "tko": "stef", "tekst": "Isti su. Samo voze na druga mjesta." }
+    ]
+  },
+  "likovi": {
+    "petra": {
+      "uputa": "Razgovaraj s Petrom",
+      "prvi": [
+        { "tko": "petra", "tekst": "Ej! Jesi li ti pravi ili sam opet predugo učila?" },
+        { "tko": "mate", "tekst": "Pravi. Idem u Split na svadbu, s kulenom i pijetlom." },
+        { "tko": "petra", "tekst": "Znači, predugo sam učila." },
+        { "tko": "petra", "tekst": "Ali kulen osjetim. Tri mjeseca jedem samo tjesteninu. Daj da ga samo pomirišem... Hvala. Položit ću sutra sve." },
+        { "tko": "mate", "tekst": "Znaš li koga da vozi prema moru?" },
+        { "tko": "petra", "tekst": "Štef i folkloraši idu prema Karlovcu. Eno ga dalje, onaj što pjeva sam sa sobom." }
+      ],
+      "poslije": [
+        { "tko": "petra", "tekst": "Ispit je u osam. Ili je bio jučer u osam. Uglavnom, osam." }
+      ]
+    },
+    "bozo": {
+      "uputa": "Razgovaraj s kontrolorom Božom",
+      "prvi": [
+        { "tko": "bozo", "tekst": "Kaj je to u torbi?" },
+        { "tko": "mate", "tekst": "Kulen." },
+        { "tko": "bozo", "tekst": "A karta za njega?" },
+        { "tko": "mate", "tekst": "Kulen treba kartu?" },
+        { "tko": "bozo", "tekst": "Sve kaj miriši bolje od mene, treba kartu. A meni bi za krišku možda i oko zažmirilo. Možda." },
+        { "tko": "bozo", "tekst": "Niš? Dobro. Vidimo se na stanici, dečko. Ja tam uvijek dojdem." }
+      ],
+      "poslije": [
+        { "tko": "bozo", "tekst": "I pijetlu treba karta. Dječja, ak je ispod metra." }
+      ]
+    },
+    "stef": {
+      "uputa": "Razgovaraj sa Štefom",
+      "prvi": [
+        { "tko": "stef", "tekst": "Tko je ukral tamburaša? Imali smo ga još za večerom!" },
+        { "tko": "mate", "tekst": "Dobra večer. Čuo sam da vaš kombi ide prema Karlovcu." },
+        { "tko": "stef", "tekst": "Ide, s drugog kraja grada, čim najdemo svirača. Bez tamburice smo samo ljudi u čudnim hlačama." },
+        { "tko": "stef", "tekst": "Je l' ti znaš svirati?" },
+        { "tko": "mate", "tekst": "Znam držati." },
+        { "tko": "stef", "tekst": "Više nego zadnji. Ali društvo je gladno i nervozno, neće dugo čekati. Ti to imaš kulen, dečko?" }
+      ],
+      "podsjetnik": [
+        { "tko": "stef", "tekst": "No? Kombi već trubi u trodijelnom ritmu." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Podmiti ih kulenom",
+          "prizor": "Kulen je poslan po najbržem plesaču.\nStigao je lakši nego što je krenuo.",
+          "poslije": [
+            { "tko": "stef", "tekst": "Zvali su iz kombija. Čekaju te koliko treba, i pitaju ima li još." },
+            { "tko": "stef", "tekst": "Reci kad si za polazak, pokazat ću ti stanicu." }
+          ]
+        },
+        "B": {
+          "natpis": "Obuci nošnju i vježbaj",
+          "prizor": "Nošnja je bila za dva broja manja.\nMate je svirao za dva broja lošije.",
+          "poslije": [
+            { "tko": "stef", "tekst": "Znaš četiri tona! To je jedan više nego kaj nam treba." },
+            { "tko": "mate", "tekst": "Mogu li sad disati?" },
+            { "tko": "stef", "tekst": "U pauzi. Reci kad si za polazak, pokazat ću ti stanicu." }
+          ]
+        },
+        "C": {
+          "natpis": "Plati karte i doplatu",
+          "prizor": "Karta za Matu, karta za Jozu.\nDoplata za noć, doplata za doplatu.",
+          "poslije": [
+            { "tko": "stef", "tekst": "S tim kartama stigneš prije nego kaj društvo primijeti da kasniš." },
+            { "tko": "mate", "tekst": "A karta za kulen?" },
+            { "tko": "stef", "tekst": "To više ni Božo ozbiljno ne misli. Valjda. Reci kad si za polazak." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "stef", "tekst": "Misli, ali u ritmu. Jen, dva, tri." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "stef", "tekst": "Društvo čeka na drugom kraju grada. Jesi spreman za noćnu vožnju?" }
+      ],
+      "obavijest": "Štefov kombi čeka na drugom kraju.\nJavi se Štefu kad želiš na tramvaj."
+    }
+  }
+}

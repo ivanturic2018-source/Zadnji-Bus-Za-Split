@@ -1,0 +1,89 @@
+import podaci from '../podaci/melodije.json';
+
+export type Kraj = keyof typeof podaci;
+export type Glazbalo = 'tamburica' | 'klarinet' | 'frula' | 'mandolina' | 'bas' | 'pratnja';
+
+/** Jedna nota na vremenskoj crti, u sekundama od početka melodije. */
+export interface Nota {
+  pocetak: number;
+  trajanje: number;
+  frekvencija: number;
+  glazbalo: Glazbalo;
+}
+
+/** Takt ima osam osminki; u njima su zapisane i note u melodije.json. */
+const OSMINKI_U_TAKTU = 8;
+const POLUTONOVI: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+/** Npr. "F#5" ili "Bb4"; A4 je 440 Hz. */
+export function frekvencija(nota: string): number {
+  const dijelovi = /^([A-G])([#b]?)(\d)$/.exec(nota);
+  if (!dijelovi) throw new Error(`Nepoznata nota "${nota}".`);
+  const [, slovo, znak, oktava] = dijelovi;
+  const polutona = POLUTONOVI[slovo!]! + (znak === '#' ? 1 : znak === 'b' ? -1 : 0) + (Number(oktava) - 4) * 12;
+  return 440 * 2 ** ((polutona - 9) / 12);
+}
+
+/** Pratnja jednog takta: [osminka, stupnjevi akorda, trajanje]; stupanj 'b' je bas. */
+const PRATNJE: Record<string, [number, (number | 'b' | 'b5')[], number][]> = {
+  'um-ca': [[0, ['b'], 1.5], [2, [0, 1, 2], 0.8], [4, ['b5'], 1.5], [6, [0, 1, 2], 0.8]],
+  poskok: [[0, ['b'], 1.5], [2, [1, 2], 0.6], [3, [1, 2], 0.6], [4, ['b5'], 1.5], [6, [1, 2], 0.6], [7, [1, 2], 0.6]],
+  prebiranje: [[0, ['b'], 6], [1, [0], 2], [2, [2], 2], [3, [3], 2], [4, [1], 2], [5, [3], 2], [6, [2], 2], [7, [0], 2]],
+  hod: [[0, ['b'], 1.8], [2, [0], 1.8], [4, ['b5'], 1.8], [6, [1], 1.8]],
+};
+
+/** Slaže cijelu melodiju jednog kraja, s pratnjom, spremnu za ponavljanje. */
+export function sloziMelodiju(kraj: Kraj): { note: Nota[]; trajanje: number; jacina: number } {
+  const { tempo, jacina, njihaj, glazbalo, pratnja, akordi, note: zapis } = podaci[kraj];
+  const osminka = 60 / tempo / 2;
+  // Kod gradske melodije svaka druga osminka malo kasni.
+  const kada = (o: number) => (o + (Math.floor(o) % 2 === 1 ? njihaj : 0)) * osminka;
+  const note: Nota[] = [];
+
+  let mjesto = 0;
+  for (const oznaka of zapis.split(' ')) {
+    const [nota, duljina] = oznaka.split(':') as [string, string];
+    const osminki = Number(duljina);
+    if (nota !== '-') {
+      note.push({
+        pocetak: kada(mjesto),
+        trajanje: osminki * osminka,
+        frekvencija: frekvencija(nota),
+        glazbalo: glazbalo as Glazbalo,
+      });
+    }
+    mjesto += osminki;
+  }
+
+  akordi.forEach((akord, takt) => {
+    const mol = akord.endsWith('m');
+    const temelj = frekvencija(`${mol ? akord.slice(0, -1) : akord}3`);
+    const stupnjevi = [0, mol ? 3 : 4, 7, 12];
+    for (const [osminkaTakta, tonovi, duljina] of PRATNJE[pratnja]!) {
+      for (const ton of tonovi) {
+        const bas = ton === 'b' || ton === 'b5';
+        const polutona = ton === 'b' ? -12 : ton === 'b5' ? -5 : stupnjevi[ton]!;
+        note.push({
+          pocetak: kada(takt * OSMINKI_U_TAKTU + osminkaTakta),
+          trajanje: duljina * osminka,
+          frekvencija: temelj * 2 ** (polutona / 12),
+          glazbalo: bas || pratnja === 'hod' ? 'bas' : 'pratnja',
+        });
+      }
+    }
+  });
+
+  note.sort((a, b) => a.pocetak - b.pocetak);
+  return { note, trajanje: akordi.length * OSMINKI_U_TAKTU * osminka, jacina };
+}
+
+/** Ukupna duljina zapisanih nota, u osminkama; mora odgovarati broju akorda. */
+export function duljinaZapisa(kraj: Kraj): { note: number; akordi: number } {
+  const { note, akordi } = podaci[kraj];
+  return {
+    note: note.split(' ').reduce((zbroj, oznaka) => zbroj + Number(oznaka.split(':')[1]), 0),
+    akordi: akordi.length * OSMINKI_U_TAKTU,
+  };
+}
+
+export const KRAJEVI = Object.keys(podaci) as Kraj[];

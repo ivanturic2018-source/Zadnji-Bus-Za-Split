@@ -1,0 +1,246 @@
+{
+  "zajednicko": {
+    "kreni": "Ajmo",
+    "dalje": "Dalje",
+    "lakse": "{naziv} (lakše)",
+    "preostalo": "Još {sekundi} s",
+    "ocjene": { "odlicno": "Odlično!", "prolaz": "Prolazi!", "lose": "Moglo je i bolje." },
+    "zaspao": {
+      "jozo": "Mate je usput zaspao, ali Jozo ga je odmah probudio.",
+      "prespavao": "Mate je od umora zaspao i prespavao 3 sata."
+    }
+  },
+  "tanjuri": {
+    "naziv": "Tri tanjura",
+    "upute": "Pritisni E ili dodirni ekran kad je žlica u zlatnom polju.\nSvaki tanjur je veći, a žlica brža.",
+    "uputeDodir": "Dodirni ekran ili gumb E kad je žlica u zlatnom polju.\nSvaki tanjur je veći, a žlica brža.",
+    "gumbi": ["radnja"],
+    "zalogaja": 10,
+    "prolaz": [1.35, 1.05, 0.8],
+    "sirinaPolja": 48,
+    "posto": { "odlicno": 85, "prolaz": 55 },
+    "lakse": { "prolaz": [1.6, 1.35, 1.1], "sirinaPolja": 64 },
+    "izmedu": [
+      [
+        { "tko": "mate", "tekst": "Hvala, sit sam." },
+        { "tko": "marica", "tekst": "Dobro. Onda samo još jedan mali." }
+      ],
+      [
+        { "tko": "mate", "tekst": "Bako, ovaj je veći od prošlog!" },
+        { "tko": "marica", "tekst": "To ti se čini jer si bliže. Još ovaj, pa si slobodan." }
+      ]
+    ],
+    "zalet": 0.7,
+    "natpisi": { "tanjur": "Tanjur {broj} od {ukupno}", "pogoci": "Pogoci: {broj} / {ukupno}" },
+    "komentari": {
+      "odlicno": "Baka: \"Napokon netko tko zna jesti!\"",
+      "prolaz": "Baka: \"Dobro si jeo. Za početak.\"",
+      "lose": "Baka: \"Pola je na stolnjaku. I stolnjak je sad sit.\""
+    }
+  },
+  "lubenice": {
+    "naziv": "Lubenice",
+    "upute": "Lijevo i desno pomičeš lubenicu dok pada, E je spušta brže.\nPrikolica se njiše sve jače. Ne daj im da pobjegnu.",
+    "uputeDodir": "Gumbima pomičeš lubenicu dok pada, a E je spušta brže.\nPrikolica se njiše sve jače. Ne daj im da pobjegnu.",
+    "gumbi": ["lijevo", "desno", "radnja"],
+    "slozenih": { "odlicno": 15, "prolaz": 9 },
+    "brzinaPada": 48,
+    "brzinaSpustanja": 170,
+    "brzinaPomicanja": 105,
+    "nagib": { "od": 2, "do": 7 },
+    "lakse": { "brzinaPada": 40, "nagib": { "od": 1, "do": 4 } },
+    "pada": "Pada: {ime}",
+    "pobjegla": "{ime} je pobjegla!",
+    "imena": [
+      "Branka", "Štefica", "Anđela", "Ružica", "Mirjana", "Slavica", "Dubravka", "Nada", "Jasna", "Marica",
+      "Zlata", "Vesna", "Biserka", "Ljerka", "Višnja", "Đurđa", "Katica", "Nevenka", "Mala Branka", "Gospođa Horvat"
+    ],
+    "trajanjeNjihaja": 2.6,
+    "smirivanje": 2.5,
+    "natpisi": { "slozeno": "Složeno: {broj}" },
+    "komentari": {
+      "odlicno": "Đuro: \"Nikad nisu ovako mirno sjedile!\"",
+      "prolaz": "Đuro: \"Dobro. Neke su ionako htjele ostati u Brodu.\"",
+      "lose": "Đuro: \"Mahnimo im. Ne okreći se, bit će teže.\""
+    }
+  },
+  "tramvaj": {
+    "naziv": "Noćni tramvaj",
+    "upute": "Strelicama kroz gužvu, pa u otvorena vrata pravog tramvaja.\nGledaj i broj i smjer. Izbjegni Božu, on želi kartu za kulen.",
+    "uputeDodir": "Gumbima kroz gužvu, pa u otvorena vrata pravog tramvaja.\nGledaj i broj i smjer. Izbjegni Božu, on želi kartu za kulen.",
+    "gumbi": ["lijevo", "desno", "gore", "dolje"],
+    "trajanje": 60,
+    "pokusaja": 3,
+    "stajanje": 5.5,
+    "ljudi": 9,
+    "bozo": { "setnja": 28, "potjera": 40, "vidi": 52 },
+    "lakse": { "stajanje": 8, "ljudi": 5, "bozo": { "setnja": 22, "potjera": 28, "vidi": 40 } },
+    "linije": [
+      { "broj": 31, "drugiBroj": 34, "smjer": "Zapruđe", "drugiSmjer": "Dubrava" },
+      { "broj": 32, "drugiBroj": 33, "smjer": "Prečko", "drugiSmjer": "Borongaj" },
+      { "broj": 34, "drugiBroj": 31, "smjer": "Ljubljanica", "drugiSmjer": "Dubec" }
+    ],
+    "trazi": "Tvoj tramvaj: {linija}",
+    "krivi": "Krivi tramvaj! Vratio si se pješice.",
+    "uhvacen": "Božo: \"A karta za kulen?\"",
+    "brzinaMate": 66,
+    "brzinaLjudi": { "od": 10, "do": 24 },
+    "dolazak": 1.7,
+    "dohvatBoze": 9,
+    "zastita": 1.5,
+    "trajanjePoruke": 2.5,
+    "natpisi": { "pokusaj": "Pokušaj {broj}/{ukupno}", "povik": "Kartu!" },
+    "komentari": {
+      "odlicno": "Štef: \"Iz prve! Jesi siguran da nisi Zagrepčan?\"",
+      "prolaz": "Štef: \"Malo si obišao grad. I to je kultura.\"",
+      "lose": "Štef: \"Vidio si sve tramvaje. I oni tebe.\""
+    }
+  },
+  "kanu": {
+    "naziv": "Kanu",
+    "upute": "Gore i dolje upravljaš kanuom. Izbjegni kamenje i grane.\nBove sa strelicama pokazuju siguran put do ključa.",
+    "uputeDodir": "Gumbima gore i dolje veslaš. Izbjegni kamenje i grane.\nBove sa strelicama pokazuju siguran put do ključa.",
+    "gumbi": ["gore", "dolje"],
+    "trajanje": 50,
+    "udaraca": { "odlicno": 1, "prolaz": 4 },
+    "brzina": { "od": 80, "do": 122 },
+    "razmak": { "od": 135, "do": 116 },
+    "veslanje": 100,
+    "lakse": { "brzina": { "od": 70, "do": 105 }, "razmak": { "od": 150, "do": 132 } },
+    "kljuc": "Ključ! Tu je!",
+    "sansaTriPrepreke": { "od": 0.3, "do": 0.8 },
+    "dodir": 10,
+    "zastita": 1,
+    "kljucPredKraj": 3,
+    "natpisi": { "bove": "Bove: {broj}", "udarci": "Udarci: {broj}" },
+    "komentari": {
+      "odlicno": "Joso: \"Ni kap na podu. Pčele plješću.\"",
+      "prolaz": "Joso: \"Kanu je malo kraći. Ključ je čitav.\"",
+      "lose": "Joso: \"Ključ je tu. Kanu je uglavnom isto tu.\""
+    }
+  },
+  "ovce": {
+    "naziv": "Ovce",
+    "upute": "Ovce bježe od tebe. Stani iza njih i potjeraj ih u tor desno.\nImaš {trajanje} sekundi za svih {ovaca}.",
+    "uputeDodir": "Ovce bježe od tebe. Gumbima im priđi straga i tjeraj ih desno.\nImaš {trajanje} sekundi za svih {ovaca}.",
+    "gumbi": ["lijevo", "desno", "gore", "dolje"],
+    "trajanje": 60,
+    "ovaca": 12,
+    "utjeranih": { "odlicno": 12, "prolaz": 8 },
+    "brzinaMate": 88,
+    "brzinaOvce": 52,
+    "strah": 43,
+    "lakse": { "trajanje": 90 },
+    "okretnost": 5,
+    "panika": 24,
+    "vrata": { "blizina": 34, "privlacnost": 26 },
+    "natpisi": { "uToru": "U toru: {broj} / {ukupno}" },
+    "komentari": {
+      "odlicno": "Mile: \"Svih dvanaest! Pas traži tvoj broj.\"",
+      "prolaz": "Mile: \"Dovoljno. Ostale će doći kad ogladne.\"",
+      "lose": "Mile: \"Ajde, barem si ih upoznao. Manda će zaobići.\""
+    }
+  },
+  "orgulje": {
+    "naziv": "Morske orgulje",
+    "upute": "More odsvira melodiju, a ti je ponovi: tipkama 1 do 5, dodirom,\nili hodaj strelicama i pritisni E. Svaki put je ton duža.",
+    "uputeDodir": "More odsvira melodiju, a ti dodiruj stepenice istim redom.\nSvaki put je melodija za jedan ton duža.",
+    "gumbi": [],
+    "prvaDuljina": 2,
+    "najvise": 10,
+    "oprosta": 0,
+    "tonova": { "odlicno": 8, "prolaz": 5 },
+    "lakse": { "oprosta": 2 },
+    "slusaj": "Slušaj more...",
+    "ponovi": "Ponovi!",
+    "tocno": "Točno!",
+    "krivo": "Krivi ton!",
+    "opet": "Krivi ton! Poslušaj još jednom.",
+    "frekvencije": [293.7, 329.6, 370, 440, 493.9],
+    "stanka": 0.9,
+    "ton": { "najdulji": 0.58, "kraceZa": 0.025, "najkraci": 0.34, "razmak": 0.14, "pritisak": 0.28 },
+    "natpisi": { "tonova": "Tonova: {broj}" },
+    "komentari": {
+      "odlicno": "Helga: \"To je ta! Klaus, drži me!\"",
+      "prolaz": "Klaus: \"Malo improvizira, al ima dušu.\"",
+      "lose": "Helga: \"Čulo se more. Ti si isto bio tu.\""
+    }
+  },
+  "skale": {
+    "naziv": "Skale i galeb",
+    "upute": "Trči uz skale do vrha, a gore, E ili razmak je skok.\nPreskači mačke i čuvaj se galebova. Imaš najviše {trajanje} sekundi.",
+    "uputeDodir": "Gumbima trči uz skale do vrha, a E je skok.\nPreskači mačke i čuvaj se galebova. Imaš najviše {trajanje} sekundi.",
+    "gumbi": ["lijevo", "desno", "radnja"],
+    "trajanje": 60,
+    "sekundi": { "odlicno": 35, "prolaz": 50 },
+    "skala": 36,
+    "brzina": 112,
+    "skok": 258,
+    "lakse": { "skala": 26 },
+    "gravitacija": 740,
+    "najbrziPad": 420,
+    "milost": 0.09,
+    "posrtanje": 0.55,
+    "zastita": 1.8,
+    "sirinaSkale": { "od": 46, "do": 84 },
+    "uspon": { "od": 6, "do": 22, "uzRupu": 14 },
+    "rupa": { "sansa": 0.4, "od": 22, "do": 40 },
+    "smetnjaSvakih": 3,
+    "natpisi": { "vrijeme": "{sekundi} s", "doVrha": "Do vrha: {posto} %" },
+    "komentari": {
+      "odlicno": "Šime: \"Mali, ti nisi čovik, ti si bura!\"",
+      "prolaz": "Šime: \"Dobro je. Kapa je samo malo pokakana.\"",
+      "lose": "Šime: \"Galeb ju je vratio sam. Bilo mu te žaj.\""
+    }
+  },
+  "picigin": {
+    "naziv": "Picigin",
+    "upute": "Strelicama trči pod lopticu, a E je udarac kad dođe do ruke.\nAko je daleko, u trku pritisni E: bacak vrijedi bod više.",
+    "uputeDodir": "Gumbima trči pod lopticu, a E je udarac kad dođe do ruke.\nAko je daleko, u trku pritisni E: bacak vrijedi bod više.",
+    "gumbi": ["lijevo", "desno", "radnja"],
+    "loptica": 3,
+    "najvise": 25,
+    "udaraca": { "odlicno": 20, "prolaz": 10 },
+    "brzina": 128,
+    "let": { "od": 1.7, "do": 1.1, "dodavanje": 0.95 },
+    "lakse": { "loptica": 5, "brzina": 142, "let": { "od": 2, "do": 1.45, "dodavanje": 1.05 } },
+    "natpisi": {
+      "udaraca": "Udaraca: {broj}",
+      "bacak": "Bacak! +1",
+      "pala": "Pala! Toni: \"Pomalo. Još jedna.\"",
+      "kraj": "Toni: \"Dobro, sad stvarno idemo.\""
+    },
+    "dohvat": { "sirina": 14, "visina": 36 },
+    "zamah": 0.2,
+    "predah": 0.45,
+    "bacak": { "trajanje": 0.34, "brzina": 215, "ustajanje": 0.55, "bodova": 2 },
+    "visinaLeta": 78,
+    "stanka": { "prva": 0.8, "nakonPada": 1.3 },
+    "komentari": {
+      "odlicno": "Toni: \"Ovo će se pripovidat! Trk, kum vodi!\"",
+      "prolaz": "Toni: \"Pala je, al s dostojanstvom. Idemo!\"",
+      "lose": "Toni: \"Loptica je umorna. Nisi ti kriv. Malo jesi.\""
+    }
+  },
+  "traktor": {
+    "naziv": "Traktor",
+    "upute": "Djed ti je dao volan. Gore i dolje mijenjaš traku.\nIzbjegni rupe, kokoši i bundeve.",
+    "uputeDodir": "Djed ti je dao volan. Gumbima gore i dolje mijenjaš traku.\nIzbjegni rupe, kokoši i bundeve.",
+    "gumbi": ["gore", "dolje"],
+    "trajanje": 45,
+    "udaraca": { "odlicno": 1, "prolaz": 4 },
+    "brzina": { "od": 90, "do": 150 },
+    "razmak": { "od": 140, "do": 112 },
+    "lakse": { "brzina": { "od": 75, "do": 115 }, "razmak": { "od": 165, "do": 140 } },
+    "sansaDvijePrepreke": { "od": 0.35, "do": 0.75 },
+    "sansaZaokreta": 0.4,
+    "zastita": 0.9,
+    "mirniKraj": 2.5,
+    "natpisi": { "udarci": "Udarci: {broj}" },
+    "komentari": {
+      "odlicno": "Djed: \"Ko da si se na traktoru rodio.\"",
+      "prolaz": "Djed: \"Traktor je cijel. Uglavnom.\"",
+      "lose": "Djed: \"Jesi ti nju gađao ili što?\""
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "uvod": [
+    { "tko": "klaus", "tekst": "Šibenik, mali. Mi stajemo, Helga oće prošetat skale. Svih dvi iljade i nešto." },
+    { "tko": "mate", "tekst": "Hvala vam. Danke!" },
+    { "tko": "klaus", "tekst": "Šta ti je to? Pričaj normalno. Traži barba Šimu, on ima brod za Split." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo i jedan galeb gledaju se već pet minuta. Nitko neće prvi trepnuti.)" }
+  ],
+  "bus": [
+    { "tko": null, "tekst": "Obalom prolazi bus za Split. Stipe maše kroz prozor, ovaj put objema rukama." },
+    { "tko": "mate", "tekst": "Neka. Neka samo maše. Ja idem brodom." }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "U Šibeniku, mama! Još malo! Čitav je!" },
+      { "tko": "mama", "tekst": "Gosti već dolaze, a tebe nema. Imaš li čistu košulju?" },
+      { "tko": "mate", "tekst": "Imao sam je u petak." },
+      { "tko": "mama", "tekst": "Majko mila. Donijet ću tatinu. I nemoj trčat, oznojit ćeš se." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "U Šibeniku, mama! Još malo!" },
+      { "tko": "mama", "tekst": "Kulen, Mate." },
+      { "tko": "mate", "tekst": "Mama, važno je da dolazim ja." },
+      { "tko": "mama", "tekst": "Tko ti je to rekao?" }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Pojedi friganu ribicu",
+      "prizor": "Pet srdela, jedan galeb.\nMate je pojeo četiri i pol.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Zakrpaj ribarsku mrežu",
+      "prizor": "Mate je zakrpao tri rupe.\nI jednom sebe za mrežu.",
+      "poslije": [
+        { "tko": "klapa", "tekst": "To je mreža od našeg drugog tenora. Evo deset eura, on ionako samo spava u njoj." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto srebrno između ploča",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-sibenik",
+          "naslov": "Suvenir: šibenski botun",
+          "tekst": "Srebrno puce, sitno ko graškić. Netko negdje hoda raskopčan, ali s puno stila."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Po kapu? Kad je Šime dobije, isplovljavate.",
+    "kreni": "Trči uz skale",
+    "scena": [
+      { "tko": "sime", "tekst": "Eno ga, lopov! S mojon kapon na glavi! Još mu i stoji!" },
+      { "tko": "mate", "tekst": "Do vrha? Po ovom suncu?" },
+      { "tko": "sime", "tekst": "Skale su kratke. Samo ih je puno." }
+    ]
+  },
+  "likovi": {
+    "nona": {
+      "uputa": "Razgovaraj s nonom Tonkom",
+      "prvi": [
+        { "tko": "nona", "tekst": "Mali, jesi za kavu?" },
+        { "tko": "mate", "tekst": "Žurim, nona." },
+        { "tko": "nona", "tekst": "Ko te pita. Sidi." },
+        { "tko": "mate", "tekst": "Nona, vi ste na trećem katu." },
+        { "tko": "nona", "tekst": "Pa sidi doli, ja ću pit gori. Osjetim ja taj kulen odavde. Nos mi je jedini šta još trči." }
+      ],
+      "poslije": [
+        { "tko": "nona", "tekst": "Kava ti se ladi. Moja, al u tvoje ime." }
+      ]
+    },
+    "klapa": {
+      "uputa": "Razgovaraj s klapom",
+      "prvi": [
+        { "tko": "klapa", "tekst": "Netko od nas fuša. Mi smo se dogovorili da ne znamo tko." },
+        { "tko": "mate", "tekst": "Pa zapjevajte, reći ću vam." },
+        { "tko": "klapa", "tekst": "Probali smo. Svi su pokazali na drugoga, a bas na galeba." },
+        { "tko": "klapa", "tekst": "A šta to miriše? Za krišku kulena bi priznao i da sam ja. Al nisam." }
+      ],
+      "poslije": [
+        { "tko": "klapa", "tekst": "Suzili smo na četvoricu. Ima nas četiri." }
+      ]
+    },
+    "sime": {
+      "uputa": "Razgovaraj s barba Šimom",
+      "prvi": [
+        { "tko": "mate", "tekst": "Barba Šime? Kažu da imate brod za Split." },
+        { "tko": "sime", "tekst": "Iman. Brod je doli u luci, ja san gori, a kapa je nigdi." },
+        { "tko": "mate", "tekst": "Ne možemo bez kape?" },
+        { "tko": "sime", "tekst": "Mali, more me poznaje po kapi. Bez kape san samo čovik s mišljenjem." },
+        { "tko": "sime", "tekst": "Uzeja je galeb. Onaj debeli. On to namjerno, još od devedeset i treće." },
+        { "tko": "sime", "tekst": "A ti mirišeš na kulen. I on to osjeti, vidi ga kako te gleda." }
+      ],
+      "podsjetnik": [
+        { "tko": "sime", "tekst": "Opet ti, a kape nema. Sunce mi je već na trećoj misli." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Baci galebu kulen",
+          "prizor": "Galeb je ispustio kapu zbog kulena.\nPa je uzeo i kulen i kapu, i odletio na vrh.",
+          "poslije": [
+            { "tko": "sime", "tekst": "Vidiš ti njega! Al sad je sit i spor. Sad je tvoj!" },
+            { "tko": "sime", "tekst": "Reci kad si spreman, pa uz skale za njim." }
+          ]
+        },
+        "B": {
+          "natpis": "Odnesi spizu noni Tonki",
+          "prizor": "Treći kat, bez lifta, dvije vreće krumpira.\nNona je pitala zašto dišeš.",
+          "poslije": [
+            { "tko": "nona", "tekst": "Kroz moju kužinu pa priko krova, to ti je prečac. I obriši noge!" },
+            { "tko": "sime", "tekst": "Čuja si nonu. Reci kad si spreman, galeb te čeka na vrhu." }
+          ]
+        },
+        "C": {
+          "natpis": "Kupi Šimi novu kapu",
+          "prizor": "Osam eura, plava, s malim sidrom.\nGaleb je i nju uzeo prije nego je dotakla glavu.",
+          "poslije": [
+            { "tko": "sime", "tekst": "Sad ima dvi! Otvorit će butigu! Reci kad si spreman, pa uz skale za njim." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "sime", "tekst": "Misli, misli. Ja ću stat u lad i mrzit galeba." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "sime", "tekst": "Eno ga gori, šepuri se. Jesi spreman za skale?" }
+      ],
+      "obavijest": "Galeb s kapom čeka na vrhu skala.\nJavi se barba Šimi kad si spreman."
+    }
+  }
+}

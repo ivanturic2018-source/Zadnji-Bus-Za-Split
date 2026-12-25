@@ -1,0 +1,144 @@
+{
+  "uvod": [
+    { "tko": "mate", "tekst": "Čekaj! Stani! Imam kartu!" },
+    { "tko": "ljubica", "tekst": "Idući je u ponedjeljak." },
+    { "tko": "mate", "tekst": "Ali sestra mi se udaje sutra u pet! Vratio sam se samo po kulen, on je svadbeni dar." },
+    { "tko": "ljubica", "tekst": "Onda vam ponedjeljak baš i ne odgovara." },
+    { "tko": "mate", "tekst": "A vozač mi je još i mahnuo." },
+    { "tko": "ljubica", "tekst": "Stipe svima maše. Jako pristojan čovjek." }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "U Vukovaru. Jesam. Čitav je, mama." },
+      { "tko": "mama", "tekst": "Kako u Vukovaru? Pa bus je krenuo!" },
+      { "tko": "mate", "tekst": "Je. U tome i je problem." },
+      { "tko": "mama", "tekst": "Ne znam ja tko je tebe odgajao." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "U Vukovaru. Jesam. Kulen je... uglavnom čitav." },
+      { "tko": "mama", "tekst": "Kako to misliš, uglavnom?" },
+      { "tko": "mate", "tekst": "Loša veza, mama! Ulazimo u tunel!" },
+      { "tko": "mama", "tekst": "Kakav tunel, Mate? U Slavoniji?" }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Popij kavu iz automata",
+      "prizor": "Kava iz automata.\nTopla je, i to je sve što se zna.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Pokupi jaja za tetu Katu",
+      "prizor": "Dvanaest jaja, jedanaest ogrebotina.\nKokoši se nisu predale bez borbe.",
+      "poslije": [
+        { "tko": "kata", "tekst": "Svaka čast! Evo ti deset eura, i ne vraćaj mi ništa." },
+        { "tko": "kata", "tekst": "A ono dvanaesto jaje je Jozo snio. Tako barem on tvrdi." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto se sjaji u travi",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-vukovar",
+          "naslov": "Suvenir: mala vučedolska golubica",
+          "tekst": "Stoji na tri noge i nikamo joj se ne žuri. Za razliku od tebe."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Krećeš? Natrag u Vukovar više nema.",
+    "kreni": "Kreni u Osijek",
+    "scena": [
+      { "tko": "marijan", "tekst": "Šta će ovaj na krovu?" },
+      { "tko": "mate", "tekst": "To je Jozo. Mislim da i on ide na svadbu." },
+      { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo gleda ravno naprijed. Za njega je stvar riješena.)" },
+      { "tko": "marijan", "tekst": "Dobro. Ajde ti malo vozi, sinko, a ja ću vikat kad je kasno." }
+    ]
+  },
+  "likovi": {
+    "ljubica": {
+      "uputa": "Razgovaraj s Ljubicom",
+      "prvi": [
+        { "tko": "mate", "tekst": "Ima li ikakav drugi način da dođem do Splita?" },
+        { "tko": "ljubica", "tekst": "Ima. Al nijedan nema klimu." },
+        { "tko": "ljubica", "tekst": "Čekajte. Šta to tako lijepo miriše iz ruksaka?" },
+        { "tko": "mate", "tekst": "Kulen. Ne smijem ga ni pogledati." },
+        { "tko": "ljubica", "tekst": "Šteta. Onda pitajte djeda Marijana. On danas ide traktorom u Osijek, eno ga kod bala." }
+      ],
+      "poslije": [
+        { "tko": "ljubica", "tekst": "Provjerila sam još jednom. I dalje je ponedjeljak." }
+      ]
+    },
+    "kata": {
+      "uputa": "Razgovaraj s tetom Katom",
+      "prvi": [
+        { "tko": "kata", "tekst": "Mate! Šta ti još radiš tu?" },
+        { "tko": "mate", "tekst": "Pobjegao mi bus, teta. Dok sam se vratio po kulen." },
+        { "tko": "kata", "tekst": "Kulen je važniji. Jesi jeo?" },
+        { "tko": "mate", "tekst": "Jesam, teta. Četiri puta." },
+        { "tko": "kata", "tekst": "To ti je bio doručak. I čuvaj mi taj kulen, sušio se cijelu zimu!" },
+        { "tko": "kata", "tekst": "A Marijana se pazi. Dobar je čovjek, ali za komad kulena bi i traktor prodao." }
+      ],
+      "poslije": [
+        { "tko": "kata", "tekst": "Ajde, ne stoj tu gladan. Idi stoj negdje sit." }
+      ]
+    },
+    "marijan": {
+      "uputa": "Razgovaraj s djedom Marijanom",
+      "prvi": [
+        { "tko": "marijan", "tekst": "Di ćeš, sinko?" },
+        { "tko": "mate", "tekst": "U Split." },
+        { "tko": "marijan", "tekst": "Ajme. Oš do Osijeka pa dalje vidi?" },
+        { "tko": "mate", "tekst": "Može! Kad krećemo?" },
+        { "tko": "marijan", "tekst": "Čim završim posao. Bale nisu utovarene, traktor je žedan, a leđa su mi u penziji." },
+        { "tko": "marijan", "tekst": "Nego, šta to miriše? Nije valjda kulen?" }
+      ],
+      "podsjetnik": [
+        { "tko": "marijan", "tekst": "Jesi smislio, sinko? Sunce ide leć, a i ja bi." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Daj mu komad kulena",
+          "prizor": "Djed reže kulen na tanke kriške.\nPa na malo deblje.",
+          "poslije": [
+            { "tko": "marijan", "tekst": "Ma vidi ti to. Sijeno odjednom može i sutra." },
+            { "tko": "marijan", "tekst": "Ovo je Kata sušila. Odmah se vidi ruka." },
+            { "tko": "marijan", "tekst": "Samo reci kad si spreman. Moj traktor ne vozi, on leti!" }
+          ]
+        },
+        "B": {
+          "natpis": "Utovari bale sijena",
+          "prizor": "Bala po bala.\nDjed je rekao da ih je par.",
+          "poslije": [
+            { "tko": "marijan", "tekst": "Nisi ti loš za nekog s mora." },
+            { "tko": "mate", "tekst": "Je li to bila zadnja?" },
+            { "tko": "marijan", "tekst": "Zadnja. Osim onih iza." },
+            { "tko": "marijan", "tekst": "Šalim se, sinko. Reci kad si spreman pa letimo!" }
+          ]
+        },
+        "C": {
+          "natpis": "Plati mu gorivo",
+          "prizor": "Do pumpe i natrag.\nPješice, jer traktor nema goriva.",
+          "poslije": [
+            { "tko": "marijan", "tekst": "Osam eura? Za to će on i zapjevati." },
+            { "tko": "mate", "tekst": "A sijeno?" },
+            { "tko": "marijan", "tekst": "Sijeno nikud ne ide. To mu je najbolja osobina. Reci kad si spreman!" }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "marijan", "tekst": "Samo ti misli. Ja ću tu sjedit i mirisat zrak." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "marijan", "tekst": "Motor se ugrijao, a i ja s njim. Jesi spreman?" }
+      ],
+      "obavijest": "Djed Marijan je spreman.\nJavi mu se kad želiš krenuti u Osijek."
+    }
+  }
+}

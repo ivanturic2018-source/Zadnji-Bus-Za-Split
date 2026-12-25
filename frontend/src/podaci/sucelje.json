@@ -1,0 +1,5 @@
+{
+  "karta": { "vozi": "Vozi: {tko}", "traje": "Traje {trajanje}" },
+  "ucinak": { "minute": "Traje {trajanje}", "energija": "{broj} energije", "novac": "{broj} €", "kulen": "{broj} % kulena" },
+  "rok": { "ostalo": "svadba za {trajanje}", "kasni": "kasniš {trajanje}" }
+}

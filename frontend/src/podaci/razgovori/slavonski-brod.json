@@ -1,0 +1,142 @@
+{
+  "uvod": [
+    { "tko": "dario", "tekst": "Evo nas, Brod! Vidiš, uopće nisam puno pričao." },
+    { "tko": "mate", "tekst": "Hvala ti, Dario. Znam sve o aplikaciji." },
+    { "tko": "dario", "tekst": "Nisam ti rekao za drugu! Ona ti kaže jesi li sit." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je izašao prvi, dok se auto još kretao. I on ima granice.)" }
+  ],
+  "bus": [
+    { "tko": "mate", "tekst": "Bus! Stoji! Stipe, čekaj me!" },
+    { "tko": null, "tekst": "Bus je krenuo čim si mu prišao. Stipe ti je veselo mahnuo." },
+    { "tko": "mate", "tekst": "Pa kako uvijek baš tad?" }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "Kod Broda. Jesam, tri tanjura. Čitav je." },
+      { "tko": "mama", "tekst": "Tri tanjura? Čijih?" },
+      { "tko": "mate", "tekst": "Bake Marice." },
+      { "tko": "mama", "tekst": "Znači, tuđe može, a moje ti je preslano." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "Kod Broda. Jesam, tri tanjura. Kulen... odmara." },
+      { "tko": "mama", "tekst": "Od čega se kulen odmara, Mate?" },
+      { "tko": "mate", "tekst": "Od ljudi, mama." },
+      { "tko": "mama", "tekst": "Sakrij ga pod majicu i lezi na njega." }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi topli sendvič",
+      "prizor": "Sendvič je bio topao.\nU sredini čak i previše.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Operi stakla na pumpi",
+      "prizor": "Osam auta i jedan kombi.\nVozač kombija je tražio i masažu.",
+      "poslije": [
+        { "tko": "snjezana", "tekst": "Sjaji se! Evo deset eura. Sad se kroz ta stakla napokon vidi da je noć." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Netko je nešto zaboravio kod klupe",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-brod",
+          "naslov": "Suvenir: stara knjiga bajki",
+          "tekst": "O šegrtima, šumama i dugom putu do kuće. Zadnja stranica nedostaje, baš kao i tebi."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Krcaš? Kad je puno, odmah se kreće.",
+    "kreni": "Počni krcati lubenice",
+    "scena": [
+      { "tko": "djuro", "tekst": "Ja ih dodajem, ti ih slažeš. Pazi na Branku, ona je osjetljiva." },
+      { "tko": "mate", "tekst": "Koja je Branka?" },
+      { "tko": "djuro", "tekst": "Ona zelena." }
+    ]
+  },
+  "likovi": {
+    "snjezana": {
+      "uputa": "Razgovaraj sa Snježanom",
+      "prvi": [
+        { "tko": "snjezana", "tekst": "Dobra večer. Ili dobro jutro. Ovdje to više nitko ne provjerava." },
+        { "tko": "mate", "tekst": "Trebam prijevoz do Zagreba. Ide li tko?" },
+        { "tko": "snjezana", "tekst": "Đuro ide, al njemu su lubenice pobjegle po parkiralištu. Sjedi i zove ih po imenu." },
+        { "tko": "snjezana", "tekst": "Čekaj, je li to pravi kulen? Ja ovdje dvanaest godina prodajem čips s okusom kulena." },
+        { "tko": "mate", "tekst": "I kakav je?" },
+        { "tko": "snjezana", "tekst": "Kao kad ti netko opiše kulen preko telefona." }
+      ],
+      "poslije": [
+        { "tko": "snjezana", "tekst": "Kava, čips, antifriz? Danas je antifriz na akciji." }
+      ]
+    },
+    "orkestar": {
+      "uputa": "Razgovaraj s orkestrom",
+      "prvi": [
+        { "tko": "orkestar", "tekst": "Mladiću! Je li ovo Sala Kod tri hrasta?" },
+        { "tko": "mate", "tekst": "Ovo je benzinska." },
+        { "tko": "orkestar", "tekst": "Znao sam! Svirali smo dva sata, a nitko nije zaplesao osim jednog kamiona." },
+        { "tko": "mate", "tekst": "I ja idem na svadbu. U Split." },
+        { "tko": "orkestar", "tekst": "Split? Zapiši to, Joža! Ako ne nađemo ovu, idemo na tu. Miriše li to kulen? Onda sigurno idemo." }
+      ],
+      "poslije": [
+        { "tko": "orkestar", "tekst": "Karta kaže lijevo, bas kaže desno. Mi uvijek slušamo bas." }
+      ]
+    },
+    "djuro": {
+      "uputa": "Razgovaraj s Đurom",
+      "prvi": [
+        { "tko": "djuro", "tekst": "Ne gazi! To je Štefica." },
+        { "tko": "mate", "tekst": "To je lubenica." },
+        { "tko": "djuro", "tekst": "To je Štefica, i jako se uplašila. Kočio sam zbog ježa, a one sve van." },
+        { "tko": "mate", "tekst": "Je li jež dobro?" },
+        { "tko": "djuro", "tekst": "Jež je super. Jež je otišao s Ružicom." },
+        { "tko": "djuro", "tekst": "Vozim za Zagreb, al nemam volje ni za prvu brzinu. Miriše mi nešto... Ne, to mi se od tuge pričinjava." }
+      ],
+      "podsjetnik": [
+        { "tko": "djuro", "tekst": "Opet ti. Dobro je, Štefica te se više ne boji." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Utješi ga kulenom",
+          "prizor": "Prva kriška za tugu, druga za volju.\nTreća jer je bila tu.",
+          "poslije": [
+            { "tko": "djuro", "tekst": "Vratio si mi volju za životom. I za drugu brzinu!" },
+            { "tko": "djuro", "tekst": "Sakupio sam ih sve sam, od sreće. Reci kad si spreman pa krcamo." }
+          ]
+        },
+        "B": {
+          "natpis": "Sakupi lubenice",
+          "prizor": "Jedna je bila ispod autobusa, jedna u dućanu.\nJedna je već stopirala.",
+          "poslije": [
+            { "tko": "djuro", "tekst": "Sve su tu! Vidi Branku kako te gleda. Ona ne gleda svakoga." },
+            { "tko": "mate", "tekst": "Osjećam se počašćeno." },
+            { "tko": "djuro", "tekst": "I trebaš. Reci kad si spreman pa krcamo." }
+          ]
+        },
+        "C": {
+          "natpis": "Plati orkestru pomoć",
+          "prizor": "Orkestar je sakupljao u ritmu.\nBubanj je na kraju bio pun lubenica.",
+          "poslije": [
+            { "tko": "orkestar", "tekst": "Ovo nam je najbolja svirka ove godine!" },
+            { "tko": "djuro", "tekst": "Štefica je plakala. Od sreće, mislim. Reci kad si spreman pa krcamo." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "djuro", "tekst": "Razmisli. A ti, Anđela, ne kotrljaj se dok ljudi misle." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "djuro", "tekst": "Sve su prebrojane i oprostile su mi. Jesi za krcanje?" }
+      ],
+      "obavijest": "Đuro čeka da nakrcate kamion.\nJavi mu se kad si spreman."
+    }
+  }
+}

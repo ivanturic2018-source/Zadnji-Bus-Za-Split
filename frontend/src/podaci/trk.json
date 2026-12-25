@@ -1,0 +1,17 @@
+{
+  "brzina": 92,
+  "pocetak": { "tko": "toni", "tekst": "Kroz podrume, to je prečac! Čuješ kako prstenje zvoni?" },
+  "susreti": [
+    { "x": 380, "likovi": ["turist"], "tekst": "Oprostite, je li ovo Teslina rodna kuća?" },
+    { "x": 600, "likovi": ["orkestar"], "tekst": "To je ta svadba! Joža, našli smo je! Sviraj!" },
+    { "x": 820, "likovi": ["bozo"], "tekst": "Stani! A karta za kulen?" },
+    { "x": 1030, "likovi": ["klaus", "helga"], "tekst": "Pomalo, mali! Di letiš po ovoj zvizdi?" },
+    { "x": 1240, "likovi": ["klapa"], "tekst": "Znamo tko fuša! Svi!" },
+    {
+      "x": 1420,
+      "likovi": ["pave", "luka", "frane"],
+      "tekst": "Reka san ja da će stignit.",
+      "tekstKasno": "Reka san ja da će zakasnit."
+    }
+  ]
+}

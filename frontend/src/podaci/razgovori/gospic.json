@@ -1,0 +1,137 @@
+{
+  "uvod": [
+    { "tko": "joso", "tekst": "Lika. Dalje ne smijem, pčele ne vole buru. Sad se možeš micati." },
+    { "tko": "mate", "tekst": "Mogu? Ne osjećam noge." },
+    { "tko": "joso", "tekst": "To prođe do nedjelje. Marta te pozdravlja, bila je zadovoljna." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je dva sata sjedio među pčelama. Nijedna mu se nije usudila prići.)" }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "Kod Gospića. Jesam, kiflu. Čitav je, mama." },
+      { "tko": "mama", "tekst": "Kod Gospića? Imaš li potkošulju?" },
+      { "tko": "mate", "tekst": "Ljeto je, mama." },
+      { "tko": "mama", "tekst": "Bura ne gleda kalendar, Mate. Obuci dvije." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "Kod Gospića. Jesam. Kulen je na dijeti." },
+      { "tko": "mama", "tekst": "Tko ga je stavio na dijetu?" },
+      { "tko": "mate", "tekst": "Hrvatska, mama. Cijela." },
+      { "tko": "mama", "tekst": "Popis imena da mi doneseš. S adresama." }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi sir i kruh",
+      "prizor": "Sir je škripao, kruh je hrskao.\nBio je to najglasniji doručak na putu.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Pokosi travu teti Mandi",
+      "prizor": "Mate je kosio kosom, a bura češljala za njim.\nTrava sad ima razdjeljak.",
+      "poslije": [
+        { "tko": "manda", "tekst": "Nije ravno, al je pošteno. Evo deset eura. Ostalo će pojest ovce." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto je zapelo za ogradu",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-gospic",
+          "naslov": "Suvenir: mala lička kapa",
+          "tekst": "Crvena, s crnim rubom. Bura ju je donijela odnekud. Nitko je ne traži, jer nitko ne zna u kojem smjeru."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Idemo? Čim je cesta prazna, Manda kreće.",
+    "kreni": "Počni tjerati ovce",
+    "scena": [
+      { "tko": "mile", "tekst": "Dvanaest ih je. Bježe od tebe, pa stani tamo di ne želiš da idu." },
+      { "tko": "mate", "tekst": "A što ako odu na drugu stranu?" },
+      { "tko": "mile", "tekst": "Onda su one tebe istjerale." }
+    ]
+  },
+  "likovi": {
+    "turist": {
+      "uputa": "Razgovaraj s turistom",
+      "prvi": [
+        { "tko": "turist", "tekst": "Dobar dan! Je li ovo rodna kuća Nikole Tesle?" },
+        { "tko": "mate", "tekst": "Ovo je štala." },
+        { "tko": "turist", "tekst": "Skromno! Genijalno! A ovo je njegova ovca?" },
+        { "tko": "mate", "tekst": "Tesla vam je u Smiljanu. To je na drugu stranu." },
+        { "tko": "turist", "tekst": "Nemoguće, navigacija kaže da sam stigao. Kaže i da ovdje miriše kulen. To joj prvi put vjerujem." }
+      ],
+      "poslije": [
+        { "tko": "turist", "tekst": "Fotografirao sam trafostanicu. Osjetila se veličina." }
+      ]
+    },
+    "manda": {
+      "uputa": "Razgovaraj s tetom Mandom",
+      "prvi": [
+        { "tko": "manda", "tekst": "Puše li?" },
+        { "tko": "mate", "tekst": "Odnilo mi je kapu." },
+        { "tko": "manda", "tekst": "Onda ne puše." },
+        { "tko": "mate", "tekst": "Vozite li možda preko Velebita?" },
+        { "tko": "manda", "tekst": "Vozim, u Zadar. Čim Mile makne ovce s ceste. Trubila sam, al ovca ne zna note." },
+        { "tko": "manda", "tekst": "A taj kulen spremi dublje. Ja sam jaka žena, al nisam od kamena." }
+      ],
+      "poslije": [
+        { "tko": "manda", "tekst": "Kad vidiš da mi leti auto, e, onda puše." }
+      ]
+    },
+    "mile": {
+      "uputa": "Razgovaraj s čobaninom Milom",
+      "prvi": [
+        { "tko": "mile", "tekst": "Dobar dan. Ako si došao po cestu, zauzeta je." },
+        { "tko": "mate", "tekst": "Vidim. Koliko će to trajati?" },
+        { "tko": "mile", "tekst": "Do jeseni. Asfalt im je topao, a ja im nisam šef, nego kolega." },
+        { "tko": "mate", "tekst": "A tor?" },
+        { "tko": "mile", "tekst": "Ograda je pukla, pas je u štrajku, a mene bole koljena. Izaberi čime ćeš početi." },
+        { "tko": "mile", "tekst": "Pas inače štrajka zbog mesa. A ti, vidim, mirišeš ko rješenje." }
+      ],
+      "podsjetnik": [
+        { "tko": "mile", "tekst": "Evo tebe opet. Ovce su te taman zaboravile." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Kulen psu i Mili",
+          "prizor": "Pas je prekinuo štrajk nakon prve kriške.\nMile je tražio iste uvjete.",
+          "poslije": [
+            { "tko": "mile", "tekst": "Evo, pas opet radi. Zapravo sjedi, al sad sjedi motivirano." },
+            { "tko": "mile", "tekst": "Tor je otvoren. Reci kad si spreman." }
+          ]
+        },
+        "B": {
+          "natpis": "Popravi ogradu",
+          "prizor": "Četrdeset čavala i dva prsta.\nOvce su gledale i davale savjete.",
+          "poslije": [
+            { "tko": "mile", "tekst": "Čvrsta je. Ovu ni bura neće. Možda samo dopola." },
+            { "tko": "mate", "tekst": "Dopola?" },
+            { "tko": "mile", "tekst": "Ne brini, uvijek vrati. Tor je otvoren, reci kad si spreman." }
+          ]
+        },
+        "C": {
+          "natpis": "Kupi cijeli kolut sira",
+          "prizor": "Osam eura, tri kile, nula pitanja.\nMile je odmah ozdravio od koljena.",
+          "poslije": [
+            { "tko": "mile", "tekst": "Kupac je kupac! Popravio sam ogradu dok si brojio sitno." },
+            { "tko": "mile", "tekst": "Sir daj Mandi, ona ionako vozi jednom rukom. Reci kad si spreman." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "mile", "tekst": "Samo ti. Ni ovce se ne žure, a njih je dvanaest." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "mile", "tekst": "Tor čeka, ovce čekaju, a Manda ne čeka nego trubi. Jesi za?" }
+      ],
+      "obavijest": "Tor je spreman za ovce.\nJavi se Mili kad želiš krenuti."
+    }
+  }
+}

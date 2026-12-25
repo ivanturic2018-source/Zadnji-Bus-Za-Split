@@ -1,0 +1,24 @@
+{
+  "naslov": "Ljestvica",
+  "stupci": { "nadimak": "Putnik", "stigao": "Stigao", "kulen": "Kulen", "bodovi": "Bodovi" },
+  "ucitava": "Ploča se okreće...",
+  "prazna": "Još nitko nije stigao. Budi prvi!",
+  "nedostupno": "Ljestvica trenutno nije dostupna",
+  "nedostupnoOpis": "Igra radi i bez nje. Bus ionako kasni.",
+  "tvoje": "Tvoje mjesto: {mjesto}. ({bodovi} bodova)",
+  "ponovi": "Pokušaj ponovno",
+  "natrag": "Glavni izbornik",
+  "nadimak": { "od": 2, "do": 15 },
+  "upis": {
+    "naslov": "Upiši se na ljestvicu",
+    "bodova": "Bodova: {bodovi}",
+    "polje": "Upiši nadimak",
+    "posalji": "Pošalji",
+    "preskoci": "Preskoči",
+    "uputa": "Od 2 do 15 znakova. Ne upisuj puno ime.",
+    "salje": "Šaljem...",
+    "duljina": "Nadimak mora imati od 2 do 15 znakova.",
+    "znakovi": "Samo slova, brojke, razmak, crtica i podvlaka.",
+    "nedostupno": "Ljestvica trenutno nije dostupna. Možeš pokušati ponovno ili preskočiti."
+  }
+}

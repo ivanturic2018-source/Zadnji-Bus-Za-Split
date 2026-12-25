@@ -1,0 +1,140 @@
+{
+  "uvod": [
+    { "tko": "marijan", "tekst": "Eto nas, sinko. Osijek. Jesam reko da letimo?" },
+    { "tko": "mate", "tekst": "Jesi, djede. Hvala ti. A kako ću dalje?" },
+    { "tko": "marijan", "tekst": "Pitaj Darija, unuka od bake Marice. On ima auto. Al prvo moraš proć baku." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo je već na krovu Darijeva auta. Nitko ne zna kako.)" }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "U Osijeku. Jesam. Čitav je, mama." },
+      { "tko": "mama", "tekst": "U Osijeku? Pa to je u krivom smjeru!" },
+      { "tko": "mate", "tekst": "Znam, mama. Traktor je išao tamo." },
+      { "tko": "mama", "tekst": "Neću ni pitat. Obuci nešto, večer je." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "U Osijeku. Jesam. Kulen je dobro, pozdravlja te." },
+      { "tko": "mama", "tekst": "Mate. Koliko ga ima?" },
+      { "tko": "mate", "tekst": "Ima ga... za svakoga pomalo." },
+      { "tko": "mama", "tekst": "Zapisujem ja ovo, da znaš." }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi kiflu na kiosku",
+      "prizor": "Kifla od jutros.\nIli od jučer ujutro.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Raznesi pića po Zvonkovoj terasi",
+      "prizor": "Četiri stola, jedanaest kava.\nSvi su naručili \"isto kao i uvijek\".",
+      "poslije": [
+        { "tko": "zvonko", "tekst": "Ništa nisi prolio! Evo deset eura. Moj zadnji konobar je uspio prolit i kiflu." },
+        { "tko": "mate", "tekst": "A tko ti je bio zadnji konobar?" },
+        { "tko": "zvonko", "tekst": "Ja." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto se sjaji kraj zida",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-osijek",
+          "naslov": "Suvenir: mali bakreni kotlić",
+          "tekst": "U njega stane točno jedna žlica čobanca. Baka Marica bi rekla: za probu."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Sjedaš za stol? Poslije se odmah kreće.",
+    "kreni": "Sjedni za stol",
+    "scena": [
+      { "tko": "mate", "tekst": "Samo malo, bako. Stvarno žurim." },
+      { "tko": "marica", "tekst": "Naravno, sine. Samo tri tanjura." }
+    ]
+  },
+  "likovi": {
+    "zvonko": {
+      "uputa": "Razgovaraj sa Zvonkom",
+      "prvi": [
+        { "tko": "zvonko", "tekst": "Dobra večer! Stol za jednog i pijetla?" },
+        { "tko": "mate", "tekst": "Hvala, samo prolazim. Moram do Splita." },
+        { "tko": "zvonko", "tekst": "Svi prolaze, a nitko ne ostavi napojnicu." },
+        { "tko": "zvonko", "tekst": "Čekaj. Je li to kulen? Domaći? Znaš ti šta bi ja dao za jednu krišku?" },
+        { "tko": "mate", "tekst": "Što?" },
+        { "tko": "zvonko", "tekst": "Ništa, nemam ni za kiflu. Al dat ću ti savjet: kod bake Marice nikad ne reci da si sit." }
+      ],
+      "poslije": [
+        { "tko": "zvonko", "tekst": "Zapamti: nikad ne reci da si sit. Ja sam jednom rekao, pustila me u utorak." }
+      ]
+    },
+    "dario": {
+      "uputa": "Razgovaraj s Dariom",
+      "prvi": [
+        { "tko": "mate", "tekst": "Ti si Dario? Čuo sam da voziš prema Brodu." },
+        { "tko": "dario", "tekst": "Vozim! Imam auto, imam vremena i imam ideju za aplikaciju. O njoj ćemo putem." },
+        { "tko": "mate", "tekst": "Super. Idemo?" },
+        { "tko": "dario", "tekst": "Ne može. Baka nikoga gladnog ne pušta iz kuće. Poštar je jednom ostao do Uskrsa." },
+        { "tko": "dario", "tekst": "Nego, šta to miriše? Ako je kulen, sakrij ga od mene. Ja sam slab čovjek." }
+      ],
+      "poslije": [
+        { "tko": "dario", "tekst": "Auto pali iz trećeg puta. Baka popušta iz četvrtog." }
+      ]
+    },
+    "marica": {
+      "uputa": "Razgovaraj s bakom Maricom",
+      "prvi": [
+        { "tko": "marica", "tekst": "Isuse, dijete, kako si mršav! Tko tebe hrani?" },
+        { "tko": "mate", "tekst": "Dobra večer, bako. Može li me Dario odvesti do Broda?" },
+        { "tko": "marica", "tekst": "Može, kako ne bi moglo. Čim jedeš." },
+        { "tko": "mate", "tekst": "Jeo sam, bako." },
+        { "tko": "marica", "tekst": "Kad?" },
+        { "tko": "mate", "tekst": "Danas." },
+        { "tko": "marica", "tekst": "Znači, davno. Čobanac je skoro gotov, samo mu nešto fali. A tebi iz ruksaka nešto lijepo miriše." }
+      ],
+      "podsjetnik": [
+        { "tko": "marica", "tekst": "Jesi ogladnio dok si hodao? Znala sam." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Kulen ide u čobanac",
+          "prizor": "Baka je uzela \"samo malo\" kulena.\nBakino malo nije ničije malo.",
+          "poslije": [
+            { "tko": "marica", "tekst": "E, to je falilo! Sad je ovo čobanac, a dosad je bila juha." },
+            { "tko": "marica", "tekst": "Reci kad si spreman, stol je postavljen." }
+          ]
+        },
+        "B": {
+          "natpis": "Operi suđe, nacijepaj drva",
+          "prizor": "Suđe od nedjelje i drva za zimu.\nOd koje zime, nitko nije rekao.",
+          "poslije": [
+            { "tko": "marica", "tekst": "Vrijedan si ti. Vidiš kako se od posla ogladni?" },
+            { "tko": "mate", "tekst": "Bako, to vam je bio plan?" },
+            { "tko": "marica", "tekst": "Četrdeset godina isti plan. Reci kad si spreman, stol je postavljen." }
+          ]
+        },
+        "C": {
+          "natpis": "Plati Dariju gorivo",
+          "prizor": "Dario je nagovarao baku.\nBaka je nagovorila Darija da i on jede.",
+          "poslije": [
+            { "tko": "dario", "tekst": "Uspio sam! Pušta nas čim pojedeš." },
+            { "tko": "mate", "tekst": "To je rekla i prije." },
+            { "tko": "marica", "tekst": "Al sad sam rekla veselije. Reci kad si spreman, stol je postavljen." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "marica", "tekst": "Razmisli, sine. Al ne na prazan želudac." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "marica", "tekst": "Jesi oprao ruke? Sjedi, sjedi, ohladit će se." }
+      ],
+      "obavijest": "Baka Marica je postavila stol.\nJavi joj se kad si spreman jesti."
+    }
+  }
+}

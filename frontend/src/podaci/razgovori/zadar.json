@@ -1,0 +1,135 @@
+{
+  "uvod": [
+    { "tko": "manda", "tekst": "Eto ti mora. Meni je previše vodoravno, ja se vraćam." },
+    { "tko": "mate", "tekst": "Teta Manda, hvala! More! Miriše na doma!" },
+    { "tko": "manda", "tekst": "Miriše na ribu. Ajde, i ne daj nikome taj kulen. Osim meni. Šalim se. Malo." },
+    { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo prvi put vidi more. Nije impresioniran. Traži glavnog.)" }
+  ],
+  "mama": {
+    "citav": [
+      { "tko": "mate", "tekst": "U Zadru, mama! Vidim more! Čitav je!" },
+      { "tko": "mama", "tekst": "Koje more? Zadarsko? To nije isto more." },
+      { "tko": "mate", "tekst": "Mama, to je jedno te isto more." },
+      { "tko": "mama", "tekst": "Naše je slanije. Požuri." }
+    ],
+    "nacet": [
+      { "tko": "mate", "tekst": "U Zadru, mama! Vidim more!" },
+      { "tko": "mama", "tekst": "Pitala sam za kulen." },
+      { "tko": "mate", "tekst": "I on vidi more. Onaj dio koji je došao." },
+      { "tko": "mama", "tekst": "Sjela sam, Mate. Da znaš da sam sjela." }
+    ]
+  },
+  "tocke": {
+    "hrana": {
+      "uputa": "Kupi sladoled",
+      "prizor": "Tri kugle, tri minute, jedna košulja.\nKošulja je sad od pistacije.",
+      "poslije": []
+    },
+    "posao": {
+      "uputa": "Složi gajbe teti Zorki",
+      "prizor": "Rajčice lijevo, smokve desno.\nJedna smokva se izgubila u Mati.",
+      "poslije": [
+        { "tko": "zorka", "tekst": "Bravo, mali! Evo deset eura. Smokvu sam vidila, al ti je praštam." }
+      ]
+    },
+    "suvenir": {
+      "uputa": "Nešto svjetluca ispod palme",
+      "poslije": [
+        {
+          "tko": null,
+          "slika": "suvenir-zadar",
+          "naslov": "Suvenir: sok od višnje maraske",
+          "tekst": "Mala bočica, velika boja. Jedna kap na bijeloj košulji i svadba te pamti zauvijek."
+        }
+      ]
+    }
+  },
+  "polazak": {
+    "zaglavlje": "Na orgulje? Nakon melodije kamper odmah kreće.",
+    "kreni": "Kreni na stepenice",
+    "scena": [
+      { "tko": "helga", "tekst": "Slušaj dobro. More svira, a ti samo ponovi. Trideset godina dolazimo zbog toga." },
+      { "tko": "mate", "tekst": "A ako pogriješim?" },
+      { "tko": "klaus", "tekst": "Onda ćemo se praviti da je moderno." }
+    ]
+  },
+  "likovi": {
+    "zorka": {
+      "uputa": "Razgovaraj s tetom Zorkom",
+      "prvi": [
+        { "tko": "zorka", "tekst": "Smokve, grožđe, pome! Mali, šta si tako blid, jesi ti s kontinenta?" },
+        { "tko": "mate", "tekst": "Ja sam iz Splita!" },
+        { "tko": "zorka", "tekst": "A, onda ti je to od brige. Uzmi smokvu, pogledaj je, vrati je." },
+        { "tko": "zorka", "tekst": "Čekaj, šta je to? Kulen? Dala bi ti cili štand za to. Dobro, pola. Dobro, jednu blitvu." }
+      ],
+      "poslije": [
+        { "tko": "zorka", "tekst": "Nudim i dvi blitve. To je zadnja cijena." }
+      ]
+    },
+    "roko": {
+      "uputa": "Razgovaraj sa sviračem Rokom",
+      "prvi": [
+        { "tko": "roko", "tekst": "Pozdrav, druže. Želja ili sugestija?" },
+        { "tko": "mate", "tekst": "Što sviraš?" },
+        { "tko": "roko", "tekst": "Istu pjesmu od osmog mjeseca. Nitko nije primijetio, svi stanu na dvadeset sekundi." },
+        { "tko": "roko", "tekst": "Osim Klausa i Helge. Oni stoje dok ne čuju orgulje do kraja. More im je konkurencija, meni također." },
+        { "tko": "roko", "tekst": "Miriše li to kulen? Stavi komad u kofer, pa ću odsvirati nešto s mesom." }
+      ],
+      "poslije": [
+        { "tko": "roko", "tekst": "Ova iduća je nova. Šalim se. Ali ima drugačiji početak." }
+      ]
+    },
+    "klaus": {
+      "uputa": "Razgovaraj s Klausom i Helgom",
+      "prvi": [
+        { "tko": "klaus", "tekst": "Ajme, mali, pa di ćeš po ovoj zvizdi?" },
+        { "tko": null, "slika": "portret-mate", "naslov": "Mate", "tekst": "(Mate gleda ravno u kameru.)" },
+        { "tko": "mate", "tekst": "Vi... niste odavde?" },
+        { "tko": "helga", "tekst": "Mi smo iz Stuttgarta, dušo. Al dolazimo trideset lita. Već nam je i bura rod." },
+        { "tko": "mate", "tekst": "Idete li prema Šibeniku? Žurim na svadbu." },
+        { "tko": "klaus", "tekst": "Oćemo mi, kako nećemo. Čim Helga čuje svoju melodiju s orgulja. Bez nje ne iđemo nigdi." },
+        { "tko": "helga", "tekst": "A more danas falša. Klaus, osjetiš ti ovo? Je li to kulen, majko mila?" }
+      ],
+      "podsjetnik": [
+        { "tko": "helga", "tekst": "Evo malog opet! Jesi pio vode? Pij vode." }
+      ],
+      "izbor": {
+        "zaglavlje": "U svakom slučaju prođe {osnovno}. Uz to:",
+        "A": {
+          "natpis": "Ponudi im kulen",
+          "prizor": "Klaus je zaplakao na prvoj kriški.\nHelga je drugu zamotala za Stuttgart.",
+          "poslije": [
+            { "tko": "klaus", "tekst": "Ovo je lipše od svake melodije. Helga, zapiši datum!" },
+            { "tko": "helga", "tekst": "Al čut ćemo je svejedno, kad smo već tu. Reci kad si spreman, sinko." }
+          ]
+        },
+        "B": {
+          "natpis": "Pomozi Zorki s robom",
+          "prizor": "Deset gajbi od broda do pazara.\nZorka je usput ispričala jedanaest života.",
+          "poslije": [
+            { "tko": "zorka", "tekst": "Helga! Mali je zlatan! Vozi ga, ili ti više ne dam onu dobru blitvu!" },
+            { "tko": "helga", "tekst": "Ajme, samo ne blitvu! Reci kad si spreman, pa na orgulje i put pod noge." }
+          ]
+        },
+        "C": {
+          "natpis": "Plati Roku da svira s tobom",
+          "prizor": "Roko je naštimao gitaru prema moru.\nMore se pravilo da ga ne poznaje.",
+          "poslije": [
+            { "tko": "roko", "tekst": "Ja dajem ritam, ti ponavljaš more. Ako netko pita, to je projekt." },
+            { "tko": "klaus", "tekst": "Uživo! Ko devedeset i osme! Reci kad si spreman." }
+          ]
+        },
+        "odustani": {
+          "natpis": "Još ću razmisliti",
+          "poslije": [
+            { "tko": "klaus", "tekst": "Fjaka, a? Neka, neka. To se ne smi prikidat." }
+          ]
+        }
+      },
+      "rijeseno": [
+        { "tko": "helga", "tekst": "More se smirilo. Jesi spreman za našu melodiju?" }
+      ],
+      "obavijest": "Klaus i Helga čekaju svoju melodiju.\nJavi im se kad si spreman za orgulje."
+    }
+  }
+}

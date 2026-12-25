@@ -1,0 +1,309 @@
+{
+  "zavrseci": [
+    {
+      "id": "legenda",
+      "naziv": "Legenda",
+      "trag": "Tajni završetak. Mama zna kako se do njega dolazi, ali čeka da joj se javiš.",
+      "uvjet": { "naVrijeme": true, "kulen": 80, "suvenira": 9, "mamaPoziva": 8 },
+      "pozornica": {
+        "svjetlo": "zlatno",
+        "slojevi": ["nebo-zlatno", "more-daleko", "split-sredina", "split-tlo"],
+        "predmeti": [
+          { "slika": "palma", "x": 6, "y": 149 },
+          { "slika": "palma", "x": 262, "y": 149 },
+          { "slika": "spomenik", "x": 136, "y": 156 }
+        ],
+        "mate": { "x": 126, "y": 158 },
+        "jozo": { "x": 198, "y": 158, "lijevo": true },
+        "glumci": [
+          { "lik": "ana", "x": 100, "y": 158 },
+          { "lik": "duje", "x": 82, "y": 158 },
+          { "lik": "mama", "x": 220, "y": 158 },
+          { "lik": "toni", "kao": "toni-sako", "x": 240, "y": 158 }
+        ],
+        "svi": true
+      },
+      "dijelovi": [
+        {
+          "redci": [
+            { "tko": null, "tekst": "Kulen je prošao cijelu Hrvatsku i stigao gotovo čitav. Split je odlučio da to ne smije ostati samo priča." },
+            { "tko": "ana", "tekst": "Mate... to je spomenik. Kulenu." },
+            { "tko": "mate", "tekst": "Meni su rekli da će biti mala ploča." }
+          ]
+        },
+        {
+          "slavlje": true,
+          "redci": [
+            { "tko": null, "tekst": "Na svadbu su došli svi s puta. Baka Marica je donijela lonac, za svaki slučaj i još tri slučaja." },
+            { "tko": "marijan", "tekst": "Ja sam doša traktorom. Letio sam!" },
+            { "tko": "sime", "slika": "portret-sime-kapa", "tekst": "Ja ću ga čuvat od galebova. Iman iskustva." },
+            { "tko": "mama", "tekst": "I javio se svaki put. SVAKI! To neka uklešu, i to velikim slovima." },
+            { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo dugo gleda spomenik. Prvi put nema nijednu primjedbu.)" }
+          ]
+        }
+      ],
+      "kartica": "Kulen na postolju, svi za stolom, mama zadovoljna.\nTo se dosad nije dogodilo."
+    },
+    {
+      "id": "junak",
+      "naziv": "Junak svadbe",
+      "trag": "Stigni na vrijeme i donesi većinu kulena.",
+      "uvjet": { "naVrijeme": true, "kulen": 60 },
+      "pozornica": {
+        "slojevi": ["crkva-unutra"],
+        "predmeti": [],
+        "ispred": [
+          { "slika": "gosti", "x": 0, "y": 180 }
+        ],
+        "mate": { "x": 146, "y": 164 },
+        "jozo": { "x": 124, "y": 166 },
+        "glumci": [
+          { "lik": "ana", "x": 182, "y": 154, "lijevo": true },
+          { "lik": "duje", "x": 200, "y": 154, "lijevo": true },
+          { "lik": "toni", "kao": "toni-sako", "x": 220, "y": 156, "lijevo": true },
+          { "lik": "mama", "x": 104, "y": 154 }
+        ]
+      },
+      "dijelovi": [
+        {
+          "redci": [
+            { "tko": null, "tekst": "Vrata crkve se otvore. Prvo uđe miris, a tek onda Mate." },
+            { "tko": "ana", "tekst": "Donio si ga! Stvarno si ga donio!" },
+            { "tko": "duje", "tekst": "Ljubavi, jel to dar ili još jedan gost?" }
+          ]
+        },
+        {
+          "slavlje": true,
+          "redci": [
+            { "tko": null, "tekst": "Cijela crkva ustane i plješće. Kulenu. Mate se svejedno nakloni." },
+            { "tko": "toni", "slika": "portret-toni-sako", "tekst": "A prstenju niko ne plješće? Čuva san ga u kupaćima!" },
+            { "tko": "mama", "tekst": "To je moj sin. Onaj desno od kulena." }
+          ]
+        }
+      ],
+      "kartica": "Pljesak je trajao tri minute.\nMatina su bila barem četiri pljeska."
+    },
+    {
+      "id": "brat",
+      "naziv": "Dobar brat",
+      "trag": "Stigni na vrijeme. Dio kulena smije ostati putem.",
+      "uvjet": { "naVrijeme": true, "kulen": 20 },
+      "pozornica": {
+        "slojevi": ["crkva-unutra"],
+        "predmeti": [],
+        "ispred": [
+          { "slika": "gosti", "x": 0, "y": 180 }
+        ],
+        "mate": { "x": 154, "y": 160 },
+        "jozo": { "x": 132, "y": 164 },
+        "glumci": [
+          { "lik": "ana", "x": 167, "y": 159, "lijevo": true },
+          { "lik": "duje", "x": 196, "y": 154, "lijevo": true },
+          { "lik": "toni", "kao": "toni-sako", "x": 216, "y": 156, "lijevo": true },
+          { "lik": "mama", "x": 108, "y": 154 }
+        ]
+      },
+      "dijelovi": [
+        {
+          "slavlje": true,
+          "redci": [
+            { "tko": "ana", "tekst": "Stigao si!" },
+            { "tko": null, "tekst": "Ana ga zagrli tako jako da joj je popustila frizura od tri sata." },
+            { "tko": "mate", "tekst": "Kulen je malo... putovao." },
+            { "tko": "ana", "tekst": "Nije me briga koliko ga je ostalo. Ti si tu." }
+          ]
+        },
+        {
+          "redci": [
+            { "tko": "mama", "tekst": "A di je ostatak?" },
+            { "tko": "mate", "tekst": "Između Vukovara i Splita. Pravedno raspoređen." },
+            { "tko": "mama", "tekst": "Pravedno, kaže." }
+          ]
+        }
+      ],
+      "kartica": "Ana je dobila brata na vrijeme.\nHrvatska je dobila ostatak kulena."
+    },
+    {
+      "id": "spaga",
+      "naziv": "Čuvar špage",
+      "trag": "Stigni na vrijeme, ali prije toga nahrani pola Hrvatske.",
+      "uvjet": { "naVrijeme": true, "kulen": 0 },
+      "pozornica": {
+        "slojevi": ["crkva-unutra"],
+        "predmeti": [],
+        "ispred": [
+          { "slika": "jastuk-spaga", "x": 149, "y": 159 },
+          { "slika": "gosti", "x": 0, "y": 180 }
+        ],
+        "mate": { "x": 146, "y": 164 },
+        "jozo": { "x": 124, "y": 166 },
+        "glumci": [
+          { "lik": "ana", "x": 196, "y": 156, "lijevo": true },
+          { "lik": "duje", "x": 214, "y": 154, "lijevo": true },
+          { "lik": "toni", "kao": "toni-sako", "x": 234, "y": 156, "lijevo": true },
+          { "lik": "mama", "x": 104, "y": 154 }
+        ]
+      },
+      "dijelovi": [
+        {
+          "redci": [
+            { "tko": null, "tekst": "Mate svečano korača prema oltaru. Na jastučiću nosi špagu." },
+            { "tko": "mate", "tekst": "Ana. Ovo je kulen. Bio." },
+            { "tko": "ana", "tekst": "Mate... ovo je špaga." },
+            { "tko": "mate", "tekst": "Domaća." },
+            { "tko": "duje", "tekst": "Lijepo je vezana, to joj se mora priznati." },
+            { "tko": "mama", "tekst": "Cijelu si Hrvatsku nahranio, a rođenoj sestri špaga!" },
+            { "tko": null, "tekst": "Mama to nikad neće zaboraviti. Špaga danas visi uokvirena u dnevnom boravku." }
+          ]
+        }
+      ],
+      "kartica": "Stigao si na vrijeme i sa špagom.\nNitko ne može reći da si došao praznih ruku."
+    },
+    {
+      "id": "gulas",
+      "naziv": "Ponoćni gulaš",
+      "trag": "Zakasni na svadbu, ali s kulenom u ruksaku.",
+      "uvjet": { "naVrijeme": false, "kulen": 20 },
+      "pozornica": {
+        "slojevi": ["sala"],
+        "predmeti": [],
+        "ispred": [
+          { "slika": "stol-sala", "x": 28, "y": 180 }
+        ],
+        "mate": { "x": 120, "y": 156 },
+        "jozo": { "x": 302, "y": 166, "lijevo": true },
+        "glumci": [
+          { "lik": "ana", "x": 62, "y": 158 },
+          { "lik": "duje", "x": 88, "y": 158 },
+          { "lik": "mama", "x": 194, "y": 158, "lijevo": true },
+          { "lik": "toni", "kao": "toni-sako", "x": 214, "y": 158, "lijevo": true },
+          { "lik": "pave", "x": 242, "y": 158, "lijevo": true },
+          { "lik": "luka", "x": 260, "y": 158, "lijevo": true },
+          { "lik": "frane", "x": 278, "y": 158, "lijevo": true }
+        ]
+      },
+      "dijelovi": [
+        {
+          "redci": [
+            { "tko": null, "tekst": "Crkva je već bila zaključana. Ali iz sale se čula glazba, a iz kuhinje zabrinuta tišina." },
+            { "tko": "toni", "slika": "portret-toni-sako", "tekst": "Kuhar zaspa, dvista gladnih, a ti imaš kulen. Vidiš šta ti govorin?" },
+            { "tko": null, "tekst": "Mate je uzeo najveći lonac. Oko ponoći je cijela sala ušutjela nad tanjurima." }
+          ]
+        },
+        {
+          "slavlje": true,
+          "redci": [
+            { "tko": "ana", "tekst": "Propustio si crkvu." },
+            { "tko": "ana", "tekst": "Ali ovo je najbolji gulaš u mom životu. Oprošteno ti je. Skoro." },
+            { "tko": "frane", "tekst": "Ja bi još jedan. Za svaki slučaj." },
+            { "tko": "mama", "tekst": "Svi jedu, a jesi ti jeo?" }
+          ]
+        }
+      ],
+      "kartica": "Propustio si crkvu, ali si spasio večeru.\nU obitelji se to piše u plus."
+    },
+    {
+      "id": "sudje",
+      "naziv": "Pranje suđa",
+      "trag": "Zakasni i stigni praznih ruku. Ruke će trebati.",
+      "uvjet": { "naVrijeme": false, "kulen": 0 },
+      "pozornica": {
+        "slojevi": ["sudopernica"],
+        "predmeti": [],
+        "ispred": [
+          { "slika": "pult-sudje", "x": 30, "y": 180 }
+        ],
+        "mate": { "x": 146, "y": 144 },
+        "jozo": { "x": 192, "y": 142, "lijevo": true },
+        "glumci": [
+          { "lik": "toni", "kao": "toni-sako", "x": 304, "y": 160, "lijevo": true },
+          { "lik": "ana", "x": 12, "y": 160 },
+          { "lik": "mama", "x": 96, "y": 144 }
+        ]
+      },
+      "dijelovi": [
+        {
+          "redci": [
+            { "tko": null, "tekst": "Zakasnio je, a kulena nema. Svadba u takvim slučajevima točno zna što joj treba: ruke." },
+            { "tko": "mate", "tekst": "Koliko još ima?" },
+            { "tko": "toni", "slika": "portret-toni-sako", "tekst": "Dvista gostiju, po tri tanjura. Ja bi ti pomoga, al ja san kum." },
+            { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo mu dodaje tanjur. Pa još jedan. U oči ga ne gleda.)" },
+            { "tko": "ana", "tekst": "Važno je da si stigao. Ovaj si loše isprao." },
+            { "tko": "mama", "tekst": "Rukavice! I kad završiš, ostalo ti je jela. Jesi jeo?" },
+            { "tko": null, "zvuk": "pijetao", "tekst": "Zadnji tanjur bio je čist u zoru. Jozo je kukuriknuo i dodao mu lonac." }
+          ]
+        }
+      ],
+      "kartica": "Šesto tanjura do jutra.\nJozo ih je sve pregledao i dva vratio."
+    }
+  ],
+  "mama": {
+    "propustenihOd": 3,
+    "redak": { "tko": "mama", "tekst": "I još nešto. Zvala sam osam puta, a ti si propustio {broj}. Sve sam zapisala. S datumima." }
+  },
+  "kartica": { "naslov": "Završetak: {naziv}", "gumb": "Dalje" },
+  "obrat": {
+    "pozornica": {
+      "svjetlo": "noc",
+      "slojevi": ["nebo-noc", "more-daleko", "split-sredina", "split-tlo"],
+      "predmeti": [
+        { "slika": "palma", "x": 270, "y": 149 }
+      ],
+      "mate": { "x": 206, "y": 157, "lijevo": true },
+      "jozo": { "x": 228, "y": 158, "lijevo": true },
+      "glumci": [
+        { "lik": "duje", "x": 250, "y": 157, "lijevo": true },
+        { "lik": "ana", "x": 270, "y": 157, "lijevo": true }
+      ]
+    },
+    "natpis": "Kasnije, kad je svadba već bila pri kraju...",
+    "prijeBusa": [
+      { "tko": "mate", "tekst": "Čuješ ti to? Ja taj motor poznajem." }
+    ],
+    "poslijeBusa": [
+      { "tko": "stipe", "tekst": "Di si, mali! Cijelim putem ti mašem, a ti nikad da uđeš!" },
+      { "tko": "mate", "tekst": "Vi ste MAHALI? Ja sam trčao za vama!" },
+      { "tko": "stipe", "tekst": "Mislio sam da vježbaš." },
+      { "tko": "duje", "tekst": "Ujače Stipe! Pa gdje si, svadba je gotova!" },
+      { "tko": "mate", "tekst": "UJAČE?!" },
+      { "tko": "stipe", "tekst": "Vozni red je vozni red, nećače. Čekaj, imam nešto u prtljažniku. Od neke tete Kate." }
+    ],
+    "paket": [
+      { "tko": null, "slika": "paket", "naslov": "Paket od tete Kate", "tekst": "Unutra je još jedan kulen. Čitav. Na ceduljici piše: za svaki slučaj." },
+      { "tko": "mate", "tekst": "Znači... mogao je doći busom. Sam." },
+      { "tko": "stipe", "tekst": "I sjedio bi do prozora. Dobar putnik, ne govori puno." },
+      { "tko": null, "slika": "portret-jozo", "naslov": "Jozo", "tekst": "(Jozo gleda kulen. Pa Matu. Pa opet kulen. To je bio dug put.)" }
+    ]
+  },
+  "spica": {
+    "karta": {
+      "nije": "nije",
+      "suvenir": "Suvenir: {ima}",
+      "nasao": "pronađen",
+      "nijeNasao": "ostao je tamo",
+      "mama": "Mama: {javio}",
+      "javio": "javio se",
+      "nijeJavio": "propušten poziv",
+      "uzivo": "uživo"
+    },
+    "popis": [
+      { "naslov": "Zadnji bus za Split", "redci": ["Završetak: {zavrsetak}"] },
+      {
+        "naslov": "Matin put",
+        "redci": ["Stigao: {stigao}", "Kulena ostalo: {kulen} %", "Suvenira: {suveniri} od 9", "Javio se mami: {mama} od 8", "Mini igara odlično: {odlicno} od 9", "Bodova: {bodovi} od {najvise}"]
+      },
+      {
+        "naslov": "Vozili su",
+        "redci": ["Djed Marijan, koji leti", "Dario, koji priča", "Kamiondžija Đuro i Branka", "Štef i folklorno društvo", "Pčelar Joso i 40 000 putnica", "Teta Manda, jednom rukom", "Klaus i Helga, domaći", "Barba Šime, bez hridi Jure"]
+      },
+      { "naslov": "Vozio je, ali ne nas", "redci": ["Stipe"] },
+      { "naslov": "Bez ijedne rečenice", "redci": ["Pijetao Jozo"] },
+      { "naslov": "Tehnička podrška", "redci": ["Mama Nediljka"] },
+      { "naslov": "Prstenje čuvao", "redci": ["Toni, u kupaćima"] },
+      { "naslov": "Tri dide kažu", "redci": ["Dobro je.", "Moglo je i kraće.", "Ja bi osta doma."] },
+      { "naslov": "Kulen", "redci": ["Teta Kata", "Drugi kulen: teta Kata"] },
+      { "naslov": "Hvala na igranju!", "redci": ["Idući bus je u ponedjeljak."] }
+    ],
+    "kraj": { "naslov": "Kraj", "tekst": "Hvala što si vozio kulen.", "upis": "Upiši se na ljestvicu", "gumb": "Glavni izbornik" }
+  }
+}
