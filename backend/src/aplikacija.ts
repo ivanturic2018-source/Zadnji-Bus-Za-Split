@@ -4,6 +4,7 @@ import pravila from './pravila.json' with { type: 'json' };
 import { dopustiSamo } from './provjere/cors.ts';
 import { ogranici } from './provjere/ogranicenje.ts';
 import { PORUKE } from './poruke.ts';
+import { ruteKomentara } from './rute/komentari.ts';
 import { ruteRezultata } from './rute/rezultati.ts';
 import { rutaZdravlja } from './rute/zdravlje.ts';
 
@@ -33,7 +34,10 @@ export function napraviAplikaciju({ baza, frontend, sada }: Dijelovi): Express {
   aplikacija.disable('x-powered-by');
   aplikacija.use(dopustiSamo(frontend));
   aplikacija.use('/api/zdravlje', rutaZdravlja());
-  aplikacija.use('/api/rezultati', ruteRezultata(baza, ogranici({ ...pravila.slanje, ...(sada && { sada }) })));
+  // Rezultati i komentari dijele isto ograničenje.
+  const ogranicenje = ogranici({ ...pravila.slanje, ...(sada && { sada }) });
+  aplikacija.use('/api/rezultati', ruteRezultata(baza, ogranicenje));
+  aplikacija.use('/api/komentari', ruteKomentara(baza, ogranicenje));
   aplikacija.use((_zahtjev, odgovor) => {
     odgovor.status(404).json({ greska: PORUKE.nemaAdrese });
   });

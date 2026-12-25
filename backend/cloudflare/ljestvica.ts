@@ -1,6 +1,7 @@
-import { ISPRED, POPIS, UNOS, zaPopis, zaUnos, type RedakBaze } from '../src/baza/upiti.ts';
+import { ISPRED, POPIS, UNOS, UNOS_KOMENTARA, zaPopis, zaUnos, type RedakBaze } from '../src/baza/upiti.ts';
 import { izracunajBodove } from '../src/bodovi.ts';
 import { PORUKE } from '../src/poruke.ts';
+import { provjeriKomentar } from '../src/provjere/komentar.ts';
 import { koliko } from '../src/provjere/koliko.ts';
 import { provjeriRezultat } from '../src/provjere/rezultat.ts';
 
@@ -45,12 +46,18 @@ async function procitajJson(zahtjev: Request): Promise<unknown> {
   }
 }
 
-async function spremi(zahtjev: Request, { BAZA, OGRANICENJE }: Okolina): Promise<Response> {
+/** Rezultati i komentari dijele isto ograničenje. */
+async function procitajSlanje(zahtjev: Request, { OGRANICENJE }: Okolina): Promise<unknown> {
   // Ovo zaglavlje postavlja Cloudflare, pa ga igrač ne može lažirati. Adresa se nigdje ne zapisuje.
   const { success } = await OGRANICENJE.limit({ key: zahtjev.headers.get('CF-Connecting-IP') ?? 'nepoznato' });
   if (!success) throw new Odbijeno(429, PORUKE.previse);
 
-  const provjera = provjeriRezultat(await procitajJson(zahtjev));
+  return procitajJson(zahtjev);
+}
+
+async function spremi(zahtjev: Request, okolina: Okolina): Promise<Response> {
+  const { BAZA } = okolina;
+  const provjera = provjeriRezultat(await procitajSlanje(zahtjev, okolina));
   if ('greska' in provjera) throw new Odbijeno(400, provjera.greska);
   const { rezultat } = provjera;
   const bodovi = izracunajBodove(rezultat);
@@ -59,10 +66,20 @@ async function spremi(zahtjev: Request, { BAZA, OGRANICENJE }: Okolina): Promise
   return Response.json({ bodovi, mjesto: ispred!.broj + 1 }, { status: 201 });
 }
 
+/** Komentari se samo primaju; čitaju se iz baze, da ih ne vidi svatko. */
+async function spremiKomentar(zahtjev: Request, okolina: Okolina): Promise<Response> {
+  const provjera = provjeriKomentar(await procitajSlanje(zahtjev, okolina));
+  if ('greska' in provjera) throw new Odbijeno(400, provjera.greska);
+  const { nadimak, komentar } = provjera.unos;
+  await okolina.BAZA.prepare(UNOS_KOMENTARA).bind(nadimak, komentar).first();
+  return Response.json({ ok: true }, { status: 201 });
+}
+
 async function odgovori(zahtjev: Request, okolina: Okolina): Promise<Response> {
   const { pathname, searchParams } = new URL(zahtjev.url);
   if (pathname === '/api/zdravlje' && zahtjev.method === 'GET') return Response.json({ ok: true });
   if (pathname === '/api/rezultati' && zahtjev.method === 'POST') return spremi(zahtjev, okolina);
+  if (pathname === '/api/komentari' && zahtjev.method === 'POST') return spremiKomentar(zahtjev, okolina);
   if (pathname === '/api/rezultati' && zahtjev.method === 'GET') {
     const broj = koliko(searchParams.get('koliko') ?? undefined);
     const { results } = await okolina.BAZA.prepare(POPIS).bind(broj).all<RedakBaze>();

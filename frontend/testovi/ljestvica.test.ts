@@ -48,6 +48,17 @@ describe('veza prema ljestvici', () => {
     expect(JSON.parse(zahtjev!.body as string)).toEqual(rezultatIz(stanje, 'Mate'));
   });
 
+  it('šalje komentar na zasebnu adresu', async () => {
+    const fetch = odgovori(201, { ok: true });
+    expect(await veza.komentiraj('Mate', 'Kulen!')).toMatchObject({ vrsta: 'ok' });
+    const [adresa, zahtjev] = fetch.mock.calls[0]!;
+    expect(adresa).toBe('http://localhost:3001/api/komentari');
+    expect(JSON.parse(zahtjev!.body as string)).toEqual({ nadimak: 'Mate', komentar: 'Kulen!' });
+    odgovori(404, { greska: 'Ta adresa ne postoji.' });
+    expect(await veza.komentiraj('Mate', 'Kulen!')).toEqual({ vrsta: 'nedostupno' });
+    expect(await vezaPremaLjestvici(undefined).komentiraj('Mate', 'Kulen!')).toEqual({ vrsta: 'nedostupno' });
+  });
+
   it('čita cijeli popis, i stare rezultate bez puta, a pokvaren put odbije', async () => {
     const redak = { mjesto: 1, nadimak: 'Mate', minute: 1290, kulen: 78, bodovi: 1100, suveniri: 2, mamaPozivi: 1 };
     const put = rezultatIz(stanje, 'Mate').put;

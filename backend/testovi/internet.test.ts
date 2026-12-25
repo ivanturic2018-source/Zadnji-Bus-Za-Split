@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,8 @@ const postavke = readFileSync(resolve(import.meta.dirname, '../cloudflare/wrangl
 /** Cloudflareova baza je SQLite, pa je u testu zamjenjuje onaj iz Node.js-a. */
 function laznaBaza(): D1 {
   const baza = new DatabaseSync(':memory:');
-  baza.exec(readFileSync(resolve(import.meta.dirname, '../cloudflare/migracije/0001_rezultati.sql'), 'utf8'));
+  const mapa = resolve(import.meta.dirname, '../cloudflare/migracije');
+  for (const ime of readdirSync(mapa).sort()) baza.exec(readFileSync(resolve(mapa, ime), 'utf8'));
   return {
     prepare: (upit) => ({
       bind: (...vrijednosti) => ({
@@ -75,6 +76,21 @@ describe('ljestvica na internetu', () => {
     }
     expect((await zovi('/nema')).status).toBe(404);
     expect(await (await zovi('/rezultati')).json()).toEqual([]);
+  });
+
+  it('primi komentar, ali ga nikome ne pokaže', async () => {
+    const komentar = (tijelo: unknown) =>
+      zovi('/komentari', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tijelo) });
+    const odgovor = await komentar({ nadimak: 'Mate', komentar: "Super'); DROP TABLE komentari; --" });
+    expect(odgovor.status).toBe(201);
+    expect(await odgovor.json()).toEqual({ ok: true });
+    expect((await komentar({ nadimak: 'Mate', komentar: ' ' })).status).toBe(400);
+    const spremljeno = await okolina.BAZA.prepare('SELECT nadimak, komentar FROM komentari').bind().all();
+    expect(spremljeno.results).toEqual([{ nadimak: 'Mate', komentar: "Super'); DROP TABLE komentari; --" }]);
+    expect((await zovi('/komentari')).status).toBe(404);
+    // Zajedno s rezultatima najviše deset u minuti.
+    for (let i = 0; i < 8; i++) await komentar({});
+    expect((await komentar({ nadimak: 'Mate', komentar: 'Još' })).status).toBe(429);
   });
 
   it('broji slanja po adresi igrača, i neispravna', async () => {

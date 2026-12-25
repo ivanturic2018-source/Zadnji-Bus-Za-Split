@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
 import miniigre from '../src/podaci/miniigre.json';
-import { popuni } from '../src/sustavi/tekst';
+import { popuni, prelomi } from '../src/sustavi/tekst';
 
 const kod = import.meta.glob<string>(
   ['../src/{miniigre,scene,sucelje}/*.ts', '../src/sustavi/{vrijeme,pravila,razgovori,bodovi}.ts'],
@@ -46,5 +46,16 @@ describe('tekstovi', () => {
       }
     }
     expect(popuni(igre.ovce.upute, { ...igre.ovce, ...igre.ovce.lakse })).toContain('Imaš 90 sekundi za svih 12.');
+  });
+
+  it('prelama se između riječi, a predugačka riječ bilo gdje', () => {
+    const redci = (tekst: string) => prelomi(tekst, 6, (t) => [...t].length).map(({ tekst, od }) => [od, tekst]);
+    expect(redci('')).toEqual([[0, '']]);
+    expect(redci('kulen')).toEqual([[0, 'kulen']]);
+    expect(redci('Mate i Jozo')).toEqual([[0, 'Mate i '], [7, 'Jozo']]);
+    expect(redci('da kulenijada')).toEqual([[0, 'da '], [3, 'kuleni'], [9, 'jada']]);
+    // Ništa se ne izgubi, ni razmaci na kraju retka.
+    const dugo = 'Kad  Jozo zapjeva,   cijeli Vukovar zna.  ';
+    expect(redci(dugo).map(([, t]) => t).join('')).toBe(dugo);
   });
 });

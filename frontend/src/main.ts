@@ -12,6 +12,7 @@ import { Traktor } from './miniigre/Traktor';
 import { TriTanjura } from './miniigre/TriTanjura';
 import { Izbornik } from './scene/Izbornik';
 import { Karta } from './scene/Karta';
+import { Komentar } from './scene/Komentar';
 import { Ljestvica } from './scene/Ljestvica';
 import { Mjesto } from './scene/Mjesto';
 import { Obrat } from './scene/Obrat';
@@ -90,6 +91,7 @@ const igra = new Phaser.Game({
     Obrat,
     Spica,
     Upis,
+    Komentar,
     Pauza,
     Postavke,
   ],

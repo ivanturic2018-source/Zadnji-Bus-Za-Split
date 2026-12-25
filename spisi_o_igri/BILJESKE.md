@@ -88,7 +88,8 @@ Uz to rade:
 - Rijeka: kišni level s lukom, novim rokom, busom koji ode unatrag i vožnjom u kojoj kiša stane po crti
 - tajni Varaždin 1776: otključavanje na Trgu, zlatni tramvaj, grad, mini igra "Kante", anđeosko pero i posljedice do kraja igre
 - pomoć za tajni level u izborniku, zaključana do prve prijeđene igre
-- 159 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
+- komentar na igru nakon upisa na ljestvicu i mapa `feedback/` u koju se komentari preuzimaju
+- 161 automatski test u `frontend/testovi/` i 96 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -199,6 +200,9 @@ Uz to rade:
 - Za internet je odabran Cloudflare: besplatan je, radi i kad je računalo ugašeno, a baza D1 je također SQLite. Provjere, bodovi i upiti isti su kao u Express backendu (`backend/src/`), a različit je samo ulaz, `backend/cloudflare/ljestvica.ts`.
 - Uz rezultat se šalje i put po mjestima. Dokument ga ne traži, pa nije obavezan, ali se mora slagati s brojem suvenira, poziva i odličnih igara.
 - Na ljestvicu dolazi samo tko dovrši igru i upiše nadimak; nedovršeni putovi se ne bilježe.
+- Komentar može ostaviti samo tko se upisao na ljestvicu: do 200 znakova, uz njegov nadimak. Slanje dijeli ograničenje od 10 u minuti s rezultatima.
+- Komentari se spremaju u istu bazu na internetu, jer stranica ne može pisati u mapu na računalu. Skripta `feedback/preuzmi.mts` ih preuzme u `feedback/komentari.txt`: dvoklikom na `preuzmi-komentare.cmd` i sama pri svakom pokretanju igre na računalu.
+- Komentare vidi samo tko ima pristup Cloudflare računu: server ih prima, ali ih ne pokazuje, a `komentari.txt` se ne šalje u javni repozitorij.
 - Na internetu ljestvici smiju pristupiti dvije adrese: objavljena igra i igra na računalu.
 
 - Koristi se SQLite koji je ugrađen u Node.js, a TypeScript se pokreće izravno, bez prevođenja. Zato treba Node.js 24 ili noviji.

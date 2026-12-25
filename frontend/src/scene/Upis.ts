@@ -1,39 +1,28 @@
-import Phaser from 'phaser';
 import { greskaNadimka, ljestvica, rezultatIz } from '../api/ljestvica';
 import { napisi } from '../grafika/font';
-import { OSNOVNE, SVJETLO } from '../grafika/palete';
+import { OSNOVNE } from '../grafika/palete';
 import { PLOCA_POSTAVKI as PLOCA } from '../grafika/registar';
 import tekstovi from '../podaci/ljestvica.json';
 import { PoljeZaUnos } from '../sucelje/PoljeZaUnos';
 import { Popis } from '../sucelje/Popis';
 import { izracunajBodove } from '../sustavi/bodovi';
-import { pokaziGumbe } from '../sustavi/dodir';
 import { SIRINA } from '../sustavi/ekran';
-import { preuzmi } from '../sustavi/kontrole';
 import { igra } from '../sustavi/stanje';
-import { glazbaMjesta, sviraj } from '../sustavi/zvuk';
+import { sviraj } from '../sustavi/zvuk';
+import { Obrazac } from './Obrazac';
 
 const { upis } = tekstovi;
 
 /** Nakon špice igrač može upisati nadimak i poslati rezultat, ili to preskočiti. */
-export class Upis extends Phaser.Scene {
+export class Upis extends Obrazac {
   private polje!: PoljeZaUnos;
-  private poruka!: Phaser.GameObjects.BitmapText;
-  private salje = false;
 
   constructor() {
     super('Upis');
   }
 
   create(): void {
-    this.salje = false;
-    pokaziGumbe([]);
-    glazbaMjesta('split');
-    this.add.image(0, 0, 'nebo-noc').setOrigin(0);
-    for (const sloj of ['more-daleko', 'split-sredina', 'split-tlo']) {
-      this.add.image(0, 0, sloj).setOrigin(0).setTint(SVJETLO.noc);
-    }
-
+    this.pripremi();
     const x = (SIRINA - PLOCA.sirina) / 2;
     const y = PLOCA.nosac;
     this.add.image(x, 0, 'ploca-postavki').setOrigin(0);
@@ -55,13 +44,9 @@ export class Upis extends Phaser.Scene {
     this.polje = new PoljeZaUnos(this, x + 24, y + 35, PLOCA.sirina - 48, tekstovi.nadimak.do, upis.polje, () =>
       popis.potvrdi(),
     );
-    this.input.keyboard!.on('keydown-ESC', (dogadaj: KeyboardEvent) => {
-      if (!dogadaj.repeat && preuzmi(dogadaj)) this.preskoci();
-    });
   }
 
   private async posalji(): Promise<void> {
-    // Dok jedan upit traje, drugi se ne šalje, da se rezultat ne upiše dvaput.
     if (this.salje) return;
     const nadimak = this.polje.vrijednost;
     const greska = greskaNadimka(nadimak);
@@ -77,18 +62,13 @@ export class Upis extends Phaser.Scene {
     if (!this.scene.isActive()) return;
     if (odgovor.vrsta === 'ok') {
       sviraj('uspjeh');
-      this.scene.start('Ljestvica', { moj: odgovor.podaci });
+      this.scene.start('Komentar', { moj: odgovor.podaci, nadimak });
     } else {
       this.reci(odgovor.vrsta === 'odbijeno' ? odgovor.greska : upis.nedostupno, true);
     }
   }
 
-  private reci(tekst: string, greska = false): void {
-    const hex = greska ? '#ffb3a0' : OSNOVNE.plocaTekst;
-    this.poruka.setText(tekst).setTint(Phaser.Display.Color.HexStringToColor(hex).color);
-  }
-
-  private preskoci(): void {
+  protected preskoci(): void {
     this.scene.start('Izbornik');
   }
 }

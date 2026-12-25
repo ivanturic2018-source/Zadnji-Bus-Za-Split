@@ -5,7 +5,8 @@
 2D pixel art igra na hrvatskom. Mate je u Vukovaru propustio zadnji bus, a sestra mu se udaje sutra u 17:00 u Splitu. Ima 20 €, slab mobitel i domaći kulen koji svi žele probati.
 
 - `frontend/` je cijela igra (Phaser 3, TypeScript, Vite). Radi i sama.
-- `backend/` je samo ljestvica najboljih (Express, TypeScript, SQLite).
+- `backend/` je ljestvica najboljih i primanje komentara (Express, TypeScript, SQLite).
+- `feedback/` su komentari igrača; kako ih preuzeti piše u [PROCITAJ.md](feedback/PROCITAJ.md).
 
 ## Što treba
 
@@ -86,6 +87,8 @@ Za vlastitu kopiju na drugom računu napravi bazu s `npx.cmd wrangler d1 create`
 | Pauza | Esc | gumb za pauzu |
 
 Prije svake nove igre pokrene se kratka uvodna priča. Dalje se ide na E ili dodirom, a preskače se na Esc ili dodirom na "Preskoči". "Secret Level" u glavnom izborniku pomaže pronaći tajni level, a otključa se nakon prve prijeđene igre.
+
+Nakon kraja igre rezultat se može upisati na ljestvicu, a zatim ostaviti komentar na igru. Oboje se može preskočiti.
 
 Igra se sprema sama: pri dolasku u mjesto, nakon svake dovršene radnje u njemu i nakon svake mini igre. "Nastavi" vraća tamo gdje je Mate stao.
 

@@ -17,5 +17,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "testovi", "cloudflare"]
+  "include": ["src", "testovi", "cloudflare", "../feedback"]
 }

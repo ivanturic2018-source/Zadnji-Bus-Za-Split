@@ -68,6 +68,7 @@ const jePut = (x: unknown): boolean =>
       typeof d.mama === 'boolean',
   );
 
+const jePotvrda = (x: unknown): x is { ok: true } => jeObjekt(x) && x.ok === true;
 const jePlasman = (x: unknown): x is Plasman => imaBrojeve(x, 'mjesto', 'bodovi');
 const jeLjestvica = (x: unknown): x is RedakLjestvice[] =>
   Array.isArray(x) &&
@@ -95,18 +96,23 @@ async function upitaj<T>(adresa: string, jeIspravno: (x: unknown) => x is T, zah
 
 /** @param osnova Adresa backenda iz .env; bez nje je ljestvica jednostavno nedostupna. */
 export function vezaPremaLjestvici(osnova: string | undefined) {
-  const adresa = osnova && `${osnova.replace(/\/+$/, '')}/api/rezultati`;
+  const api = osnova && `${osnova.replace(/\/+$/, '')}/api`;
+  const adresa = api && `${api}/rezultati`;
+  const posalji = (sto: object): RequestInit => ({
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(sto),
+  });
   return {
     async najbolji(): Promise<Odgovor<RedakLjestvice[]>> {
       return adresa ? upitaj(`${adresa}?koliko=${KOLIKO}`, jeLjestvica) : { vrsta: 'nedostupno' };
     },
     async posalji(rezultat: Rezultat): Promise<Odgovor<Plasman>> {
       if (!adresa) return { vrsta: 'nedostupno' };
-      return upitaj(adresa, jePlasman, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(rezultat),
-      });
+      return upitaj(adresa, jePlasman, posalji(rezultat));
+    },
+    async komentiraj(nadimak: string, komentar: string): Promise<Odgovor<{ ok: true }>> {
+      return api ? upitaj(`${api}/komentari`, jePotvrda, posalji({ nadimak, komentar })) : { vrsta: 'nedostupno' };
     },
   };
 }

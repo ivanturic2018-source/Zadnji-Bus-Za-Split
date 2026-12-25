@@ -9,6 +9,7 @@
     "odlicnaMiniIgra": 50
   },
   "nadimak": { "od": 2, "do": 15 },
+  "komentar": { "od": 2, "do": 200 },
   "granice": {
     "minute": { "od": 1130, "do": 10000 },
     "kulen": { "od": 0, "do": 100 },

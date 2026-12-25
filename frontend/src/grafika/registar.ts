@@ -44,6 +44,7 @@ export const PLOCA_PAUZE = { sirina: 128, visina: 67, nosac: 52 };
 export const PLOCA_POSTAVKI = { sirina: 216, visina: 118, nosac: 24 };
 export const PLOCA_RAZGOVORA = { sirina: 304, visina: 50, nosac: 3 };
 export const PLOCA_IZBORA = { sirina: 304, visina: 74, nosac: 3 };
+export const PLOCA_KOMENTARA = { sirina: 304, visina: 138, nosac: 3 };
 export const PLOCA_KARTE = { sirina: 128, visina: 64, nosac: 3 };
 export const PLOCA_SPICE = { sirina: 138, visina: 74, nosac: 12 };
 
@@ -328,6 +329,7 @@ const SLIKE: Record<string, Slika> = {
   'ploca-postavki': ploca(PLOCA_POSTAVKI),
   'ploca-razgovora': ploca(PLOCA_RAZGOVORA),
   'ploca-izbora': ploca(PLOCA_IZBORA),
+  'ploca-komentara': ploca(PLOCA_KOMENTARA),
   'ploca-karte': ploca(PLOCA_KARTE),
   'ploca-spice': ploca(PLOCA_SPICE),
 

@@ -4,3 +4,5 @@ dist/
 .wrangler/
 *.log
 *.db
+# Komentari igrača nisu javni, a repozitorij jest.
+feedback/komentari.txt

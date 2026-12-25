@@ -22,6 +22,19 @@
     "iduci": "Idući"
   },
   "nadimak": { "od": 2, "do": 15 },
+  "komentar": {
+    "od": 2,
+    "do": 200,
+    "naslov": "Upisano! Kako ti se svidjela igra?",
+    "polje": "Napiši svoj komentar",
+    "posalji": "Pošalji komentar",
+    "preskoci": "Preskoči",
+    "uputa": "Komentar vidi samo autor igre. Ne upisuj osobne podatke.",
+    "salje": "Šaljem...",
+    "hvala": "Hvala! Komentar je poslan.",
+    "duljina": "Napiši bar dva znaka ili odaberi Preskoči.",
+    "nedostupno": "Slanje trenutno ne radi. Pokušaj ponovno ili preskoči."
+  },
   "upis": {
     "naslov": "Upiši se na ljestvicu",
     "bodova": "Bodova: {bodovi}",

@@ -1,4 +1,5 @@
 import pravila from '../pravila.json' with { type: 'json' };
+import { provjeriNadimak } from './nadimak.ts';
 
 /** Kako je igrač prošao jedno mjesto. */
 export interface Dionica {
@@ -28,9 +29,6 @@ export interface Rezultat {
 export type Provjera = { rezultat: Rezultat } | { greska: string };
 
 type Brojka = keyof typeof pravila.granice;
-
-/** Slova bilo koje abecede, pa prolaze i č, ć, ž, š, đ. */
-const DOPUSTENO = /^[\p{L}0-9 _-]+$/u;
 
 const jeObjekt = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -63,17 +61,9 @@ export function provjeriRezultat(tijelo: unknown): Provjera {
   }
   const podaci = tijelo as Record<string, unknown>;
 
-  if (typeof podaci.nadimak !== 'string') return { greska: 'Nedostaje nadimak.' };
-  // Isto slovo može biti zapisano na dva načina (č ili c + kvačica); sprema se jedan.
-  const nadimak = podaci.nadimak.normalize('NFC').trim();
-  const { od, do: najvise } = pravila.nadimak;
-  const duljina = [...nadimak].length;
-  if (duljina < od || duljina > najvise) {
-    return { greska: `Nadimak mora imati od ${od} do ${najvise} znakova.` };
-  }
-  if (!DOPUSTENO.test(nadimak)) {
-    return { greska: 'Nadimak smije imati samo slova, brojke, razmak, crticu i podvlaku.' };
-  }
+  const ime = provjeriNadimak(podaci.nadimak);
+  if ('greska' in ime) return ime;
+  const { nadimak } = ime;
 
   const brojke = {} as Record<Brojka, number>;
   for (const [ime, granica] of Object.entries(pravila.granice) as [Brojka, { od: number; do: number }][]) {

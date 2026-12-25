@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
@@ -104,6 +104,23 @@ function pokreniLjestvicu() {
   };
 }
 
+/** Uz igru u mapu feedback preuzme i komentare igrača. Bez prijave u Cloudflare samo javi da nije uspjelo. */
+function preuzmiKomentare() {
+  const mapa = resolve(import.meta.dirname, '../feedback');
+  return {
+    name: 'preuzmi-komentare',
+    configureServer({ config }) {
+      // Ponovno pokretanje zbog promjene postavki nije novi početak igranja.
+      if (process.env.VITEST || globalThis.komentariPreuzeti) return;
+      if (!existsSync(resolve(mapa, '../backend/node_modules/wrangler'))) return;
+      globalThis.komentariPreuzeti = true;
+      execFile(process.execPath, [resolve(mapa, 'preuzmi.mts')], (_greska, izlaz, greske) => {
+        config.logger.info(`  ${(izlaz || greske).trim()}`);
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const adresa = loadEnv(mode, import.meta.dirname).VITE_LJESTVICA;
   const posluzitelj = {
@@ -117,7 +134,7 @@ export default defineConfig(({ mode }) => {
   };
   return {
     base: './',
-    plugins: [popisSlika(), pokreniLjestvicu(), otvoriSDiska()],
+    plugins: [popisSlika(), pokreniLjestvicu(), preuzmiKomentare(), otvoriSDiska()],
     server: posluzitelj,
     preview: posluzitelj,
     build: { chunkSizeWarningLimit: 2000, rolldownOptions: { output: { format: 'iife' } } },

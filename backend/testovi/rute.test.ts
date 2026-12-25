@@ -102,6 +102,25 @@ describe('POST /api/rezultati', () => {
   });
 });
 
+describe('POST /api/komentari', () => {
+  const komentiraj = (tijelo: unknown) =>
+    fetch(`${adresa}/komentari`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tijelo) });
+
+  it('spremi ispravan komentar, a popis komentara ne postoji', async () => {
+    const spremi = vi.spyOn(baza, 'komentiraj');
+    expect((await komentiraj({ nadimak: 'Mate', komentar: 'Kulen 10/10!', visak: 1 })).status).toBe(201);
+    expect(spremi).toHaveBeenCalledExactlyOnceWith({ nadimak: 'Mate', komentar: 'Kulen 10/10!' });
+    expect((await komentiraj({ nadimak: '<b>', komentar: 'Kulen' })).status).toBe(400);
+    expect((await fetch(`${adresa}/komentari`)).status).toBe(404);
+  });
+
+  it('dijeli ograničenje s rezultatima', async () => {
+    for (let i = 0; i < 5; i++) await posalji(primjer);
+    for (let i = 0; i < 5; i++) expect((await komentiraj({ nadimak: 'Mate', komentar: 'Opet' })).status).toBe(201);
+    expect((await komentiraj({ nadimak: 'Mate', komentar: 'Opet' })).status).toBe(429);
+  });
+});
+
 describe('GET /api/rezultati', () => {
   it('kod istih bodova prvi je onaj s manje minuta, a zatim raniji unos', async () => {
     // Kulen 58 i 40 minuta ranije vrijedi jednako kao kulen 66 točno na vrijeme.

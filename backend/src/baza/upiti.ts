@@ -11,6 +11,8 @@ export const UNOS = `
   RETURNING id
 `;
 
+export const UNOS_KOMENTARA = 'INSERT INTO komentari (nadimak, komentar) VALUES (?1, ?2) RETURNING id';
+
 /** Kod istih bodova prvi je onaj s manje minuta, a zatim onaj koji je prije stigao. */
 export const ISPRED = `
   SELECT COUNT(*) AS broj FROM rezultati
