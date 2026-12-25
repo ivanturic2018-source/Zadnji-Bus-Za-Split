@@ -130,8 +130,9 @@ function napraviGumbe(igra: Phaser.Game): () => void {
   crtajGumbe((vidljivi) => {
     for (const [vrsta, { gumb }] of crtezi) gumb.hidden = !vidljivi.includes(vrsta);
     // Kad se hoda po cijelom polju, ispod gumba se mora vidjeti Mate.
-    // Palac lijeve ruke bira, a desne potvrđuje.
-    okvir.classList.toggle('biranje', !vidljivi.includes('lijevo') && vidljivi.includes('gore') && vidljivi.includes('radnja'));
+    // Kod izbora palac lijeve ruke bira, a desne potvrđuje. Ljestvica se samo lista, i nema pauzu.
+    const bira = vidljivi.includes('radnja') || !vidljivi.includes('pauza');
+    okvir.classList.toggle('biranje', !vidljivi.includes('lijevo') && vidljivi.includes('gore') && bira);
     okvir.classList.toggle('prozirni', vidljivi.includes('lijevo') && vidljivi.includes('gore'));
   });
 

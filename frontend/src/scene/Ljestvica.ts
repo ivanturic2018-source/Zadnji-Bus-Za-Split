@@ -52,8 +52,7 @@ export class Ljestvica extends Phaser.Scene {
     this.aktivan = false;
     const prestaniSlusati = naGumb((gumb) => {
       if (!this.aktivan || !this.scene.isActive()) return;
-      if (gumb === 'radnja') this.potvrdi();
-      else if (gumb === 'gore' || gumb === 'dolje') this.odaberi(this.odabran + (gumb === 'gore' ? -1 : 1));
+      if (gumb === 'gore' || gumb === 'dolje') this.odaberi(this.odabran + (gumb === 'gore' ? -1 : 1));
     });
     this.events.once('shutdown', () => {
       this.redni++;
@@ -153,9 +152,10 @@ export class Ljestvica extends Phaser.Scene {
     this.putnici = putnici;
     this.aktivan = true;
     this.prvi = 0;
-    pokaziGumbe(putnici.length ? ['gore', 'dolje', 'radnja'] : ['radnja']);
+    // Redak se otvara dodirom, pa gumbi trebaju samo za listanje dugog popisa.
+    pokaziGumbe(putnici.length > VIDLJIVIH ? ['gore', 'dolje'] : []);
     if (this.moj) zdesna(this, X.bodovi, 0, popuni(tekstovi.tvoje, this.moj), OSNOVNE.krema);
-    else if (putnici.length) zdesna(this, X.bodovi, 0, tekstovi.uputa, OSNOVNE.krema);
+    else if (putnici.length) zdesna(this, X.bodovi, 0, popuni(tekstovi.ukupno, { broj: putnici.length }), OSNOVNE.krema);
     // Tko je upravo stigao, odmah vidi sebe.
     this.odaberi(odabran ?? (this.moj ? Math.min(this.moj.mjesto - 1, putnici.length) : 0));
   }
@@ -211,9 +211,8 @@ export class Ljestvica extends Phaser.Scene {
   }
 
   private potvrdi(): void {
-    const putnik = this.putnici[this.odabran];
-    if (!putnik) this.natrag();
-    else this.scene.start('Putnik', { putnik, natrag: { moj: this.moj, popis: this.putnici, odabran: this.odabran } });
+    if (this.odabran === this.putnici.length) this.natrag();
+    else this.scene.start('Putnik', { natrag: { moj: this.moj, popis: this.putnici, odabran: this.odabran } });
   }
 
   private natrag(): void {

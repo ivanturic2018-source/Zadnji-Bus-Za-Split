@@ -21,6 +21,8 @@ const RUB = 8;
 const DESNO = SIRINA - RUB;
 const PRVI_REDAK = 45;
 const VISINA_RETKA = 13;
+/** Širina polja za prethodnog i idućeg putnika. */
+const SUSJED = 70;
 /** Lijevi rubovi tekstova i sredine stupaca s oznakama. */
 const X = { mjesto: 11, kako: 86, igra: 210, suvenir: 268, mama: 298 };
 const BOJA_OCJENE: Record<Ocjena, string> = { odlicno: OSNOVNE.zlatna, prolaz: OSNOVNE.krema, lose: OSNOVNE.plocaTekst };
@@ -35,8 +37,10 @@ export class Putnik extends Phaser.Scene {
     super('Putnik');
   }
 
-  create({ putnik, natrag }: { putnik: RedakLjestvice; natrag: UlazLjestvice }): void {
-    pokaziGumbe(['radnja']);
+  create({ natrag }: { natrag: UlazLjestvice & { popis: RedakLjestvice[]; odabran: number } }): void {
+    pokaziGumbe([]);
+    const { popis, odabran } = natrag;
+    const putnik = popis[odabran]!;
     const { minute, kulen, bodovi, suveniri, mamaPozivi, uneseno, put } = putnik;
     this.add.rectangle(0, 0, SIRINA, VISINA, boja(OSNOVNE.plocaTamna)).setOrigin(0);
     this.add.image(0, 0, 'traka').setOrigin(0);
@@ -61,6 +65,23 @@ export class Putnik extends Phaser.Scene {
     this.input.keyboard!.on('keydown-ESC', (dogadaj: KeyboardEvent) => {
       if (!dogadaj.repeat && preuzmi(dogadaj)) zatvori();
     });
+
+    // Od igrača do igrača bez povratka na popis.
+    const otvori = (i: number) => this.scene.restart({ natrag: { ...natrag, odabran: i } });
+    if (odabran > 0) this.susjed(RUB, t.prethodni, ['LEFT', 'A'], () => otvori(odabran - 1));
+    if (odabran < popis.length - 1) this.susjed(SIRINA - RUB - SUSJED, t.iduci, ['RIGHT', 'D'], () => otvori(odabran + 1));
+  }
+
+  /** Natpis sa strelicom na dnu, za dodir, miš i strelice na tipkovnici. */
+  private susjed(x: number, natpis: string, tipke: string[], otvori: () => void): void {
+    const y = VISINA - 15;
+    const ulijevo = x === RUB;
+    this.add.rectangle(x, y, SUSJED, VISINA_RETKA, boja(OSNOVNE.ploca)).setOrigin(0);
+    this.sredina(x + SUSJED / 2 + (ulijevo ? 5 : -5), y - 1, natpis, OSNOVNE.krema);
+    const strelica = this.add.graphics().fillStyle(boja(OSNOVNE.zlatna));
+    for (let i = 0; i < 4; i++) strelica.fillRect(ulijevo ? x + 5 + i : x + SUSJED - 6 - i, y + 6 - i, 1, i * 2 + 1);
+    this.add.zone(x, y - 4, SUSJED, VISINA_RETKA + 6).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', otvori);
+    for (const tipka of tipke) this.input.keyboard!.on(`keydown-${tipka}`, otvori);
   }
 
   private nacrtajPut(put: Record<string, Dionica>): void {

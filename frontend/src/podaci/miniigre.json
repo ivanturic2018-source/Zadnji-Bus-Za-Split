@@ -122,7 +122,7 @@
   "ovce": {
     "naziv": "Ovce",
     "upute": "Ovce bježe od tebe. Stani iza njih i potjeraj ih u tor desno.\nImaš {trajanje} sekundi za svih {ovaca}.",
-    "uputeDodir": "Ovce bježe od tebe. Gumbima im priđi straga i tjeraj ih desno.\nImaš {trajanje} sekundi za svih {ovaca}.",
+    "uputeDodir": "Ovce bježe od tebe. Priđi im straga i potjeraj ih u tor desno.\nImaš {trajanje} sekundi za svih {ovaca}.",
     "gumbi": ["lijevo", "desno", "gore", "dolje"],
     "trajanje": 60,
     "ovaca": 12,
@@ -131,6 +131,15 @@
     "brzinaOvce": 52,
     "strah": 43,
     "lakse": { "trajanje": 90 },
+    "pomoc": 0,
+    "prstima": {
+      "trajanje": 90,
+      "strah": 46,
+      "panika": 0,
+      "pomoc": 0.1,
+      "vrata": { "blizina": 44, "privlacnost": 32 },
+      "lakse": { "trajanje": 120, "pomoc": 0.4 }
+    },
     "okretnost": 5,
     "panika": 24,
     "vrata": { "blizina": 34, "privlacnost": 26 },

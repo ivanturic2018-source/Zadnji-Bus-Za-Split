@@ -117,7 +117,7 @@ export class Ovce extends MiniIgra<'ovce'> {
 
   /** Željena brzina: bijeg od Mate, društvo drugih ovaca i odmak od ruba. */
   private kamo(ovca: Ovca): Phaser.Math.Vector2 {
-    const { brzinaOvce, strah, panika, vrata } = this.podaci;
+    const { brzinaOvce, strah, panika, pomoc, vrata } = this.podaci;
     ovca.kut += (Math.random() - 0.5) * 0.3;
     const v = new Phaser.Math.Vector2(Math.cos(ovca.kut), Math.sin(ovca.kut)).scale(6);
 
@@ -125,6 +125,11 @@ export class Ovce extends MiniIgra<'ovce'> {
     const razmak = odMate.length() || 1;
     const bjezi = razmak < strah;
     if (bjezi) v.add(odMate.scale((brzinaOvce * (1.35 - razmak / strah)) / razmak));
+    // Gumbima je teško stati točno iza ovce, pa na mobitelu preplašena ovca i sama vuče prema vratima.
+    const doVrata = new Phaser.Math.Vector2(TOR.lijevo + 12 - ovca.x, SREDINA_VRATA + 4 - ovca.y);
+    const daljinaVrata = doVrata.length();
+    doVrata.normalize();
+    if (bjezi) v.add(doVrata.clone().scale(pomoc * brzinaOvce));
     // Izbliza se uspaniči i jurne u stranu, pa se isplati prilaziti polako.
     if (razmak < panika) v.add(new Phaser.Math.Vector2(Math.cos(ovca.kut), Math.sin(ovca.kut)).scale(brzinaOvce));
 
@@ -141,8 +146,7 @@ export class Ovce extends MiniIgra<'ovce'> {
     if (ovca.y < POLJE.gore + 12) v.y += 30;
     if (ovca.y > POLJE.dolje - 12) v.y -= 30;
     // Otvorena vrata privuku ovcu koja im je već blizu.
-    const doVrata = new Phaser.Math.Vector2(TOR.lijevo + 12 - ovca.x, SREDINA_VRATA + 4 - ovca.y);
-    if (bjezi && doVrata.length() < vrata.blizina) v.add(doVrata.normalize().scale(vrata.privlacnost));
+    if (bjezi && daljinaVrata < vrata.blizina) v.add(doVrata.scale(vrata.privlacnost));
     return v.limit(brzinaOvce * 1.2);
   }
 

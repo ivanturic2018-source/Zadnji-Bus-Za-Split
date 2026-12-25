@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import karta from '../podaci/karta.json';
-import { sloziMelodiju, type Kraj, type Nota } from './melodija';
+import { sloziMelodiju, ZADACI, type ImeMelodije, type Nota, type Zadatak } from './melodija';
 import { NAJGLASNIJE, postavke, pratiPostavke } from './postavke';
 import * as sinteza from './sinteza';
 
@@ -13,7 +13,7 @@ const PRIJELAZ = 0.5;
 const NAJVISE = { glazba: 1.3, zvukovi: 1.4 };
 
 interface Svira {
-  kraj: Kraj;
+  ime: ImeMelodije;
   note: Nota[];
   trajanje: number;
   pojacalo: GainNode;
@@ -26,7 +26,7 @@ let zvuk: AudioContext | undefined;
 let izlaz: Record<'glazba' | 'zvukovi', GainNode> | undefined;
 let svira: Svira | undefined;
 /** Što bi trebalo svirati; prije prvog pritiska zapamti se i čeka. */
-let zeljeni: Kraj | null = null;
+let zeljeni: ImeMelodije | null = null;
 /** Igra stoji, npr. dok je mobitel uspravan. */
 let utisano = false;
 
@@ -101,18 +101,23 @@ export function dodajKorake(mate: Phaser.GameObjects.Sprite, naTlu: () => boolea
 
 /* ---------- Glazba ---------- */
 
-/** Pušta melodiju kraja; ako već svira ista, samo se nastavlja. `null` je tišina. */
-export function glazba(kraj: Kraj | null): void {
-  zeljeni = kraj;
+/** Pušta melodiju; ako već svira ista, samo se nastavlja. `null` je tišina. */
+export function glazba(ime: ImeMelodije | null): void {
+  zeljeni = ime;
   pustiZeljenu();
 }
 
 export function glazbaMjesta(mjesto: string): void {
-  glazba((karta.ruta.find((m) => m.mjesto === mjesto)?.kraj as Kraj | undefined) ?? null);
+  glazba((karta.ruta.find((m) => m.mjesto === mjesto)?.kraj as ImeMelodije | undefined) ?? null);
+}
+
+/** Dok traje zadatak, umjesto glazbe kraja svira njegova. Zadatak bez svoje ostavlja sve kako jest. */
+export function glazbaZadatka(miniIgra: string): void {
+  if (ZADACI.includes(miniIgra as Zadatak)) glazba(miniIgra as Zadatak);
 }
 
 function pustiZeljenu(): void {
-  if (!zvuk || !izlaz || (svira?.kraj ?? null) === zeljeni) return;
+  if (!zvuk || !izlaz || (svira?.ime ?? null) === zeljeni) return;
   const sada = zvuk.currentTime;
   if (svira) {
     const { pojacalo } = svira;
@@ -125,7 +130,7 @@ function pustiZeljenu(): void {
   const pojacalo = zvuk.createGain();
   pojacalo.gain.value = ujednaci;
   pojacalo.connect(izlaz.glazba);
-  svira = { kraj: zeljeni, note, trajanje, pojacalo, pocetak: sada + PRIJELAZ, iduca: 0 };
+  svira = { ime: zeljeni, note, trajanje, pojacalo, pocetak: sada + PRIJELAZ, iduca: 0 };
 }
 
 /** Predaje pregledniku note koje uskoro dolaze na red; melodija se ponavlja u krug. */
@@ -148,6 +153,6 @@ function predajNote(): void {
 }
 
 /** Za provjeru u razvoju. */
-export function stanjeZvuka(): { stanje: string; svira: Kraj | null; nota: number } {
-  return { stanje: zvuk?.state ?? 'zaključano', svira: svira?.kraj ?? null, nota: svira?.iduca ?? 0 };
+export function stanjeZvuka(): { stanje: string; svira: ImeMelodije | null; nota: number } {
+  return { stanje: zvuk?.state ?? 'zaključano', svira: svira?.ime ?? null, nota: svira?.iduca ?? 0 };
 }

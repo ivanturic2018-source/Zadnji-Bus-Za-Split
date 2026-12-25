@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import karta from '../src/podaci/karta.json';
 import likovi from '../src/podaci/likovi.json';
-import melodije from '../src/podaci/melodije.json';
+import krajevi from '../src/podaci/melodije.json';
+import zadaci from '../src/podaci/melodije-zadataka.json';
 import miniigre from '../src/podaci/miniigre.json';
 import mjesta from '../src/podaci/mjesta.json';
 import trk from '../src/podaci/trk.json';
 import voznje from '../src/podaci/voznje.json';
 import zavrseci from '../src/podaci/zavrseci.json';
-import { duljinaZapisa, frekvencija, KRAJEVI, sloziMelodiju } from '../src/sustavi/melodija';
+import { duljinaZapisa, frekvencija, KRAJEVI, sloziMelodiju, ZADACI } from '../src/sustavi/melodija';
 import { opciTekstovi, tekstoviMjesta, type Redak } from '../src/sustavi/razgovori';
 import type { ImeMjesta } from '../src/sustavi/mjesto';
 
@@ -84,15 +85,40 @@ describe('mini igre', () => {
   });
 });
 
+describe('brojke za igru prstima', () => {
+  it('olakšavaju igru, ali ne mijenjaju pragove ni broj ovaca', () => {
+    const { prstima, ...ovce } = igre.ovce;
+    expect(prstima.trajanje).toBeGreaterThan(ovce.trajanje);
+    expect(prstima.lakse.trajanje).toBeGreaterThan(prstima.trajanje);
+    expect(prstima.panika).toBe(0);
+    for (const polje of ['utjeranih', 'ovaca']) expect(prstima).not.toHaveProperty(polje);
+    for (const polje of Object.keys(prstima)) expect(Object.keys(ovce)).toContain(polje);
+  });
+});
+
 describe('melodije', () => {
   it('svaki kraj na ruti ima svoju', () => {
     expect([...new Set(karta.ruta.map((m) => m.kraj))].sort()).toEqual([...KRAJEVI].sort());
   });
 
-  it.each(KRAJEVI)('%s: note točno popune taktove i sve su u dosegu', (kraj) => {
+  it('svaki zadatak ima svoju, bržu od glazbe kraja, osim orgulja koje se pamte po sluhu', () => {
+    expect([...ZADACI, 'orgulje'].sort()).toEqual(Object.keys(igre).sort());
+    expect(new Set(Object.values(zadaci).map((m) => m.note)).size).toBe(ZADACI.length);
+    for (const { mjesto, kraj } of karta.ruta) {
+      const { miniigra } = mjesta[mjesto as ImeMjesta];
+      if (miniigra === 'orgulje') continue;
+      expect(zadaci[miniigra as keyof typeof zadaci].tempo, miniigra).toBeGreaterThan(krajevi[kraj as keyof typeof krajevi].tempo);
+      const glazbala = new Set(sloziMelodiju(miniigra as (typeof ZADACI)[number]).note.map((n) => n.glazbalo));
+      expect([...glazbala]).toEqual(expect.arrayContaining(['bubanj', 'dobos', 'cinela']));
+    }
+    // Zadatak i kraj istog imena pregazili bi jedan drugoga.
+    expect(KRAJEVI.filter((k) => (ZADACI as string[]).includes(k))).toEqual([]);
+  });
+
+  it.each([...KRAJEVI, ...ZADACI])('%s: note točno popune taktove i sve su u dosegu', (kraj) => {
     const { note, akordi } = duljinaZapisa(kraj);
     expect(note).toBe(akordi);
-    expect(akordi).toBe(melodije[kraj].akordi.length * 8);
+    expect(akordi).toBe({ ...krajevi, ...zadaci }[kraj].akordi.length * 8);
     const slozena = sloziMelodiju(kraj);
     for (const nota of slozena.note) {
       expect(nota.pocetak).toBeGreaterThanOrEqual(0);

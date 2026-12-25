@@ -138,4 +138,4 @@ Sva je grafika nacrtana kodom. Slika u `frontend/public/slike/` zamijeni crtež 
 - **Mobitel ne može otvoriti igru:** provjeri je li na istoj Wi-Fi mreži i dopušta li Windows vatrozid Node.js na privatnoj mreži.
 - **"Ljestvica trenutno nije dostupna":** provjeri internetsku vezu i adresu u `frontend/.env`. Ako koristiš ljestvicu na računalu, na <http://localhost:3001/api/zdravlje> treba pisati `{"ok":true}`. Ako si mijenjao portove, adresa u pregledniku mora biti ona iz `FRONTEND_ADRESA`.
 
-Puni zahtjevi su u [PROMPT.md](PROMPT.md), a odluke i ograničenja u [BILJESKE.md](BILJESKE.md).
+Puni zahtjevi su u [PROMPT.md](spisi_o_igri/PROMPT.md), a odluke i ograničenja u [BILJESKE.md](spisi_o_igri/BILJESKE.md).

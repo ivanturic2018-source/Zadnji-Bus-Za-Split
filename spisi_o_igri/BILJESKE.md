@@ -1,6 +1,6 @@
 # Bilješke: Zadnji bus za Split
 
-Stanje na 25. 12. 2026., nakon svih 12 koraka. Upute za pokretanje su u [README.md](README.md), a puni zahtjevi u [PROMPT.md](PROMPT.md).
+Stanje na 25. 12. 2026., nakon svih 12 koraka. Upute za pokretanje su u [README.md](../README.md), a puni zahtjevi u [PROMPT.md](PROMPT.md).
 
 ## Što je igra
 
@@ -71,6 +71,7 @@ Uz to rade:
 - spavanje kad energija padne na 0
 - nebo i svjetlo prema dobu dana
 - sva grafika i font nacrtani kodom; PNG istog imena u `public/slike/` zamjenjuje crtež
+- napeta melodija s bubnjevima za svaki zadatak (mini igru), osim za "Morske orgulje"
 - melodija za svaki kraj i osam zvukova, sve generirano kodom, tek nakon prvog pritiska
 - automatsko spremanje pri dolasku u mjesto, nakon svake radnje u njemu i nakon mini igre, i stavka Nastavi; oštećena igra nudi novu
 - vitrina sa suvenirima i završecima, koja ostaje i nakon nove igre
@@ -82,7 +83,7 @@ Uz to rade:
 - ljestvica u igri i upis nadimka nakon špice, uz mogućnost preskakanja; bez backenda piše da nije dostupna
 - gumbi gore, dolje i E za sve izbore na mobitelu
 - ljestvica s cijelim popisom (do 100 putnika) i pojedinostima svakog puta: kako je riješeno svako mjesto, ocjena mini igre, suvenir i mama
-- 130 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
+- 140 automatskih testova u `frontend/testovi/` i 82 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -115,7 +116,7 @@ Uz to rade:
 **Treba doraditi u igri**
 
 - [ ] Odigrati cijelu igru i javiti je li težina dobra. Izmjerena je automatskim igračima koji sve vide s 0,2 s zakašnjenja: "Kanu" je bio pretežak (0 od 20 prolaza), pa je olakšan. "Picigin" im je bio lak (12 od 12 odlično).
-- [ ] Poslušati melodije i zvukove. Glasnoća je ujednačena mjerenjem, a ne uhom.
+- [ ] Poslušati melodije i zvukove, i nove melodije zadataka. Glasnoća je ujednačena mjerenjem, a ne uhom.
 - [x] Isprobati na pravom mobitelu: igra radi.
 - [ ] Isprobati puni zaslon na pravom mobitelu. Provjeren je u Chromeu na računalu, simuliranim dodirom.
 - [x] Omogućiti ljestvicu na mobitelu u istoj mreži.
@@ -150,6 +151,8 @@ Uz to rade:
 
 **Podešavanje težine**
 
+- "Ovce" su na mobitelu lakše nego na računalu: 90 sekundi umjesto 60, ovca izbliza ne jurne u stranu i malo sama vuče prema vratima. Brojke su u `miniigre.json`, u odjeljku `prstima`. Automatski igrač s gumbima prije je utjerao prosječno 1 ovcu od 12, a sada svih 12 za oko 36 sekundi. Pragovi za ocjenu su isti.
+- Melodije zadataka su u `podaci/melodije-zadataka.json`. Sviraju od "Ajmo" do ocjene, a inače svira glazba kraja. "Morske orgulje" ostaju bez glazbe, jer se ondje melodija pamti po sluhu.
 - Brojke mini igara su u `frontend/src/podaci/miniigre.json`, u odjeljku svake igre; `lakse` sadrži samo ono što je u lakšoj inačici drukčije.
 - Upute u toj datoteci same preuzmu brojke, npr. `{trajanje}` u "Ovcama" i "Skalama".
 - Cijene radnji i brzina hodanja su u `pravila.json`, a natpisi karte, izbora i trake sa stanjem u `sucelje.json`.
@@ -177,6 +180,8 @@ Uz to rade:
 
 **Ljestvica**
 
+- Kod upisa i na ljestvici na mobitelu nema gumba E, jer se bira dodirom. Gumbi gore i dolje pojave se tek kad je igrača više od deset.
+- S pojedinosti jednog igrača može se odmah na prethodnog i idućeg.
 - Za internet je odabran Cloudflare: besplatan je, radi i kad je računalo ugašeno, a baza D1 je također SQLite. Provjere, bodovi i upiti isti su kao u Express backendu (`backend/src/`), a različit je samo ulaz, `backend/cloudflare/ljestvica.ts`.
 - Uz rezultat se šalje i put po mjestima. Dokument ga ne traži, pa nije obavezan, ali se mora slagati s brojem suvenira, poziva i odličnih igara.
 - Na ljestvicu dolazi samo tko dovrši igru i upiše nadimak; nedovršeni putovi se ne bilježe.

@@ -26,6 +26,8 @@ interface Ponuda<T extends string> {
   /** Najviše dva retka objašnjenja, uz najviše dvije mogućnosti. */
   tekst?: string;
   mogucnosti: Mogucnost<T>[];
+  /** Na mobitelu bez gumba sa strane: ništa ne košta, pa je dovoljan jedan dodir retka. */
+  bezGumba?: boolean;
 }
 
 /** Umjesto gumba za hodanje: gore i dolje biraju redak, a E potvrđuje. Pauza ostaje gdje je bila. */
@@ -63,12 +65,12 @@ export function opisUcinka(u: Ucinak): string {
 export function ponudi<T extends string>(
   scena: Phaser.Scene,
   kontrole: Pick<Kontrole, 'popisOtvoren'>,
-  { naslov, tekst, mogucnosti }: Ponuda<T>,
+  { naslov, tekst, mogucnosti, bezGumba = false }: Ponuda<T>,
 ): Promise<T> {
   return new Promise((odabrano) => {
     kontrole.popisOtvoren = true;
     const prije = prikazaniGumbi();
-    pokaziGumbe(gumbiZaIzbor(mogucnosti.length, prije));
+    pokaziGumbe(bezGumba ? [] : gumbiZaIzbor(mogucnosti.length, prije));
     const manjak = (m: Mogucnost<T>) => nedostaje(igra.sada, m.ucinak ?? {});
     const stavke = mogucnosti.map((m) => ({
       ...m,
@@ -99,7 +101,8 @@ export function ponudi<T extends string>(
       },
       () => natpis.setText(naslov),
     );
-    popis.prikvaciZaEkran().prviDodirSamoIstakne();
+    popis.prikvaciZaEkran();
+    if (!bezGumba) popis.prviDodirSamoIstakne();
     ploca.add([scena.add.image(0, 0, 'ploca-izbora').setOrigin(0), natpis, popis]);
     if (tekst) {
       ploca.add(napisi(scena, 24, PLOCA.nosac + 17, tekst, OSNOVNE.krema).setLineSpacing(-1));

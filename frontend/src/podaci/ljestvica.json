@@ -1,6 +1,6 @@
 {
   "naslov": "Ljestvica",
-  "stupci": { "nadimak": "Putnik", "stigao": "Stigao", "kulen": "Kulen", "bodovi": "Bodovi" },
+  "stupci": { "nadimak": "Putnik (odaberi za detalje)", "stigao": "Stigao", "kulen": "Kulen", "bodovi": "Bodovi" },
   "ucitava": "Ploča se okreće...",
   "prazna": "Još nitko nije stigao. Budi prvi!",
   "nedostupno": "Ljestvica trenutno nije dostupna",
@@ -8,7 +8,7 @@
   "tvoje": "Tvoje mjesto: {mjesto}. ({bodovi} bodova)",
   "ponovi": "Pokušaj ponovno",
   "natrag": "Glavni izbornik",
-  "uputa": "Odaberi putnika i vidi njegov put",
+  "ukupno": "Putnika: {broj}",
   "putnik": {
     "uneseno": "Upisano {datum}",
     "sazetak": "Stigao {stigao}, kulen {kulen} %, bodova {bodovi}",
@@ -17,7 +17,9 @@
     "da": "da",
     "ne": "ne",
     "bezPuta": "O ovom putu nema zapisanih pojedinosti.",
-    "natrag": "Natrag na ljestvicu"
+    "natrag": "Natrag na ljestvicu",
+    "prethodni": "Prethodni",
+    "iduci": "Idući"
   },
   "nadimak": { "od": 2, "do": 15 },
   "upis": {

@@ -12,17 +12,21 @@ import { spremiIgru } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
 import { popuni } from '../sustavi/tekst';
 import { imaVoznju } from '../sustavi/voznje';
-import { glazbaMjesta, sviraj } from '../sustavi/zvuk';
+import { glazbaMjesta, glazbaZadatka, sviraj } from '../sustavi/zvuk';
 
 const { zajednicko } = tekstovi;
 export type ImeMiniIgre = Exclude<keyof typeof tekstovi, 'zajednicko'>;
 
 export const kljucMiniIgre = (ime: ImeMiniIgre) => `mini-${ime}`;
 
-/** Tekstovi i brojke jedne igre; uz "Lakše mini igre" vrijede blaže brojke iz njezina odjeljka. */
-export function podaciMiniIgre<I extends ImeMiniIgre>(ime: I, lakse: boolean): (typeof tekstovi)[I] {
+/**
+ * Tekstovi i brojke jedne igre. Blaže brojke iz njezina odjeljka vrijede uz "Lakše mini igre" (`lakse`)
+ * i kad se igra prstima (`prstima`), a tamo može biti i zasebno `lakse`.
+ */
+export function podaciMiniIgre<I extends ImeMiniIgre>(ime: I, lakse: boolean, prstima = false): (typeof tekstovi)[I] {
   const osnovni = tekstovi[ime];
-  return lakse ? { ...osnovni, ...osnovni.lakse } : osnovni;
+  const dodir: { lakse?: object } = prstima && 'prstima' in osnovni ? osnovni.prstima : {};
+  return { ...osnovni, ...(lakse && osnovni.lakse), ...dodir, ...(lakse && dodir.lakse) };
 }
 
 /**
@@ -57,7 +61,7 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
     this.traje = false;
     // Postavka vrijedi od početka igre, da se težina ne promijeni usred nje.
     this.lakse = postavke().lakseMiniIgre;
-    this.podaci = podaciMiniIgre(this.ime, this.lakse);
+    this.podaci = podaciMiniIgre(this.ime, this.lakse, igraSeDodirom());
     this.kontrole = new Kontrole(this, this.podaci.gumbi as Gumb[]);
     glazbaMjesta(mjesto);
     this.pripremi();
@@ -90,8 +94,11 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
     });
     this.kontrole.otpusti();
     this.traje = true;
+    glazbaZadatka(this.ime);
     const ocjena = await new Promise<Ocjena>((gotovo) => (this.javiOcjenu = gotovo));
 
+    // Napetost popusti čim je gotovo; "Orgulje" su cijelo vrijeme bez glazbe.
+    glazbaMjesta(this.mjesto);
     await cekaj(this, 500);
     sviraj(ocjena === 'lose' ? 'neuspjeh' : 'uspjeh');
     const ucinak = ucinakOcjene(ocjena);

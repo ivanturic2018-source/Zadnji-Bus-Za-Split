@@ -1,7 +1,15 @@
-import podaci from '../podaci/melodije.json';
+import krajevi from '../podaci/melodije.json';
+import zadaci from '../podaci/melodije-zadataka.json';
 
-export type Kraj = keyof typeof podaci;
-export type Glazbalo = 'tamburica' | 'klarinet' | 'frula' | 'mandolina' | 'bas' | 'pratnja';
+export type Kraj = keyof typeof krajevi;
+/** Mini igre s vlastitom, napetijom melodijom; u "Orguljama" se melodija pamti, pa glazbe nema. */
+export type Zadatak = keyof typeof zadaci;
+/** Zadatak se zove kao njegova mini igra, a kraj kao na karti; imena se ne smiju poklopiti. */
+export type ImeMelodije = Kraj | Zadatak;
+
+const podaci = { ...krajevi, ...zadaci };
+export type Glazbalo = 'tamburica' | 'klarinet' | 'frula' | 'mandolina' | 'bas' | 'pratnja' | Udaraljka;
+export type Udaraljka = 'bubanj' | 'dobos' | 'cinela';
 
 /** Jedna nota na vremenskoj crti, u sekundama od početka melodije. */
 export interface Nota {
@@ -29,12 +37,25 @@ const PRATNJE: Record<string, [number, (number | 'b' | 'b5')[], number][]> = {
   'um-ca': [[0, ['b'], 1.5], [2, [0, 1, 2], 0.8], [4, ['b5'], 1.5], [6, [0, 1, 2], 0.8]],
   poskok: [[0, ['b'], 1.5], [2, [1, 2], 0.6], [3, [1, 2], 0.6], [4, ['b5'], 1.5], [6, [1, 2], 0.6], [7, [1, 2], 0.6]],
   prebiranje: [[0, ['b'], 6], [1, [0], 2], [2, [2], 2], [3, [3], 2], [4, [1], 2], [5, [3], 2], [6, [2], 2], [7, [0], 2]],
+  // Bas u svakoj osminki gura naprijed; tako zvuče zadaci koji traže brzinu.
+  juris: [
+    ...[0, 1, 2, 3, 4, 5, 6].map((o): [number, ('b' | 'b5')[], number] => [o, ['b'], 0.8]),
+    [7, ['b5'], 0.8], [2, [0, 1, 2], 0.6], [6, [0, 1, 2], 0.6],
+  ],
+  // Kao sat koji otkucava, za zadatke u kojima se čeka pravi trenutak.
+  otkucaj: [[0, ['b'], 0.8], [2, ['b5'], 0.8], [4, ['b'], 0.8], [6, ['b5'], 0.8], [3, [1, 2], 0.5], [7, [1, 2], 0.5]],
   hod: [[0, ['b'], 1.8], [2, [0], 1.8], [4, ['b5'], 1.8], [6, [1], 1.8]],
 };
 
-/** Slaže cijelu melodiju jednog kraja, s pratnjom, spremnu za ponavljanje. */
-export function sloziMelodiju(kraj: Kraj): { note: Nota[]; trajanje: number; jacina: number } {
-  const { tempo, jacina, njihaj, glazbalo, pratnja, akordi, note: zapis } = podaci[kraj];
+/** Udaraljke jednog takta po osminkama; imaju ih samo zadaci. */
+const UDARALJKE: Record<string, Partial<Record<Udaraljka, number[]>>> = {
+  juris: { bubanj: [0, 3, 4], dobos: [2, 6], cinela: [0, 1, 2, 3, 4, 5, 6, 7] },
+  otkucaj: { bubanj: [0, 4], dobos: [6], cinela: [0, 2, 4, 6] },
+};
+
+/** Slaže cijelu melodiju jednog kraja ili zadatka, s pratnjom, spremnu za ponavljanje. */
+export function sloziMelodiju(ime: ImeMelodije): { note: Nota[]; trajanje: number; jacina: number } {
+  const { tempo, jacina, njihaj, glazbalo, pratnja, akordi, note: zapis } = podaci[ime];
   const osminka = 60 / tempo / 2;
   // Kod gradske melodije svaka druga osminka malo kasni.
   const kada = (o: number) => (o + (Math.floor(o) % 2 === 1 ? njihaj : 0)) * osminka;
@@ -71,6 +92,12 @@ export function sloziMelodiju(kraj: Kraj): { note: Nota[]; trajanje: number; jac
         });
       }
     }
+    for (const [udaraljka, osminke] of Object.entries(UDARALJKE[pratnja] ?? {}) as [Udaraljka, number[]][]) {
+      for (const o of osminke) {
+        // Visinu udaraljke određuje glazbalo, a ne nota.
+        note.push({ pocetak: kada(takt * OSMINKI_U_TAKTU + o), trajanje: 0.1, frekvencija: 110, glazbalo: udaraljka });
+      }
+    }
   });
 
   note.sort((a, b) => a.pocetak - b.pocetak);
@@ -78,12 +105,13 @@ export function sloziMelodiju(kraj: Kraj): { note: Nota[]; trajanje: number; jac
 }
 
 /** Ukupna duljina zapisanih nota, u osminkama; mora odgovarati broju akorda. */
-export function duljinaZapisa(kraj: Kraj): { note: number; akordi: number } {
-  const { note, akordi } = podaci[kraj];
+export function duljinaZapisa(ime: ImeMelodije): { note: number; akordi: number } {
+  const { note, akordi } = podaci[ime];
   return {
     note: note.split(' ').reduce((zbroj, oznaka) => zbroj + Number(oznaka.split(':')[1]), 0),
     akordi: akordi.length * OSMINKI_U_TAKTU,
   };
 }
 
-export const KRAJEVI = Object.keys(podaci) as Kraj[];
+export const KRAJEVI = Object.keys(krajevi) as Kraj[];
+export const ZADACI = Object.keys(zadaci) as Zadatak[];

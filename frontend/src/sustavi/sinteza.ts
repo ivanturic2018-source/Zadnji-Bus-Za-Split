@@ -1,4 +1,4 @@
-import type { Glazbalo, Nota } from './melodija';
+import type { Glazbalo, Nota, Udaraljka } from './melodija';
 
 export type Zvuk = 'korak' | 'razgovor' | 'novac' | 'kulen' | 'mobitel' | 'uspjeh' | 'neuspjeh' | 'pijetao';
 
@@ -121,7 +121,7 @@ export function odsvirajZvuk(zvuk: BaseAudioContext, cilj: AudioNode, ime: Zvuk,
 }
 
 /** Kako zvuči pojedino glazbalo; trznuta zamiru, a puhačka drže ton. */
-const GLAZBALA: Record<Glazbalo, Pick<Ton, 'val' | 'prigusi' | 'napad' | 'drzi' | 'glasnoca'> & { zamire?: number }> = {
+const GLAZBALA: Record<Exclude<Glazbalo, Udaraljka>, Pick<Ton, 'val' | 'prigusi' | 'napad' | 'drzi' | 'glasnoca'> & { zamire?: number }> = {
   tamburica: { val: 'sawtooth', prigusi: 3200, glasnoca: 0.11, zamire: 0.22 },
   mandolina: { val: 'square', prigusi: 2600, glasnoca: 0.08, zamire: 0.32 },
   klarinet: { val: 'square', prigusi: 1500, glasnoca: 0.09, napad: 0.03, drzi: true },
@@ -132,9 +132,21 @@ const GLAZBALA: Record<Glazbalo, Pick<Ton, 'val' | 'prigusi' | 'napad' | 'drzi' 
 /** Tamburica i mandolina dugi ton drže brzim ponavljanjem trzaja. */
 const TREMOLO: Partial<Record<Glazbalo, number>> = { tamburica: 0.085, mandolina: 0.1 };
 
+/** Bubanj je ton koji brzo potone, a doboš i činela su kratak šum. */
+function udari(zvuk: BaseAudioContext, cilj: AudioNode, sto: Udaraljka, kada: number): void {
+  if (sto === 'bubanj') ton(zvuk, cilj, { od: 150, do: 46, kada, trajanje: 0.13, glasnoca: 0.34, val: 'sine' });
+  else if (sto === 'dobos') sustaj(zvuk, cilj, kada, 0.09, 1900, 0.34);
+  else sustaj(zvuk, cilj, kada, 0.03, 7500, 0.12);
+}
+
 export function odsvirajNotu(zvuk: BaseAudioContext, cilj: AudioNode, nota: Nota, kada: number): void {
-  const { zamire, ...boja } = GLAZBALA[nota.glazbalo];
-  const razmak = TREMOLO[nota.glazbalo];
+  const { glazbalo } = nota;
+  if (glazbalo === 'bubanj' || glazbalo === 'dobos' || glazbalo === 'cinela') {
+    udari(zvuk, cilj, glazbalo, kada);
+    return;
+  }
+  const { zamire, ...boja } = GLAZBALA[glazbalo];
+  const razmak = TREMOLO[glazbalo];
   const trzaja = razmak && nota.trajanje > 0.3 ? Math.floor(nota.trajanje / razmak) : 1;
   for (let i = 0; i < trzaja; i++) {
     ton(zvuk, cilj, {

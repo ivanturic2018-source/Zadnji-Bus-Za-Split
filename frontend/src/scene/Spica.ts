@@ -84,6 +84,7 @@ export class Spica extends Phaser.Scene {
     const odabir = await ponudi(this, this.kontrole, {
       naslov,
       tekst,
+      bezGumba: true,
       mogucnosti: [
         { id: 'upis', natpis: upis },
         { id: 'izbornik', natpis: gumb },
