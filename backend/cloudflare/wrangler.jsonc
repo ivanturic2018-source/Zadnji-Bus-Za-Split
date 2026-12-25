@@ -10,7 +10,7 @@
     "FRONTEND_ADRESE": "https://ivanturic2018-source.github.io,http://localhost:5173"
   },
   "d1_databases": [
-    { "binding": "BAZA", "database_name": "zadnji-bus-ljestvica", "migrations_dir": "migracije" }
+    { "binding": "BAZA", "database_name": "zadnji-bus-ljestvica", "database_id": "fd88d569-d5bd-410d-bf88-07637bd9c0d6", "migrations_dir": "migracije" }
   ],
   // Najviše 10 slanja u minuti s iste adrese; isto piše u src/pravila.json.
   "ratelimits": [

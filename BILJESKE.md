@@ -27,12 +27,14 @@ npm.cmd run dev
 - U VS Codeu isto radi `F5` (postavke su u `.vscode/launch.json`, i u mapi `zadnji-bus` i u mapi `Moja_Igra CLAUDE`, pa može biti otvorena bilo koja).
 - `frontend/index.html` otvoren izravno (Live Server ili dvoklik) prebaci na pokrenutu igru, a ako ne radi, na gotovu verziju u `dist/`. Zato nakon promjena treba pokrenuti `npm.cmd run build`. Ta verzija nema ljestvicu.
 - `npm.cmd test` pokreće testove, `npm.cmd run provjera` provjerava tipove, a `npm.cmd run build` radi gotovu verziju u `dist/`.
-- **Igra na internetu, i za mobitel:** <https://ivanturic2018-source.github.io/Zadnji-Bus-Za-Split/>. Radi i kad je računalo ugašeno, ali nema ljestvicu. Stranica prikazuje granu `gh-pages`, u kojoj je sadržaj mape `frontend/dist`; nakon promjena treba je ponovno izgraditi i poslati, ne osvježava se sama.
-- Za isprobavanje na mobitelu s ljestvicom: `npm.cmd run dev -- --host`, pa na mobitelu u istoj Wi-Fi mreži otvori adresu koju ispiše pod `Network`. Ako se ne otvori, Windows vatrozid treba dopustiti Node.js na privatnoj mreži.
+- **Igra na internetu, i za mobitel:** <https://ivanturic2018-source.github.io/Zadnji-Bus-Za-Split/>. Radi i kad je računalo ugašeno, zajedno s ljestvicom. Stranica prikazuje granu `gh-pages`, u kojoj je sadržaj mape `frontend/dist`; nakon promjena treba je ponovno izgraditi i poslati, ne osvježava se sama.
+- Za isprobavanje promjena na mobitelu prije objave: `npm.cmd run dev -- --host`, pa na mobitelu u istoj Wi-Fi mreži otvori adresu koju ispiše pod `Network`. Ako se ne otvori, Windows vatrozid treba dopustiti Node.js na privatnoj mreži.
 - Koristi se `npm.cmd`, jer PowerShell često blokira `npm`.
 - Node.js 26.15.1 instaliran je wingetom u koraku 1. Ako terminal ne nalazi `npm`, ponovno otvori VS Code.
 
-**Ljestvica (backend)** pokreće se i gasi sama uz igru, i uz `dev` i uz `preview`. To radi dodatak `pokreniLjestvicu` u `frontend/vite.config.js`. Zasebno se pokreće s `npm.cmd run dev` u mapi `backend`; ako već radi, igra koristi nju.
+**Ljestvica** je na internetu, na Cloudflareu, i zajednička je svima: `https://zadnji-bus-ljestvica.zadnji-bus-backend.workers.dev`. Tu adresu igra čita iz `frontend/.env`. Kod za Cloudflare je u `backend/cloudflare/`, a nakon promjene se šalje s `npm.cmd run internet` u mapi `backend`. Naredbe za pregled i brisanje pojedinog rezultata su u README-u.
+
+**Ljestvica na računalu (Express backend)** služi za razvoj. Ako u `frontend/.env` piše `http://localhost:3001`, pokreće se i gasi sama uz igru, i uz `dev` i uz `preview`. To radi dodatak `pokreniLjestvicu` u `frontend/vite.config.js`. Zasebno se pokreće s `npm.cmd run dev` u mapi `backend`; ako već radi, igra koristi nju.
 
 - Radi na `http://localhost:3001`. Port, adresa igre i datoteka baze su u `backend/.env` (predložak je `.env.example`).
 - I ovdje `npm.cmd test` pokreće testove, a `npm.cmd run provjera` provjerava tipove.
@@ -118,7 +120,7 @@ Uz to rade:
 - [ ] Isprobati puni zaslon na pravom mobitelu. Provjeren je u Chromeu na računalu, simuliranim dodirom.
 - [x] Omogućiti ljestvicu na mobitelu u istoj mreži.
 - [x] Spremati i usred mjesta: "Nastavi" vraća Matu tamo gdje je bio nakon zadnje dovršene radnje.
-- [ ] Pustiti ljestvicu na internet, da radi i na objavljenoj igri. Kod je gotov i isproban (`backend/cloudflare/`), a treba još prijava na Cloudflare; koraci su u README-u.
+- [x] Pustiti ljestvicu na internet, da radi i na objavljenoj igri.
 - [x] Napraviti git repozitorij, da postoji povijest promjena. Korijen mu je mapa `zadnji-bus`; `.env`, baza ljestvice, `node_modules` i `dist` ne spremaju se u njega.
 
 **Poznato ograničenje:** backend sam računa bodove, ali ne zna je li igra stvarno odigrana, pa se može poslati izmišljen rezultat unutar dopuštenih granica.
@@ -182,7 +184,7 @@ Uz to rade:
 
 - Koristi se SQLite koji je ugrađen u Node.js, a TypeScript se pokreće izravno, bez prevođenja. Zato treba Node.js 24 ili noviji.
 - Slovo kojeg nema u fontu igre u tuđem nadimku prikaže se kao upitnik.
-- Backend sluša samo ovo računalo. Mobitel ljestvicu zove preko adrese igre, a Vite upit proslijedi backendu; radi uz `dev` i `preview`.
+- Backend na računalu sluša samo to računalo. Mobitel ljestvicu zove preko adrese igre, a Vite upit proslijedi backendu; radi uz `dev` i `preview`.
 - Zato svi mobiteli i računalo dijele isto ograničenje od 10 slanja u minuti.
 - Uz iste bodove i iste minute prvi je onaj tko je rezultat poslao prije.
 - Isti nadimak smije se pojaviti više puta, jer nema registracije.

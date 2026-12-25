@@ -34,17 +34,17 @@ cd frontend
 npm.cmd run dev
 ```
 
-Otvori <http://localhost:5173>. Uz igru se sama pokrene i ljestvica, pa u terminalu treba pisati "Ljestvica radi na http://localhost:3001". Oboje se zaustavlja s `Ctrl+C`.
+Otvori <http://localhost:5173>. Zaustavlja se s `Ctrl+C`. Ljestvica je na internetu, zajednička za računalo i mobitel.
 
 Bez ljestvice sve ostalo u igri radi, a umjesto nje piše "Ljestvica trenutno nije dostupna".
 
-**Iz VS Codea:** otvori mapu `zadnji-bus` i pritisni `F5`. Igra i ljestvica se pokrenu, a preglednik se sam otvori. Zaustavlja se sa `Shift+F5`.
+**Iz VS Codea:** otvori mapu `zadnji-bus` i pritisni `F5`. Igra se pokrene, a preglednik se sam otvori. Zaustavlja se sa `Shift+F5`.
 
 **Izravno iz `frontend/index.html`** (dvoklik ili Live Server): ako igra već radi, otvori se ona, a inače gotova verzija iz mape `dist`. Gotova verzija nema ljestvicu, ima zasebnu spremljenu igru i ne prati promjene u kodu dok se ponovno ne pokrene `npm.cmd run build`.
 
-## Ljestvica zasebno
+## Ljestvica na računalu
 
-Treba samo za rad na backendu. Ako je pokreneš prije igre, igra će koristiti nju:
+Treba samo za rad na backendu. U `frontend/.env` upiši `VITE_LJESTVICA=http://localhost:3001`, pa se pokreće sama uz igru. Može i zasebno:
 
 ```powershell
 cd backend
@@ -53,16 +53,27 @@ npm.cmd run dev
 
 ## Ljestvica na internetu
 
-Objavljena igra ne može do ljestvice na tvom računalu, pa za nju postoji ista ljestvica za [Cloudflare](https://dash.cloudflare.com/sign-up) (besplatan račun). Postavlja se jednom:
+Zajednička ljestvica radi na Cloudflareu i igra je koristi čim u `frontend/.env` piše njezina adresa (već je u `.env.example`). Za naredbe ispod treba prijava u Cloudflare račun na kojem je ljestvica: `npx.cmd wrangler login` u mapi `backend`.
+
+Slanje promjena na internet, iz mape `backend`:
 
 ```powershell
-cd backend
-npx.cmd wrangler login
 npm.cmd run internet
-npx.cmd wrangler d1 migrations apply zadnji-bus-ljestvica --remote --config cloudflare/wrangler.jsonc
 ```
 
-Adresu koju ispiše druga naredba (završava na `workers.dev`) upiši kao `VITE_LJESTVICA` i ponovno izgradi igru. Stranice koje smiju do ljestvice popisane su u `backend/cloudflare/wrangler.jsonc`.
+Svi rezultati s brojevima:
+
+```powershell
+npx.cmd wrangler d1 execute zadnji-bus-ljestvica --remote --config cloudflare/wrangler.jsonc --command "SELECT id, nadimak, bodovi, vrijeme_unosa FROM rezultati ORDER BY id"
+```
+
+Brisanje jednog rezultata, npr. zbog ružnog nadimka (umjesto 0 upiši njegov `id`):
+
+```powershell
+npx.cmd wrangler d1 execute zadnji-bus-ljestvica --remote --config cloudflare/wrangler.jsonc --command "DELETE FROM rezultati WHERE id = 0"
+```
+
+Za vlastitu kopiju na drugom računu napravi bazu s `npx.cmd wrangler d1 create`, upiši njezin `database_id` i adresu svoje stranice u `backend/cloudflare/wrangler.jsonc`, pa pokreni `npx.cmd wrangler d1 migrations apply zadnji-bus-ljestvica --remote --config cloudflare/wrangler.jsonc`.
 
 ## Kako se igra
 
@@ -80,7 +91,7 @@ Igra se sprema sama: pri dolasku u mjesto, nakon svake dovršene radnje u njemu 
 
 **Puni zaslon na mobitelu:** na Androidu i iPadu otvori ga prvi dodir. Safari na iPhoneu to ne dopušta stranicama, pa tamo odaberi Podijeli, zatim Dodaj na početni zaslon, i igru otvaraj s te ikone. Igra dodana na početni zaslon ima svoju spremljenu igru, odvojenu od one u Safariju.
 
-**Na mobitelu, s ljestvicom** (u istoj Wi-Fi mreži): pokreni `npm.cmd run dev -- --host` i na mobitelu otvori adresu ispisanu pod `Network`. Radi i ljestvica, zajednička s računalom. Dok je igra tako pokrenuta, može je otvoriti svatko u istoj mreži, zato to radi samo na mreži kojoj vjeruješ.
+**Isprobavanje promjena na mobitelu** (u istoj Wi-Fi mreži): pokreni `npm.cmd run dev -- --host` i na mobitelu otvori adresu ispisanu pod `Network`. Ljestvica tako radi samo ako je pokrenuta na računalu, jer ona na internetu pušta samo objavljenu igru i `localhost`. Dok je igra tako pokrenuta, može je otvoriti svatko u istoj mreži, zato to radi samo na mreži kojoj vjeruješ.
 
 ## Postavke
 
@@ -88,12 +99,12 @@ Nakon promjene ponovno pokreni taj dio.
 
 | Datoteka | Varijabla | Značenje |
 |---|---|---|
-| `frontend/.env` | `VITE_LJESTVICA` | adresa backenda |
+| `frontend/.env` | `VITE_LJESTVICA` | adresa ljestvice |
 | `backend/.env` | `PORT` | port backenda |
 | `backend/.env` | `FRONTEND_ADRESA` | jedina adresa s koje se smije pristupiti ljestvici |
 | `backend/.env` | `BAZA` | datoteka baze |
 
-Za praznu ljestvicu zaustavi igru i obriši `backend/ljestvica.db`.
+Za praznu ljestvicu na računalu zaustavi igru i obriši `backend/ljestvica.db`.
 
 ## Gotova verzija
 
@@ -125,6 +136,6 @@ Sva je grafika nacrtana kodom. Slika u `frontend/public/slike/` zamijeni crtež 
 - **`npm` nije prepoznat:** instaliraj Node.js i ponovno otvori terminal.
 - **Port 5173 ili 3001 je zauzet:** igra ili ljestvica već radi u drugom terminalu.
 - **Mobitel ne može otvoriti igru:** provjeri je li na istoj Wi-Fi mreži i dopušta li Windows vatrozid Node.js na privatnoj mreži.
-- **"Ljestvica trenutno nije dostupna":** pogledaj što o ljestvici piše u terminalu u kojem radi igra. Na <http://localhost:3001/api/zdravlje> treba pisati `{"ok":true}`. Ako si mijenjao portove, adresa u pregledniku mora biti ona iz `FRONTEND_ADRESA`.
+- **"Ljestvica trenutno nije dostupna":** provjeri internetsku vezu i adresu u `frontend/.env`. Ako koristiš ljestvicu na računalu, na <http://localhost:3001/api/zdravlje> treba pisati `{"ok":true}`. Ako si mijenjao portove, adresa u pregledniku mora biti ona iz `FRONTEND_ADRESA`.
 
 Puni zahtjevi su u [PROMPT.md](PROMPT.md), a odluke i ograničenja u [BILJESKE.md](BILJESKE.md).
