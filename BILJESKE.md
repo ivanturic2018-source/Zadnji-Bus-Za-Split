@@ -27,7 +27,8 @@ npm.cmd run dev
 - U VS Codeu isto radi `F5` (postavke su u `.vscode/launch.json`, i u mapi `zadnji-bus` i u mapi `Moja_Igra CLAUDE`, pa može biti otvorena bilo koja).
 - `frontend/index.html` otvoren izravno (Live Server ili dvoklik) prebaci na pokrenutu igru, a ako ne radi, na gotovu verziju u `dist/`. Zato nakon promjena treba pokrenuti `npm.cmd run build`. Ta verzija nema ljestvicu.
 - `npm.cmd test` pokreće testove, `npm.cmd run provjera` provjerava tipove, a `npm.cmd run build` radi gotovu verziju u `dist/`.
-- Za isprobavanje na mobitelu: `npm.cmd run dev -- --host`, pa na mobitelu u istoj Wi-Fi mreži otvori adresu koju ispiše pod `Network`. Ako se ne otvori, Windows vatrozid treba dopustiti Node.js na privatnoj mreži.
+- **Igra na internetu, i za mobitel:** <https://ivanturic2018-source.github.io/Zadnji-Bus-Za-Split/>. Radi i kad je računalo ugašeno, ali nema ljestvicu. Stranica prikazuje granu `gh-pages`, u kojoj je sadržaj mape `frontend/dist`; nakon promjena treba je ponovno izgraditi i poslati, ne osvježava se sama.
+- Za isprobavanje na mobitelu s ljestvicom: `npm.cmd run dev -- --host`, pa na mobitelu u istoj Wi-Fi mreži otvori adresu koju ispiše pod `Network`. Ako se ne otvori, Windows vatrozid treba dopustiti Node.js na privatnoj mreži.
 - Koristi se `npm.cmd`, jer PowerShell često blokira `npm`.
 - Node.js 26.15.1 instaliran je wingetom u koraku 1. Ako terminal ne nalazi `npm`, ponovno otvori VS Code.
 

@@ -1,5 +1,7 @@
 # Zadnji bus za Split
 
+**Igraj odmah, i na mobitelu:** <https://ivanturic2018-source.github.io/Zadnji-Bus-Za-Split/>
+
 2D pixel art igra na hrvatskom. Mate je u Vukovaru propustio zadnji bus, a sestra mu se udaje sutra u 17:00 u Splitu. Ima 20 €, slab mobitel i domaći kulen koji svi žele probati.
 
 - `frontend/` je cijela igra (Phaser 3, TypeScript, Vite). Radi i sama.
