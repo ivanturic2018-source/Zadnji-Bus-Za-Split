@@ -176,7 +176,7 @@ export class NocniTramvaj extends MiniIgra<'tramvaj'> {
       this.vratiSe(this.podaci.krivi);
       return;
     }
-    this.mate.setVisible(false);
+    this.mate.setVisible(false).play('mate-stoji');
     this.kulen.setVisible(false);
     this.zavrsi(ocjenaPoPokusaju(this.pokusaj));
   }

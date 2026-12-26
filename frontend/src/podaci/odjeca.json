@@ -1,0 +1,16 @@
+{
+  "naslov": "Matina odjeća",
+  "natrag": "Natrag",
+  "stanje": { "naSebi": "na sebi", "obuci": "E: obuci", "obuciDodir": "dodirni i obuci", "zakljucano": "zaključano" },
+  "kljuc": "Otključaj završetkom \"{zavrsetak}\".\n{trag}",
+  "nova": { "naslov": "Nova odjeća: {naziv}", "tekst": "Ostaje ti zauvijek. Presvući se možeš\nu glavnom izborniku.", "obuci": "Obuci odmah", "kasnije": "Kasnije" },
+  "stavke": [
+    { "id": "obicna", "naziv": "Bijela košulja", "opis": "Mama ju je ispeglala u četvrtak.\nVidi se još samo rukav." },
+    { "id": "zlatni", "zavrsetak": "legenda", "naziv": "Zlatni Mate", "opis": "Zlatan od glave do pete.\nKulen je i dalje vrijedniji." },
+    { "id": "odijelo", "zavrsetak": "junak", "naziv": "Svatovsko odijelo", "opis": "S ružmarinom na reveru.\nVratiti do ponedjeljka." },
+    { "id": "dres", "zavrsetak": "brat", "naziv": "Kockasti dres", "opis": "Dio kulena pojela je Hrvatska,\npa je red da i ti igraš za nju." },
+    { "id": "spaga", "zavrsetak": "spaga", "naziv": "Mate od špage", "opis": "Kulena više nema,\nali špage je bilo za cijelog čovjeka." },
+    { "id": "kuhar", "zavrsetak": "gulas", "naziv": "Ponoćni kuhar", "opis": "Kapa je visoka, a gulaš je gust.\nNitko ne pita koliko je sati." },
+    { "id": "perac", "zavrsetak": "sudje", "naziv": "Kralj suđa", "opis": "Žute rukavice i pjena u kosi.\nJozo i dalje nije zadovoljan." }
+  ]
+}

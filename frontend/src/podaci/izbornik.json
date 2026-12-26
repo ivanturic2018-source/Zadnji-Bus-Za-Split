@@ -26,6 +26,12 @@
       "stanje": "{broj} od {ukupno}",
       "opis": "Mamina vitrina: što je Mate pronašao\ni kako je sve završilo."
     },
+    {
+      "id": "odjeca",
+      "natpis": "Matina odjeća",
+      "stanje": "{broj} od {ukupno}",
+      "opis": "Svaki završetak igre otključa\nnovu odjeću za Matu."
+    },
     { "id": "postavke", "natpis": "Postavke", "opis": "Glasnoća, brzina teksta\ni lakše mini igre." }
   ],
   "zakljucano": { "stanje": "zaključano", "opis": "Prvo jednom dovedi Matu do kraja puta.\nTek se onda otključa." },

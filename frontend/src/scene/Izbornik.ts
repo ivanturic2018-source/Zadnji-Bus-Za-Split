@@ -12,6 +12,8 @@ import { pokaziGumbe } from '../sustavi/dodir';
 import { Prizor, podaciMjesta } from '../sustavi/mjesto';
 import { ucitajIgru, type SpremljenaIgra, type Zapis } from '../sustavi/spremanje';
 import { igra } from '../sustavi/stanje';
+import { ODJECA, otkljucana } from '../sustavi/odjeca';
+import { popuni } from '../sustavi/tekst';
 import { danISat } from '../sustavi/vrijeme';
 import { nakonMiniIgre } from '../sustavi/tajna';
 import { imaVoznju, nazivMjesta } from '../sustavi/voznje';
@@ -21,6 +23,7 @@ import { glazba } from '../sustavi/zvuk';
 
 const PLOCA_X = 8;
 const STUPACA = 11;
+const MATE = { x: 184, y: 153 };
 
 interface StavkaIzbornika extends Stavka {
   opis: string;
@@ -46,6 +49,9 @@ export class Izbornik extends Phaser.Scene {
     const mjesto = podaciMjesta('vukovar');
     new Prizor(this, 'vukovar', 0);
     if (mjesto.bus) this.add.sprite(mjesto.bus.x, mjesto.bus.y, 'bus', 0).setOrigin(0, 1);
+
+    // Mate čeka u odjeći koju je igrač odabrao.
+    this.add.sprite(MATE.x, MATE.y, 'mate').setOrigin(0.5, 1).play('mate-stoji');
 
     this.opis = napisi(this, PLOCA_X + 2, 156, '', OSNOVNE.krema).setLineSpacing(-1);
     this.ploca = this.add.container(PLOCA_X, 0);
@@ -78,6 +84,10 @@ export class Izbornik extends Phaser.Scene {
         const ukupno = karta.ruta.length + zavrseci.length;
         return { ...stavka, stanje: stavka.stanje!.replace('{broj}', `${broj}`).replace('{ukupno}', `${ukupno}`) };
       }
+      if (stavka.id === 'odjeca') {
+        const vrijednosti = { broj: ODJECA.filter(otkljucana).length, ukupno: ODJECA.length };
+        return { ...stavka, stanje: popuni(stavka.stanje!, vrijednosti) };
+      }
       return stavka;
     });
   }
@@ -101,6 +111,8 @@ export class Izbornik extends Phaser.Scene {
     const { zapis } = this;
     if (id === 'suveniri') {
       this.scene.start('Zbirka');
+    } else if (id === 'odjeca') {
+      this.scene.start('Garderoba');
     } else if (id === 'ljestvica') {
       this.scene.start('Ljestvica');
     } else if (id === 'postavke') {

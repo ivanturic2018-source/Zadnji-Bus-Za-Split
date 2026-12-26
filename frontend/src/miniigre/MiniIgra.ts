@@ -17,6 +17,8 @@ import { glazbaMjesta, glazbaZadatka, sviraj } from '../sustavi/zvuk';
 const { zajednicko } = tekstovi;
 export type ImeMiniIgre = Exclude<keyof typeof tekstovi, 'zajednicko'>;
 
+const HOD = ['mate-hoda', 'mate-trci'];
+
 export const kljucMiniIgre = (ime: ImeMiniIgre) => `mini-${ime}`;
 
 /**
@@ -99,6 +101,10 @@ export abstract class MiniIgra<I extends ImeMiniIgre> extends Phaser.Scene {
 
   protected zavrsi(ocjena: Ocjena): void {
     this.traje = false;
+    // Tko je na kraju još hodao stane, da ne korača na mjestu dok se čita ocjena.
+    for (const lik of this.children.list) {
+      if (lik instanceof Phaser.GameObjects.Sprite && HOD.includes(lik.anims.getName())) lik.play('mate-stoji');
+    }
     this.javiOcjenu(ocjena);
   }
 

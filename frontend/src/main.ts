@@ -10,6 +10,7 @@ import { Picigin } from './miniigre/Picigin';
 import { Skale } from './miniigre/Skale';
 import { Traktor } from './miniigre/Traktor';
 import { TriTanjura } from './miniigre/TriTanjura';
+import { Garderoba } from './scene/Garderoba';
 import { Izbornik } from './scene/Izbornik';
 import { Karta } from './scene/Karta';
 import { Komentar } from './scene/Komentar';
@@ -67,6 +68,7 @@ const igra = new Phaser.Game({
     Izbornik,
     Uvod,
     Tajna,
+    Garderoba,
     Zbirka,
     Ljestvica,
     Putnik,

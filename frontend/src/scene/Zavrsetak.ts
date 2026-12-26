@@ -1,23 +1,30 @@
+import { presvuciMatu } from '../grafika/registar';
+import tekstoviOdjece from '../podaci/odjeca.json';
 import varazdin from '../podaci/varazdin.json';
 import podaci from '../podaci/zavrseci.json';
 import { ponudi } from '../sucelje/ponudi';
 import { cekaj } from '../sucelje/Zatamnjenje';
+import { odjecaZa, zapamtiOdjecu } from '../sustavi/odjeca';
 import { igra } from '../sustavi/stanje';
 import type { Redak } from '../sustavi/razgovori';
 import { ima } from '../sustavi/tajna';
-import { dodajUZbirku } from '../sustavi/zbirka';
+import { popuni } from '../sustavi/tekst';
+import { dodajUZbirku, ucitajZbirku } from '../sustavi/zbirka';
 import { mamaPamti, odaberiZavrsetak, type Zavrsetak as PodaciZavrsetka } from '../sustavi/zavrsetak';
 import { sviraj } from '../sustavi/zvuk';
 import { Prica } from './Prica';
 
 /** Jedan od šest završetaka, prema tome kad je Mate stigao i s koliko kulena. */
 export class Zavrsetak extends Prica {
+  private prviPut = false;
+
   constructor() {
     super('Zavrsetak');
   }
 
   create(): void {
     const kraj = odaberiZavrsetak(igra.sada);
+    this.prviPut = !ucitajZbirku().zavrseci.includes(kraj.id);
     dodajUZbirku('zavrseci', kraj.id);
     this.postavi(kraj.pozornica);
     void this.odigraj(kraj);
@@ -38,7 +45,28 @@ export class Zavrsetak extends Prica {
     for (const vojnik of straza) this.tweens.add({ targets: vojnik, y: y - 3, duration: 140, yoyo: true });
   }
 
-  private async odigraj({ naziv, pozornica, dijelovi, kartica }: PodaciZavrsetka): Promise<void> {
+  /** Prvi put viđen završetak otključa odjeću, a može se i odmah obući. */
+  private async otkljucajOdjecu(zavrsetak: string): Promise<void> {
+    const odjeca = this.prviPut && odjecaZa(zavrsetak);
+    if (!odjeca) return;
+    sviraj('uspjeh');
+    const { naslov, tekst, obuci, kasnije } = tekstoviOdjece.nova;
+    const odabir = await ponudi(this, this.kontrole, {
+      naslov: popuni(naslov, odjeca),
+      tekst,
+      mogucnosti: [
+        { id: 'obuci', natpis: obuci },
+        { id: 'kasnije', natpis: kasnije },
+      ],
+    });
+    if (odabir === 'kasnije') return;
+    zapamtiOdjecu(odjeca.id);
+    presvuciMatu(this);
+    this.slavi();
+    await cekaj(this, 1200);
+  }
+
+  private async odigraj({ id, naziv, pozornica, dijelovi, kartica }: PodaciZavrsetka): Promise<void> {
     await cekaj(this, 900);
     for (const { slavlje, redci } of dijelovi) {
       if (slavlje) this.slavi();
@@ -53,6 +81,7 @@ export class Zavrsetak extends Prica {
       tekst: kartica,
       mogucnosti: [{ id: 'dalje', natpis: podaci.kartica.gumb }],
     });
+    await this.otkljucajOdjecu(id);
     await this.tama.zatamni();
     this.scene.start('Obrat');
   }

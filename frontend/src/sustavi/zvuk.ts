@@ -89,13 +89,14 @@ export function svirajOrgulje(visina: number, trajanje: number): void {
 
 /**
  * Koraci u ritmu Matinog hoda i trka: čuju se kad stopalo dotakne tlo.
+ * Ne čuju se dok se Mate ne vidi, npr. kad uđe u tramvaj.
  * @param naTlu Dok je Mate u zraku, koraka nema.
  */
 export function dodajKorake(mate: Phaser.GameObjects.Sprite, naTlu: () => boolean = () => true): void {
   mate.on('animationupdate', (animacija: Phaser.Animations.Animation, kadar: Phaser.Animations.AnimationFrame) => {
     const hoda = animacija.key === 'mate-hoda' || animacija.key === 'mate-trci';
     // Kadrovi se broje od 1, a u prvom i trećem je noga ispružena.
-    if (hoda && kadar.index % 2 === 1 && naTlu()) sviraj('korak', kadar.index === 1 ? 1 : 1.2);
+    if (hoda && kadar.index % 2 === 1 && mate.visible && naTlu()) sviraj('korak', kadar.index === 1 ? 1 : 1.2);
   });
 }
 

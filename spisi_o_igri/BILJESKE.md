@@ -89,7 +89,9 @@ Uz to rade:
 - tajni Varaždin 1776: otključavanje na Trgu, zlatni tramvaj, grad, mini igra "Kante", anđeosko pero i posljedice do kraja igre
 - pomoć za tajni level u izborniku, zaključana do prve prijeđene igre
 - komentar na igru nakon upisa na ljestvicu i mapa `feedback/` u koju se komentari preuzimaju
-- 161 automatski test u `frontend/testovi/` i 96 u `backend/testovi/`
+- Matina odjeća: sedam kompleta, šest ih se otključava završecima, a bira se u glavnom izborniku
+- sitni posao u svakom mjestu je kratka igra (do 15 sekundi), svaka s drugim načinom igranja
+- 170 automatskih testova u `frontend/testovi/` i 96 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -150,6 +152,9 @@ Uz to rade:
 - Kad Jozo probudi Matu, energija se vraća na 40.
 - Mama zove kad Mate prvi put prođe određenu točku; propušten poziv ne može se nadoknaditi.
 - Karta se sama zatvori nakon par sekundi ili na E.
+- Sitni poslovi: uspjeh donosi 10 €, a neuspjeh 5 €; vrijeme i energija su isti. "Ne sad" ne košta ništa. Ne ulaze u bodove ni na ljestvicu. Igra se odvija usred mjesta (`frontend/src/poslovi/`), a brojke i tekstovi su u `podaci/poslovi.json`.
+- Odjeća se otključava iz već skupljenih završetaka, pa vrijede i oni od prije: Legenda daje Zlatnog Matu, Junak svadbe odijelo, Dobar brat kockasti dres, Čuvar špage Matu od špage, Ponoćni gulaš kuhara, a Pranje suđa Kralja suđa. Mijenja samo izgled. Opis je u `podaci/odjeca.json`, a crteži u `grafika/odjeca.ts`.
+- Koraci se čuju samo dok se Mate vidi, pa u tramvaju utihnu, a na kraju mini igre stane.
 - Uvodna priča pokrene se prije svake nove igre. U izborniku više nema svoju stavku. Preskače se na Esc ili dodirom na "Preskoči".
 - "Secret Level" je u izborniku od početka, ali zaključan do prvog završetka (bilo kojeg). Otključan pokazuje tri koraka do Varaždina, a zvjezdice pokazuju što je u spremljenoj igri već obavljeno. Tekst je u `frontend/src/podaci/tajna.json`, a pravila u `sustavi/trag.ts`.
 - U uvodu vrijeme pokazuje preklopna ploča iz naslova igre. Zadnji kadar završi u 17:59, pa se igra nastavi točno kad bus ode u 18:00. Kadrovi i tekst su u `frontend/src/podaci/uvod.json`, a kuhinja tete Kate u `grafika/uvod.ts`.
@@ -165,6 +170,8 @@ Uz to rade:
 - Brojke mini igara su u `frontend/src/podaci/miniigre.json`, u odjeljku svake igre; `lakse` sadrži samo ono što je u lakšoj inačici drukčije.
 - Upute u toj datoteci same preuzmu brojke, npr. `{trajanje}` u "Ovcama" i "Skalama".
 - Cijene radnji i brzina hodanja su u `pravila.json`, a natpisi karte, izbora i trake sa stanjem u `sucelje.json`.
+
+- Sitni poslovi, automatski igrač s ljudskim zakašnjenjem: pladanj i staklo uspiju u oko tri četvrtine pokušaja, a ostali gotovo uvijek. Čovjek ih još nije sve odigrao.
 
 **Po mjestima**
 

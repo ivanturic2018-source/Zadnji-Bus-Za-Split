@@ -88,6 +88,8 @@ Za vlastitu kopiju na drugom računu napravi bazu s `npx.cmd wrangler d1 create`
 
 Prije svake nove igre pokrene se kratka uvodna priča. Dalje se ide na E ili dodirom, a preskače se na Esc ili dodirom na "Preskoči". "Secret Level" u glavnom izborniku pomaže pronaći tajni level, a otključa se nakon prve prijeđene igre.
 
+U svakom mjestu ima i sitan posao: kratka igra do 15 sekundi kojom Mate zaradi. Svaki završetak otključa novu odjeću, a bira se u glavnom izborniku pod "Matina odjeća".
+
 Nakon kraja igre rezultat se može upisati na ljestvicu, a zatim ostaviti komentar na igru. Oboje se može preskočiti.
 
 Igra se sprema sama: pri dolasku u mjesto, nakon svake dovršene radnje u njemu i nakon svake mini igre. "Nastavi" vraća tamo gdje je Mate stao.

@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import slike from 'virtual:slike';
 import likovi from '../podaci/likovi.json';
+import { odabrana } from '../sustavi/odjeca';
 import * as brod from './brod';
 import * as dalmacija from './dalmacija';
 import * as gospic from './gospic';
@@ -17,9 +18,11 @@ import {
 } from './likovi';
 import { nacrtajNebo } from './nebo';
 import { nacrtajOsobu, nacrtajPortret, type Izgled } from './osobe';
+import { nacrtajPortretMate, STILOVI } from './odjeca';
 import * as osijek from './osijek';
 import { KADAR_OKRET, PLOCICA, nacrtajPlocicu, nacrtajPlocu } from './ploca';
 import { Platno } from './platno';
+import * as poslovi from './poslovi';
 import * as putem from './putem';
 import * as rijeka from './rijeka';
 import * as split from './split';
@@ -39,7 +42,7 @@ interface Slika {
   crtaj: (p: Platno, kadar: number) => void;
 }
 
-export const PLOCA_IZBORNIKA = { sirina: 168, visina: 125, nosac: 6 };
+export const PLOCA_IZBORNIKA = { sirina: 168, visina: 138, nosac: 6 };
 export const PLOCA_PAUZE = { sirina: 128, visina: 67, nosac: 52 };
 export const PLOCA_POSTAVKI = { sirina: 216, visina: 118, nosac: 24 };
 export const PLOCA_RAZGOVORA = { sirina: 304, visina: 50, nosac: 3 };
@@ -69,7 +72,7 @@ function saSvjetlima(
  * npr. "mate.png" istih dimenzija, igra koristi nju umjesto crteža iz koda.
  */
 const SLIKE: Record<string, Slika> = {
-  mate: { sirina: 16, visina: 24, kadrova: BROJ_KADROVA_MATE, crtaj: nacrtajMatu },
+  mate: { sirina: 16, visina: 24, kadrova: BROJ_KADROVA_MATE, crtaj: (p, kadar) => nacrtajMatu(p, kadar, STILOVI[odabrana()]) },
   jozo: { sirina: 16, visina: 16, kadrova: 4, crtaj: nacrtajJozu },
   'portret-jozo': { sirina: 32, visina: 32, crtaj: nacrtajPortretJoze },
   kokos: { sirina: 12, visina: 11, kadrova: 3, crtaj: nacrtajKokos },
@@ -319,6 +322,30 @@ const SLIKE: Record<string, Slika> = {
   'uvod-stol': { ...uvod.UVOD_STOL, crtaj: uvod.nacrtajUvodStol },
   'uvod-misao': { ...uvod.UVOD_MISAO, crtaj: uvod.nacrtajUvodMisao },
 
+  kokosinjac: { sirina: 320, visina: 180, crtaj: poslovi.nacrtajKokosinjac },
+  jaje: { sirina: 7, visina: 9, crtaj: poslovi.nacrtajJaje },
+  'jaje-razbijeno': { sirina: 16, visina: 6, crtaj: poslovi.nacrtajRazbijenoJaje },
+  salica: { sirina: 9, visina: 7, crtaj: poslovi.nacrtajSalicu },
+  prolivena: { sirina: 9, visina: 7, crtaj: poslovi.nacrtajProlivenu },
+  soferka: { sirina: 320, visina: 180, crtaj: poslovi.nacrtajSoferku },
+  spuzva: { sirina: 26, visina: 18, crtaj: poslovi.nacrtajSpuzvu },
+  letak: { sirina: 8, visina: 10, crtaj: poslovi.nacrtajLetak },
+  vreca: { sirina: 20, visina: 11, crtaj: poslovi.nacrtajVrecu },
+  strelica: { sirina: 15, visina: 15, kadrova: 8, crtaj: poslovi.nacrtajStrelicu },
+  busen: { sirina: 26, visina: 22, kadrova: 5, crtaj: poslovi.nacrtajBusen },
+  rajcica: { sirina: 13, visina: 14, crtaj: poslovi.nacrtajRajcicu },
+  smokva: { sirina: 13, visina: 15, crtaj: poslovi.nacrtajSmokvu },
+  gajba: { sirina: 48, visina: 24, crtaj: poslovi.nacrtajGajbu },
+  'mreza-velika': { sirina: 200, visina: 104, crtaj: poslovi.nacrtajVelikuMrezu },
+  'rupa-mreza': { sirina: 31, visina: 31, crtaj: poslovi.nacrtajRupuUMrezi },
+  zakrpa: { sirina: 31, visina: 31, crtaj: poslovi.nacrtajZakrpu },
+  igla: { sirina: 15, visina: 15, crtaj: poslovi.nacrtajIglu },
+  ribica: { sirina: 13, visina: 7, crtaj: poslovi.nacrtajRibicu },
+  prsti: { sirina: 11, visina: 9, crtaj: poslovi.nacrtajPrste },
+  perje: { sirina: 16, visina: 10, crtaj: poslovi.nacrtajPerje },
+  stolac: { sirina: 18, visina: 25, kadrova: 2, crtaj: poslovi.nacrtajStolac },
+  'oznaka-stolice': { sirina: 22, visina: 7, crtaj: poslovi.nacrtajOznakuStolice },
+
   soba: { sirina: 320, visina: 180, crtaj: vitrina.nacrtajSobu },
   polica: { sirina: vitrina.POLICA.sirina, visina: vitrina.POLICA.visina, crtaj: vitrina.nacrtajPolicu },
   'suvenir-nepoznat': { sirina: 32, visina: 32, crtaj: vitrina.nacrtajPraznuPolicu },
@@ -371,6 +398,13 @@ for (const [ime, izgled] of [...izgledi, ...Object.entries(VARIJANTE)]) {
       crtaj: (p, kadar) => nacrtajOsobu(p, izgled, kadar),
     };
   }
+}
+
+// Mate u razgovoru nosi isto što i na mapi.
+SLIKE['portret-mate']!.crtaj = (p, kadar) => nacrtajPortretMate(p, kadar, odabrana());
+
+for (const [ime, { naStriku }] of Object.entries(STILOVI)) {
+  SLIKE[`odjeca-${ime}`] = { sirina: 22, visina: 26, crtaj: naStriku };
 }
 
 dalmacija.BOJE_TONOVA.forEach((_, i) => {
@@ -428,11 +462,22 @@ export function nacrtajOstale(scena: Phaser.Scene): void {
     if (scena.textures.exists(ime)) continue;
     const kadrova = slika.kadrova ?? 1;
     const tekstura = scena.textures.createCanvas(ime, slika.sirina * kadrova, slika.visina)!;
-    const platno = new Platno(tekstura.context);
-    for (let i = 0; i < kadrova; i++) {
-      platno.pomaknuto(i * slika.sirina, 0, (p) => slika.crtaj(p, i));
-      if (slika.kadrova) tekstura.add(i, 0, i * slika.sirina, 0, slika.sirina, slika.visina);
-    }
-    tekstura.refresh();
+    for (let i = 0; slika.kadrova && i < kadrova; i++) tekstura.add(i, 0, i * slika.sirina, 0, slika.sirina, slika.visina);
+    nacrtajKadrove(tekstura, slika);
+  }
+}
+
+function nacrtajKadrove(tekstura: Phaser.Textures.CanvasTexture, slika: Slika): void {
+  const platno = new Platno(tekstura.context);
+  tekstura.context.clearRect(0, 0, tekstura.width, tekstura.height);
+  for (let i = 0; i < (slika.kadrova ?? 1); i++) platno.pomaknuto(i * slika.sirina, 0, (p) => slika.crtaj(p, i));
+  tekstura.refresh();
+}
+
+/** Nakon presvlačenja: ista slika, pa se Mate promijeni odmah i svugdje. PNG zamjena ostaje kakva jest. */
+export function presvuciMatu(scena: Phaser.Scene): void {
+  for (const ime of ['mate', 'portret-mate']) {
+    const tekstura = scena.textures.get(ime);
+    if ('context' in tekstura) nacrtajKadrove(tekstura as Phaser.Textures.CanvasTexture, SLIKE[ime]!);
   }
 }

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { jeDrzan, naGumb, pokaziGumbe, prikazaniGumbi, type Gumb } from './dodir';
 
 type Tipke = Record<
-  'lijevo' | 'desno' | 'gore' | 'dolje' | 'a' | 'd' | 'w' | 's' | 'trk',
+  'lijevo' | 'desno' | 'gore' | 'dolje' | 'a' | 'd' | 'w' | 's' | 'trk' | 'e' | 'razmaknica' | 'enter',
   Phaser.Input.Keyboard.Key
 >;
 type Pritisak = 'radnja' | 'pauza' | 'gore' | 'dolje';
@@ -60,6 +60,9 @@ export class Kontrole {
       w: k.W,
       s: k.S,
       trk: k.SHIFT,
+      e: k.E,
+      razmaknica: k.SPACE,
+      enter: k.ENTER,
     }) as Tipke;
     tipkovnica.addCapture([k.SPACE, k.UP, k.DOWN]);
     // Phaser sam uklanja slušače tipkovnice kad se scena ugasi, a događaje scene ne.
@@ -100,6 +103,12 @@ export class Kontrole {
 
   get trci(): boolean {
     return this.tipke.trk.isDown || jeDrzan('trk');
+  }
+
+  /** Dok se drži E, razmaknica, Enter ili gumb na ekranu. */
+  get drziRadnju(): boolean {
+    const { e, razmaknica, enter } = this.tipke;
+    return e.isDown || razmaknica.isDown || enter.isDown || jeDrzan('radnja');
   }
 
   /** E, razmaknica ili Enter; svaki pritisak vrijedi jednom. */

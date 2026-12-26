@@ -6,18 +6,22 @@ import { napraviVozilo } from '../grafika/napraviVozilo';
 import type { Vozilo } from '../grafika/Vozilo';
 import { Zaprega } from '../grafika/Zaprega';
 import { kljucMiniIgre, type ImeMiniIgre } from '../miniigre/MiniIgra';
+import tekstoviPoslova from '../podaci/poslovi.json';
 import pravila from '../podaci/pravila.json';
 import varazdin from '../podaci/varazdin.json';
+import type { Posao } from '../poslovi/Posao';
+import { napraviPosao } from '../poslovi/poslovi';
 import { DUBINA } from '../sucelje/dubine';
 import { Kisa } from '../sucelje/Kisa';
 import { OkvirRazgovora } from '../sucelje/OkvirRazgovora';
 import { opisUcinka, ponudi } from '../sucelje/ponudi';
 import { TrakaStanja } from '../sucelje/TrakaStanja';
 import { cekaj, Zatamnjenje } from '../sucelje/Zatamnjenje';
-import { igraSeDodirom } from '../sustavi/dodir';
+import { igraSeDodirom, pokaziGumbe, prikazaniGumbi } from '../sustavi/dodir';
 import { SIRINA, VISINA } from '../sustavi/ekran';
 import { Kontrole } from '../sustavi/kontrole';
 import { Prizor, podaciMjesta, type ImeMjesta, type PodaciMjesta } from '../sustavi/mjesto';
+import { postavke } from '../sustavi/postavke';
 import { nedostaje, ucinak, zbroji, type Nacin, type Ucinak } from '../sustavi/pravila';
 import {
   opciTekstovi,
@@ -103,6 +107,8 @@ export class Mjesto extends Phaser.Scene {
   private dostava?: Vozilo;
   /** Bus koji čeka da mu Mate priđe pa da ode. */
   private bus?: Phaser.GameObjects.Sprite;
+  /** Kratka igra dok Mate radi sitan posao. */
+  private posao?: { igra: Posao; odX: number };
   /** Točan položaj; lik se crta na cijelim pikselima. */
   private x = 0;
   /** Traje razgovor ili neka radnja, pa Mate ne može hodati. */
@@ -124,6 +130,7 @@ export class Mjesto extends Phaser.Scene {
     this.uvod = undefined;
     this.polazak = undefined;
     this.dostava = undefined;
+    this.posao = undefined;
     glazbaMjesta(ime);
     if (nastavak === undefined) spremiIgru({ mjesto: ime, gotovaMiniIgra: false, stanje: igra.sada });
 
@@ -172,6 +179,7 @@ export class Mjesto extends Phaser.Scene {
     const dt = Math.min(delta, 50) / 1000;
 
     if (this.uvod) this.odigrajUvod(dt);
+    else if (this.posao) this.radi(dt);
     else if (this.zauzet) this.vodiRazgovor(dt);
     else this.hodaj(dt);
 
@@ -306,7 +314,7 @@ export class Mjesto extends Phaser.Scene {
         vrh: tlo - 40,
         uputa: hrana.uputa,
         cijena: opisUcinka(ucinak('hrana')),
-        radnja: () => this.usput('hrana'),
+        radnja: () => this.pojedi(),
       });
     }
     if (!igra.obavljeno(this.ime, 'posao')) {
@@ -315,7 +323,7 @@ export class Mjesto extends Phaser.Scene {
         vrh: tlo - 17,
         uputa: posao.uputa,
         cijena: opisUcinka(ucinak('posao')),
-        radnja: () => this.usput('posao'),
+        radnja: () => this.zaradi(),
       });
     }
     if (this.sjaj) {
@@ -431,18 +439,82 @@ export class Mjesto extends Phaser.Scene {
     await this.razgovor.prikazi(izbor[odabir].poslije);
   }
 
-  /** Kava ili sitni posao, jednom po mjestu. */
-  private async usput(sto: 'hrana' | 'posao'): Promise<void> {
-    const manjak = nedostaje(igra.sada, ucinak(sto));
+  /** Nešto za pojesti, jednom po mjestu. */
+  private async pojedi(): Promise<void> {
+    const manjak = nedostaje(igra.sada, ucinak('hrana'));
     if (manjak) {
       await this.razgovor.prikazi([{ tko: null, tekst: opciTekstovi.nedostaje[manjak] }]);
       return;
     }
-    const { prizor, poslije } = this.tekstovi.tocke[sto];
-    igra.zabiljezi(this.ime, sto);
-    if (sto === 'posao') this.prizor.sakrij(this.mjesto.tocke.posaoSlika);
-    await this.obavi(ucinak(sto), prizor);
+    const { prizor, poslije } = this.tekstovi.tocke.hrana;
+    igra.zabiljezi(this.ime, 'hrana');
+    await this.obavi(ucinak('hrana'), prizor);
     if (poslije.length) await this.razgovor.prikazi(poslije);
+  }
+
+  /** Sitan posao je kratka igra; tko ne uspije, dobije pola plaće. */
+  private async zaradi(): Promise<void> {
+    const uspjeh = await this.igrajPosao();
+    if (uspjeh === undefined) return;
+    const { prizor, poslije } = uspjeh ? this.tekstovi.tocke.posao : (tekstoviPoslova[this.ime].neuspjeh as { prizor: string; poslije: Redak[] });
+    igra.zabiljezi(this.ime, 'posao');
+    // Ostaje mrak iz igre, pa se samo ispiše kako je prošlo.
+    await this.obavi(ucinak(uspjeh ? 'posao' : 'posaoLose'), prizor);
+    await this.razgovor.prikazi(poslije);
+  }
+
+  /** Vraća je li uspio, ili ništa ako je igrač odustao prije početka. */
+  private async igrajPosao(): Promise<boolean | undefined> {
+    const { kreni, kasnije } = tekstoviPoslova.zajednicko;
+    await this.tama.zatamni();
+    this.mate.setVisible(false);
+    const posao = napraviPosao(this.ime, {
+      scena: this,
+      kontrole: this.kontrole,
+      lakse: postavke().lakseMiniIgre,
+      svjetlo: this.prizor.svjetlo,
+    });
+    const { posaoSlika } = this.mjesto.tocke;
+    const glumac = this.osobe.find(({ lik }) => lik === posao.glumi)?.slika.setVisible(false);
+    this.prizor.sakrij(posaoSlika);
+    const odX = this.x;
+    const gumbi = prikazaniGumbi();
+    pokaziGumbe(posao.gumbi);
+    this.posao = { igra: posao, odX };
+    await this.tama.razvedri();
+
+    const odabir = await ponudi(this, this.kontrole, {
+      naslov: this.tekstovi.tocke.posao.uputa,
+      tekst: posao.upute,
+      mogucnosti: [
+        { id: 'kreni', natpis: kreni },
+        { id: 'kasnije', natpis: kasnije },
+      ],
+    });
+    this.kontrole.otpusti();
+    let uspjeh: boolean | undefined;
+    if (odabir === 'kreni') {
+      uspjeh = await posao.igraj();
+      await cekaj(this, 1000);
+    }
+    await this.tama.zatamni();
+    posao.unisti();
+    this.posao = undefined;
+    this.x = odX;
+    this.mate.setVisible(true);
+    glumac?.setVisible(true);
+    pokaziGumbe(gumbi);
+    if (uspjeh === undefined) {
+      this.prizor.pokazi(posaoSlika);
+      await this.tama.razvedri();
+    }
+    return uspjeh;
+  }
+
+  private radi(dt: number): void {
+    const { igra: posao, odX } = this.posao!;
+    posao.osvjezi(dt);
+    this.x = Phaser.Math.Clamp(odX + posao.pomak, RUB, this.mjesto.sirina - RUB);
   }
 
   private async uzmiSuvenir(): Promise<void> {

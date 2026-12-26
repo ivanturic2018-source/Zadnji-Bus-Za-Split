@@ -1,6 +1,6 @@
 import type { Glazbalo, Nota, Udaraljka } from './melodija';
 
-export type Zvuk = 'korak' | 'razgovor' | 'novac' | 'kulen' | 'mobitel' | 'uspjeh' | 'neuspjeh' | 'pijetao';
+export type Zvuk = 'korak' | 'razgovor' | 'novac' | 'kulen' | 'mobitel' | 'uspjeh' | 'neuspjeh' | 'pijetao' | 'pogodak' | 'promasaj';
 
 interface Ton {
   od: number;
@@ -105,6 +105,13 @@ export function odsvirajZvuk(zvuk: BaseAudioContext, cilj: AudioNode, ime: Zvuk,
       [349.2, 329.6, 311.1].forEach((od, i) =>
         t({ od, do: i === 2 ? od * 0.8 : od, trajanje: i === 2 ? 0.55 : 0.18, glasnoca: 0.21, prigusi: 1500, nakon: i * 0.2 }),
       );
+      break;
+    case 'pogodak':
+      t({ od: 784, trajanje: 0.06, glasnoca: 0.13, val: 'triangle' });
+      t({ od: 1175, trajanje: 0.11, glasnoca: 0.13, val: 'triangle', nakon: 0.05 });
+      break;
+    case 'promasaj':
+      t({ od: 210, do: 120, trajanje: 0.16, glasnoca: 0.22, prigusi: 900 });
       break;
     case 'pijetao':
       // Ku-ku-ri-kuuu

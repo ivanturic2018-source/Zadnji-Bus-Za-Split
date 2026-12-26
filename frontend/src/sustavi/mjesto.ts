@@ -130,6 +130,11 @@ export class Prizor {
     for (const slika of slike) this.predmeti.get(slika)?.setVisible(false);
   }
 
+  /** Vraća sakriveni predmet, npr. kad Mate ipak odustane od posla. */
+  pokazi(slika: string): void {
+    this.predmeti.get(slika)?.setVisible(true);
+  }
+
   /** Pomiče kazaljke na satu i po potrebi mijenja nebo i svjetlo. */
   postaviVrijeme(minute: number): void {
     if (this.mjesto.sat) nacrtajKazaljke(this.kazaljke, this.mjesto.sat, sat(minute));

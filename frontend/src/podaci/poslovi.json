@@ -1,0 +1,178 @@
+{
+  "zajednicko": {
+    "kreni": "Ajmo",
+    "kasnije": "Ne sad",
+    "preostalo": "Još {sekundi} s",
+    "uspjeh": "Uspjelo!",
+    "neuspjeh": "Nije baš uspjelo."
+  },
+  "vukovar": {
+    "upute": "Kokoši nesu bez reda. Strelicama nosi košaru i lovi jaja.\nTrebaš ih {cilj} od {ukupno}.",
+    "uputeDodir": "Kokoši nesu bez reda. Nosi košaru lijevo i desno i lovi jaja.\nTrebaš ih {cilj} od {ukupno}.",
+    "gumbi": ["lijevo", "desno"],
+    "trajanje": 15,
+    "cilj": 8,
+    "ukupno": 12,
+    "brojac": "Jaja: {broj} / {cilj}",
+    "razmak": 1.12,
+    "najava": 0.5,
+    "brzina": 150,
+    "hvat": 12,
+    "lakse": { "hvat": 18, "cilj": 6 },
+    "neuspjeh": {
+      "prizor": "Više je jaja bilo na podu nego u košari.\nKokoši su to pažljivo zapamtile.",
+      "poslije": [{ "tko": "kata", "tekst": "Nema veze, bit će kajgane. Evo ti pet eura za trud." }]
+    }
+  },
+  "osijek": {
+    "upute": "Nosi pladanj preko terase. Kad se nagne, vuci na drugu stranu.\nNa kraju moraju ostati barem {cilj} kave od {ukupno}.",
+    "uputeDodir": "Nosi pladanj preko terase. Kad se nagne, vuci na drugu stranu.\nNa kraju moraju ostati barem {cilj} kave od {ukupno}.",
+    "gumbi": ["lijevo", "desno"],
+    "trajanje": 12,
+    "cilj": 3,
+    "ukupno": 5,
+    "brojac": "Kava: {broj} / {ukupno}",
+    "hod": 20,
+    "pad": 2.4,
+    "ruka": 4.4,
+    "trzaj": 1.5,
+    "lakse": { "pad": 1.7, "trzaj": 1 },
+    "neuspjeh": {
+      "prizor": "Kava je stigla do svih stolova.\nUglavnom po stolnjacima.",
+      "poslije": [{ "tko": "zvonko", "tekst": "Sad znaš kako je meni. Evo pet eura, i uzmi krpu." }]
+    }
+  },
+  "slavonski-brod": {
+    "upute": "Strelicama ili mišem vuci spužvu preko stakla.\nMora biti čisto barem {cilj} %, a imaš {trajanje} sekundi.",
+    "uputeDodir": "Prstom vuci spužvu preko stakla.\nMora biti čisto barem {cilj} %, a imaš {trajanje} sekundi.",
+    "gumbi": [],
+    "trajanje": 12,
+    "cilj": 90,
+    "ukupno": 100,
+    "brojac": "Čisto: {broj} %",
+    "brzina": 170,
+    "spuzva": 13,
+    "lakse": { "spuzva": 17 },
+    "neuspjeh": {
+      "prizor": "Staklo je sad prljavo na novi način.\nVozač je upalio brisače i uzdahnuo.",
+      "poslije": [{ "tko": "snjezana", "tekst": "Vidi se cesta, ne vidi se kamo vodi. Evo pet eura." }]
+    }
+  },
+  "zagreb": {
+    "upute": "Pritisni E kad ti je prolaznik točno ispred.\nPodijeli barem {cilj} letaka. Prođe ih {ukupno}, i svima se žuri.",
+    "uputeDodir": "Pritisni E ili dodirni ekran kad ti je prolaznik točno ispred.\nPodijeli barem {cilj} letaka. Prođe ih {ukupno}, i svima se žuri.",
+    "gumbi": ["radnja"],
+    "trajanje": 15,
+    "cilj": 7,
+    "ukupno": 10,
+    "brojac": "Letci: {broj} / {cilj}",
+    "razmak": 1.15,
+    "brzinaLjudi": { "od": 70, "do": 125 },
+    "doseg": 12,
+    "zbunjen": 0.45,
+    "lakse": { "doseg": 18, "brzinaLjudi": { "od": 55, "do": 95 } },
+    "neuspjeh": {
+      "prizor": "Najviše letaka uzeo je vjetar.\nJedini se nije žurio.",
+      "poslije": [{ "tko": "petra", "tekst": "Evo pet eura. Ostatak letaka ću prespavati." }]
+    }
+  },
+  "karlovac": {
+    "upute": "Vreća je teška. Naizmjence pritišći lijevo i desno za svaki korak.\nPrenesi {cilj} vreće za {trajanje} sekundi.",
+    "uputeDodir": "Vreća je teška. Naizmjence dodiruj lijevo i desno za svaki korak.\nPrenesi {cilj} vreće za {trajanje} sekundi.",
+    "gumbi": ["lijevo", "desno"],
+    "trajanje": 14,
+    "cilj": 3,
+    "ukupno": 3,
+    "brojac": "Vreće: {broj} / {cilj}",
+    "korak": 17,
+    "povratak": 0.4,
+    "lakse": { "korak": 24 },
+    "neuspjeh": {
+      "prizor": "Jedna je vreća pukla na pola puta.\nPatke još uvijek kišu.",
+      "poslije": [{ "tko": "visnja", "tekst": "Polako, dušo, nije to kulen. Evo pet eura." }]
+    }
+  },
+  "rijeka": {
+    "upute": "Drži E da začepiš nos i ne kihneš, ali tada ostaješ bez zraka.\nIzdrži {trajanje} sekundi. Jedno kihanje ti opraštaju.",
+    "uputeDodir": "Drži prst na ekranu da začepiš nos, ali tada ostaješ bez zraka.\nIzdrži {trajanje} sekundi. Jedno kihanje ti opraštaju.",
+    "gumbi": ["radnja"],
+    "trajanje": 13,
+    "cilj": 1,
+    "ukupno": 2,
+    "brojac": "Kihanja: {broj} od 1",
+    "skakljanje": 0.42,
+    "perje": 1.05,
+    "smirivanje": 1,
+    "zrak": { "trosi": 0.6, "puni": 0.75, "predah": 0.35 },
+    "lakse": { "skakljanje": 0.3, "perje": 0.75 },
+    "natpisi": { "nos": "Nos", "zrak": "Zrak", "kihanje": "Apćiha!" },
+    "neuspjeh": {
+      "prizor": "Kihnuo je tri puta zaredom.\nZvona su se čula do Opatije.",
+      "poslije": [{ "tko": "zvoncar", "tekst": "Medvjed bi se probudio! Evo pet eura za kapi za nos." }]
+    }
+  },
+  "gospic": {
+    "upute": "Bura savija travu. Pritisni strelicu u smjeru u kojem je savijena.\nPokosi barem {cilj} busena od {ukupno}.",
+    "uputeDodir": "Bura savija travu. Pritisni gumb u smjeru u kojem je savijena.\nPokosi barem {cilj} busena od {ukupno}.",
+    "gumbi": ["lijevo", "desno", "gore", "dolje"],
+    "trajanje": 14,
+    "cilj": 14,
+    "ukupno": 18,
+    "brojac": "Trava: {broj} / {cilj}",
+    "zbunjen": 0.6,
+    "lakse": { "cilj": 10 },
+    "neuspjeh": {
+      "prizor": "Kosa je našla svaki kamen u Lici.\nTrava je ostala da gleda.",
+      "poslije": [{ "tko": "manda", "tekst": "Kamen si naoštrio, to ti priznajem. Evo pet eura." }]
+    }
+  },
+  "zadar": {
+    "upute": "Rajčice idu lijevo, smokve desno. Pritisni strelicu prije nego padnu.\nSloži ih barem {cilj}.",
+    "uputeDodir": "Rajčice idu lijevo, smokve desno. Dodirni stranu prije nego padnu.\nSloži ih barem {cilj}.",
+    "gumbi": ["lijevo", "desno"],
+    "trajanje": 14,
+    "cilj": 13,
+    "ukupno": 18,
+    "brojac": "Složeno: {broj} / {cilj}",
+    "pada": { "od": 1.15, "do": 0.7 },
+    "lakse": { "cilj": 9, "pada": { "od": 1.4, "do": 1 } },
+    "neuspjeh": {
+      "prizor": "Od rajčica i smokava nastala je salata.\nNitko je nije naručio.",
+      "poslije": [{ "tko": "zorka", "tekst": "Zvat ću to pekmez. Evo pet eura, mali." }]
+    }
+  },
+  "sibenik": {
+    "upute": "Strelicama dođi do rupe i pritisni E da je zakrpaš, ili klikni na nju.\nZakrpaj barem {cilj} prije nego riba pobjegne.",
+    "uputeDodir": "Dodirni rupu da je zakrpaš.\nZakrpaj barem {cilj} prije nego riba pobjegne.",
+    "gumbi": [],
+    "trajanje": 14,
+    "cilj": 8,
+    "ukupno": 12,
+    "brojac": "Zakrpe: {broj} / {cilj}",
+    "razmak": 1.05,
+    "ceka": 2.4,
+    "lakse": { "ceka": 3.4, "cilj": 6 },
+    "neuspjeh": {
+      "prizor": "Mreža sad ima više rupa nego konca.\nRibe je preporučuju prijateljicama.",
+      "poslije": [{ "tko": "klapa", "tekst": "Falija si, ali u ritmu. Evo pet eura." }]
+    }
+  },
+  "split": {
+    "upute": "Stolica klizi preko poda. Pritisni E kad je točno iznad oznake.\nPosloži ih barem {cilj} za {trajanje} sekundi.",
+    "uputeDodir": "Stolica klizi preko poda. Pritisni E ili dodirni ekran iznad oznake.\nPosloži ih barem {cilj} za {trajanje} sekundi.",
+    "gumbi": ["radnja"],
+    "trajanje": 14,
+    "cilj": 6,
+    "ukupno": 7,
+    "brojac": "Stolice: {broj} / {cilj}",
+    "brzina": 135,
+    "ubrzanje": 9,
+    "doseg": 6,
+    "zbunjen": 0.5,
+    "lakse": { "doseg": 9, "brzina": 110 },
+    "neuspjeh": {
+      "prizor": "Red stolica vijugao je kao cesta do Zadra.\nStric Jakov ih je složio nanovo.",
+      "poslije": [{ "tko": "mama", "tekst": "Neka, sine, bitno da si doša. Evo pet eura od strica Jakova." }]
+    }
+  }
+}

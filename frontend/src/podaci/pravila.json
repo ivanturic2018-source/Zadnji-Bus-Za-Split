@@ -23,6 +23,7 @@
     "razgovor": { "minute": 5 },
     "mama": { "minute": 5 },
     "posao": { "minute": 20, "energija": -5, "novac": 10 },
+    "posaoLose": { "minute": 20, "energija": -5, "novac": 5 },
     "hrana": { "minute": 5, "energija": 15, "novac": -2 }
   },
   "miniIgre": {

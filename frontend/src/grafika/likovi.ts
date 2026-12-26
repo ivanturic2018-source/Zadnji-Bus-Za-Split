@@ -19,7 +19,22 @@ const BOJE_MATE = {
   j: '#3f6cb8',
   J: '#2f4d8c',
   r: '#ffc247',
+  // Rukav i šaka, da rukavice i dresovi mogu imati svoju boju.
+  e: '#fffaf0',
+  E: '#cdd2ea',
+  m: '#f6bf8f',
+  M: '#e0986a',
 };
+
+/** Po čemu se jedna odjeća razlikuje od obične. */
+export interface Kroj {
+  /** Zamjenske boje; znamenke su dodatne boje za uzorak. */
+  boje?: Partial<typeof BOJE_MATE> & Record<string, string>;
+  /** Mijenja slovo boje na točki; y je red od tjemena, noge počinju od 18. */
+  uzorak?: (x: number, y: number, znak: string) => string;
+  /** Ono što strši preko tijela; `y` je pomak glave. */
+  dodaci?: (p: Platno, y: number) => void;
+}
 
 /** Glava, trup i ruksak. Kulen je zasebna slika jer se putem smanjuje. */
 const MATE_TRUP = [
@@ -188,36 +203,40 @@ export function nacrtajKulenURuksaku(p: Platno): void {
   );
 }
 
-export function nacrtajMatu(p: Platno, broj: number): void {
-  const c = BOJE_MATE;
+export function nacrtajMatu(p: Platno, broj: number, { boje, uzorak, dodaci }: Kroj = {}): void {
+  const c = { ...BOJE_MATE, ...boje };
+  const skroji = (redovi: string[], od: number) =>
+    uzorak ? redovi.map((red, y) => [...red].map((znak, x) => ('.o'.includes(znak) ? znak : uzorak(x, y + od, znak))).join('')) : redovi;
   if (broj >= KADAR_SPAVA) {
     p.r(9, 19, 7, 5, O).r(10, 20, 4, 3, c.j).r(13, 19, 3, 4, O).r(14, 19, 1, 3, c.r);
-    p.mapa(MATE_TRUP, c, 0, 5).r(5, 23, 8, 1, O);
+    p.mapa(skroji(MATE_TRUP, 0), c, 0, 5).r(5, 23, 8, 1, O);
     if (broj === KADAR_SPAVA) p.r(9, 11, 3, 2, c.s).r(8, 12, 2, 1, c.o).r(11, 12, 2, 1, c.o);
+    dodaci?.(p, 5);
     return;
   }
   const kadar = KADROVI_MATE[broj]!;
   const gore = -(kadar.gore ?? 0);
 
-  p.mapa(NOGE[kadar.noge], c, 0, 18);
+  p.mapa(skroji(NOGE[kadar.noge], 18), c, 0, 18);
   if (gore) p.r(5, 17, 7, 1, c.j);
-  p.mapa(MATE_TRUP, c, 0, gore);
+  p.mapa(skroji(MATE_TRUP, 0), c, 0, gore);
   if (kadar.trepce) p.r(9, 6, 3, 1, c.s).r(9, 7, 1, 1, c.o).r(11, 7, 1, 1, c.o);
+  dodaci?.(p, gore);
 
   // Ruka: rukav do lakta, zatim podlaktica u smjeru zamaha.
   const y = 12 + gore;
   const x = 7;
   if (kadar.slavi) {
-    p.r(12, 3 + gore, 3, 10, O).r(13, 4 + gore, 1, 3, c.s).r(13, 7 + gore, 1, 5, c.w).r(11, 11 + gore, 2, 2, c.w);
+    p.r(12, 3 + gore, 3, 10, O).r(13, 4 + gore, 1, 3, c.m).r(13, 7 + gore, 1, 5, c.e).r(11, 11 + gore, 2, 2, c.e);
     return;
   }
-  p.r(x, y, 1, 2, c.W).r(x + 1, y, 2, 2, c.w).r(x + 3, y, 1, 2, c.W);
+  p.r(x, y, 1, 2, c.E).r(x + 1, y, 2, 2, c.e).r(x + 3, y, 1, 2, c.E);
   if (kadar.trk) {
     const smjer = Math.sign(kadar.ruka);
-    p.r(x + 1 + smjer, y + 2, 2, 1, c.s).r(x + 1 + kadar.ruka, y + 1, 2, 2, c.S);
+    p.r(x + 1 + smjer, y + 2, 2, 1, c.m).r(x + 1 + kadar.ruka, y + 1, 2, 2, c.M);
   } else {
     const pola = Math.trunc(kadar.ruka / 2);
-    p.r(x + 1 + pola, y + 2, 2, 1, c.s).r(x + 1 + kadar.ruka, y + 3, 2, 2, c.S);
+    p.r(x + 1 + pola, y + 2, 2, 1, c.m).r(x + 1 + kadar.ruka, y + 3, 2, 2, c.M);
   }
 }
 
