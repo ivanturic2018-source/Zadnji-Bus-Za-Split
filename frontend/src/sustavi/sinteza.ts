@@ -1,6 +1,6 @@
 import type { Glazbalo, Nota, Udaraljka } from './melodija';
 
-export type Zvuk = 'korak' | 'razgovor' | 'novac' | 'kulen' | 'mobitel' | 'uspjeh' | 'neuspjeh' | 'pijetao' | 'pogodak' | 'promasaj';
+export type Zvuk = 'korak' | 'razgovor' | 'novac' | 'kulen' | 'mobitel' | 'uspjeh' | 'neuspjeh' | 'pijetao' | 'pogodak' | 'promasaj' | 'zvono' | 'avion';
 
 interface Ton {
   od: number;
@@ -112,6 +112,19 @@ export function odsvirajZvuk(zvuk: BaseAudioContext, cilj: AudioNode, ime: Zvuk,
       break;
     case 'promasaj':
       t({ od: 210, do: 120, trajanje: 0.16, glasnoca: 0.22, prigusi: 900 });
+      break;
+    case 'zvono':
+      // Ding-dong
+      for (const [nakon, od] of [[0, 659.3], [0.42, 523.3]] as const) {
+        t({ od, trajanje: 1.1, glasnoca: 0.22, val: 'sine', nakon });
+        t({ od: od * 2.76, trajanje: 0.35, glasnoca: 0.05, val: 'sine', nakon });
+      }
+      break;
+    case 'avion':
+      // Brujanje koje naraste i ode, a iznad njega zviždi zrak.
+      t({ od: 78, do: 122, trajanje: 3.8, glasnoca: 0.26, val: 'sawtooth', prigusi: 420, napad: 1.5, drzi: true });
+      t({ od: 81, do: 126, trajanje: 3.8, glasnoca: 0.2, val: 'sawtooth', prigusi: 420, napad: 1.5, drzi: true });
+      for (let i = 0; i < 18; i++) sustaj(zvuk, cilj, kada + i * 0.2, 0.4, 500 + i * 55, 0.32 * Math.sin((Math.PI * (i + 1)) / 20));
       break;
     case 'pijetao':
       // Ku-ku-ri-kuuu

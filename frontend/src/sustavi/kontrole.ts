@@ -121,6 +121,11 @@ export class Kontrole {
     return Number(this.pritisci.delete('dolje')) - Number(this.pritisci.delete('gore'));
   }
 
+  /** Esc kao izlaz, u sceni koja umjesto pauze ima preskakanje. */
+  izlaz(): boolean {
+    return this.pritisci.delete('pauza');
+  }
+
   /** Na Esc zaustavi scenu i otvori pauzu. Vraća true ako je scena zaustavljena. */
   pauziraj(): boolean {
     if (!this.pritisci.delete('pauza')) return false;

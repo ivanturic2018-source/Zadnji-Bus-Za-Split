@@ -23,6 +23,7 @@ import * as osijek from './osijek';
 import { KADAR_OKRET, PLOCICA, nacrtajPlocicu, nacrtajPlocu } from './ploca';
 import { Platno } from './platno';
 import * as poslovi from './poslovi';
+import * as poziv from './poziv';
 import * as putem from './putem';
 import * as rijeka from './rijeka';
 import * as split from './split';
@@ -48,6 +49,8 @@ export const PLOCA_POSTAVKI = { sirina: 216, visina: 118, nosac: 24 };
 export const PLOCA_RAZGOVORA = { sirina: 304, visina: 50, nosac: 3 };
 export const PLOCA_IZBORA = { sirina: 304, visina: 74, nosac: 3 };
 export const PLOCA_KOMENTARA = { sirina: 304, visina: 138, nosac: 3 };
+/** Visi nisko, da iznad nje stane kartica "Kraj". */
+export const PLOCA_NASTAVKA = { sirina: 167, visina: 58, nosac: 100 };
 export const PLOCA_KARTE = { sirina: 128, visina: 64, nosac: 3 };
 export const PLOCA_SPICE = { sirina: 138, visina: 74, nosac: 12 };
 
@@ -346,6 +349,18 @@ const SLIKE: Record<string, Slika> = {
   stolac: { sirina: 18, visina: 25, kadrova: 2, crtaj: poslovi.nacrtajStolac },
   'oznaka-stolice': { sirina: 22, visina: 7, crtaj: poslovi.nacrtajOznakuStolice },
 
+  'kuhinja-mama': { sirina: 320, visina: 180, crtaj: poziv.nacrtajKuhinju },
+  'stol-mama': { sirina: 60, visina: 28, crtaj: poziv.nacrtajStolMame },
+  'kulen-visi': { sirina: 15, visina: 48, crtaj: poziv.nacrtajKulenVisi },
+  'ne-dirati': { sirina: 66, visina: 14, crtaj: poziv.nacrtajNeDirati },
+  omotnica: { sirina: 18, visina: 12, crtaj: poziv.nacrtajOmotnicu },
+  pismo: { sirina: 320, visina: 180, crtaj: poziv.nacrtajPismo },
+  'stol-knjiga': { sirina: 72, visina: 55, crtaj: poziv.nacrtajStolSKnjigom },
+  mobitel: { sirina: 5, visina: 8, crtaj: poziv.nacrtajMobitel },
+  putovnica: { sirina: 9, visina: 11, crtaj: poziv.nacrtajPutovnicu },
+  kutija: { sirina: 20, visina: 13, kadrova: 3, crtaj: poziv.nacrtajKutiju },
+  avion: { ...poziv.AVION, kadrova: 2, crtaj: poziv.nacrtajAvion },
+
   soba: { sirina: 320, visina: 180, crtaj: vitrina.nacrtajSobu },
   polica: { sirina: vitrina.POLICA.sirina, visina: vitrina.POLICA.visina, crtaj: vitrina.nacrtajPolicu },
   'suvenir-nepoznat': { sirina: 32, visina: 32, crtaj: vitrina.nacrtajPraznuPolicu },
@@ -357,6 +372,7 @@ const SLIKE: Record<string, Slika> = {
   'ploca-razgovora': ploca(PLOCA_RAZGOVORA),
   'ploca-izbora': ploca(PLOCA_IZBORA),
   'ploca-komentara': ploca(PLOCA_KOMENTARA),
+  'ploca-nastavka': ploca(PLOCA_NASTAVKA),
   'ploca-karte': ploca(PLOCA_KARTE),
   'ploca-spice': ploca(PLOCA_SPICE),
 

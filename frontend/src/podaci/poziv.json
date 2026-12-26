@@ -1,0 +1,83 @@
+{
+  "nastavakAdresa": "",
+  "nastavak": "Igraj nastavak",
+  "preskoci": "Esc: preskoči",
+  "preskociDodir": "Preskoči",
+  "natpis": "Pet mjeseci kasnije...",
+  "kadrovi": {
+    "kuhinja": {
+      "mjesto": "Split, studeni",
+      "pozornica": {
+        "slojevi": ["kuhinja-mama"],
+        "predmeti": [{ "slika": "stol-mama", "x": 134, "y": 158 }],
+        "mate": { "x": 118, "y": 164 },
+        "jozo": { "x": 94, "y": 166 },
+        "glumci": [{ "lik": "mama", "x": 226, "y": 160, "lijevo": true }]
+      },
+      "kulen": { "x": 164, "y": 66 },
+      "prozor": { "x": 25, "y": 83, "sirina": 54, "visina": 34 },
+      "redci": [
+        { "tko": null, "tekst": "Drugi kulen visi netaknut već pet mjeseci. To je obiteljski rekord." },
+        { "tko": "mama", "tekst": "Ne gledaj ga. Jesi jeo?" }
+      ]
+    },
+    "pismo": {
+      "omotnica": { "od": { "x": 276, "y": 116 }, "do": { "x": 142, "y": 167 } },
+      "prije": [
+        { "tko": "mate", "tekst": "Piše: Poštovani gospodin Kulen." },
+        { "tko": "mama", "tekst": "Otkad on dobiva poštu?" }
+      ],
+      "list": "Poštovani gospodine Kulen, primljeni ste na Svjetsko prvenstvo kobasica. Dublin, 22. prosinca. Karta i medalja čekaju. Pratnja nije obavezna.",
+      "poslije": [{ "tko": "mate", "tekst": "Kako su uopće čuli za njega?" }]
+    },
+    "mobitel": {
+      "redci": [
+        { "tko": "kata", "tekst": "Ja sam ga prijavila. Za svaki slučaj." },
+        { "tko": "mate", "tekst": "Teta, u Irsku?" },
+        { "tko": "kata", "tekst": "Ti ga odvedi. I da mi ga vratiš do Badnjaka. Čitavog." },
+        { "tko": "mate", "tekst": "Ovaj put neću ništa zaboraviti." }
+      ]
+    },
+    "kava": {
+      "mjesto": "Riva, na kavi",
+      "pozornica": {
+        "slojevi": ["nebo-dan", "more-daleko", "split-sredina", "split-tlo"],
+        "predmeti": [
+          { "slika": "palma", "x": 262, "y": 149 },
+          { "slika": "kava-riva", "x": 40, "y": 151 }
+        ],
+        "ispred": [{ "slika": "stol-knjiga", "x": 168, "y": 164 }],
+        "mate": { "x": 142, "y": 157 },
+        "jozo": { "x": 118, "y": 158 },
+        "glumci": [{ "lik": "stipe", "x": 187, "y": 151, "lijevo": true }]
+      },
+      "redci": [
+        { "tko": "stipe", "tekst": "Dublin? Lijepo. Ja ti mijenjam struku." },
+        { "tko": "mate", "tekst": "U koju?" },
+        { "tko": "stipe", "tekst": "Vidit ćeš. Mahat ću ti." }
+      ]
+    },
+    "odlazak": {
+      "mjesto": "Split, prosinac",
+      "pozornica": {
+        "slojevi": ["kuhinja-mama"],
+        "predmeti": [{ "slika": "stol-mama", "x": 134, "y": 158 }],
+        "mate": { "x": 118, "y": 164, "lijevo": true },
+        "jozo": { "x": 90, "y": 166 },
+        "glumci": [{ "lik": "mama", "x": 222, "y": 160 }]
+      },
+      "kulen": { "x": 164, "y": 66 },
+      "prozor": { "x": 25, "y": 83, "sirina": 54, "visina": 34 },
+      "kutija": { "x": 232, "y": 131 },
+      "redci": [
+        { "tko": "mate", "tekst": "Mama, što radiš?" },
+        { "tko": "mama", "tekst": "Ništa. Perem suđe." }
+      ]
+    }
+  },
+  "naslov": {
+    "prije": "ZADNJI BUS",
+    "poslije": "ZADNJI LET",
+    "natpis": "ZADNJI LET ZA SPLIT.\nNastavit će se..."
+  }
+}

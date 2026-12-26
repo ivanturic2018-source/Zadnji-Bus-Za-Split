@@ -15,7 +15,7 @@ Tehnologija: Phaser 3, TypeScript i Vite u `frontend/`; Express, TypeScript i SQ
 
 ## Pokretanje
 
-Iz mape `Moja_Igra CLAUDE`:
+Iz mape `Zadnji_Bus_Za_Split`:
 
 ```powershell
 cd zadnji-bus/frontend
@@ -24,7 +24,7 @@ cd zadnji-bus/frontend
 npm.cmd run dev
 ```
 
-- U VS Codeu isto radi `F5` (postavke su u `.vscode/launch.json`, i u mapi `zadnji-bus` i u mapi `Moja_Igra CLAUDE`, pa može biti otvorena bilo koja).
+- U VS Codeu isto radi `F5` (postavke su u `.vscode/launch.json`, i u mapi `zadnji-bus` i u mapi `Zadnji_Bus_Za_Split`, pa može biti otvorena bilo koja).
 - `frontend/index.html` otvoren izravno (Live Server ili dvoklik) prebaci na pokrenutu igru, a ako ne radi, na gotovu verziju u `dist/`. Zato nakon promjena treba pokrenuti `npm.cmd run build`. Ta verzija nema ljestvicu.
 - `npm.cmd test` pokreće testove, `npm.cmd run provjera` provjerava tipove, a `npm.cmd run build` radi gotovu verziju u `dist/`.
 - **Igra na internetu, i za mobitel:** <https://ivanturic2018-source.github.io/Zadnji-Bus-Za-Split/>. Radi i kad je računalo ugašeno, zajedno s ljestvicom. Stranica prikazuje granu `gh-pages`, u kojoj je sadržaj mape `frontend/dist`; nakon promjena treba je ponovno izgraditi i poslati, ne osvježava se sama.
@@ -44,6 +44,7 @@ npm.cmd run dev
 
 - `http://localhost:5173/?mjesto=split` kreće od zadanog mjesta. Može i `&kulen=30` ili `&minute=1400`.
 - `http://localhost:5173/?zavrsetak=legenda` otvara završetak: `legenda`, `junak`, `brat`, `spaga`, `gulas` ili `sudje`.
+- `http://localhost:5173/?scena=poziv` otvara završnu scenu "Poziv iz Dublina".
 - `http://localhost:5173/?tajna=tramvaj` otvara Varaždin: `tramvaj`, `grad`, `trg` ili `povratak`.
 - Uz prečac se ništa trajno ne sprema, pa prava spremljena igra i vitrina ostaju netaknute.
 
@@ -62,7 +63,7 @@ npm.cmd run dev
 | Šibenik | Skale i galeb | Barba Šime, brod |
 | Split | Picigin | trk kroz Palaču do crkve |
 
-Nakon Splita idu jedan od šest završetaka, scena s busom i drugim kulenom te odjavna špica s kartom puta i odlukama igrača.
+Nakon Splita idu jedan od šest završetaka, scena s busom i drugim kulenom te odjavna špica s kartom puta i odlukama igrača. Na kraju je scena "Poziv iz Dublina", koja najavljuje nastavak "Zadnji let za Split", pa kartica "Kraj".
 
 Uz to rade:
 
@@ -74,7 +75,7 @@ Uz to rade:
 - nebo i svjetlo prema dobu dana
 - sva grafika i font nacrtani kodom; PNG istog imena u `public/slike/` zamjenjuje crtež
 - napeta melodija s bubnjevima za svaki zadatak (mini igru), osim za "Morske orgulje"
-- melodija za svaki kraj i osam zvukova, sve generirano kodom, tek nakon prvog pritiska
+- melodija za svaki kraj i dvanaest zvukova, sve generirano kodom, tek nakon prvog pritiska
 - automatsko spremanje pri dolasku u mjesto, nakon svake radnje u njemu i nakon mini igre, i stavka Nastavi; oštećena igra nudi novu
 - vitrina sa suvenirima i završecima, koja ostaje i nakon nove igre
 - postavke (glazba, zvukovi, brzina teksta, lakše mini igre), iz izbornika i iz pauze
@@ -91,7 +92,7 @@ Uz to rade:
 - komentar na igru nakon upisa na ljestvicu i mapa `feedback/` u koju se komentari preuzimaju
 - Matina odjeća: sedam kompleta, šest ih se otključava završecima, a bira se u glavnom izborniku
 - sitni posao u svakom mjestu je kratka igra (do 15 sekundi), svaka s drugim načinom igranja
-- 170 automatskih testova u `frontend/testovi/` i 96 u `backend/testovi/`
+- 175 automatskih testova u `frontend/testovi/` i 96 u `backend/testovi/`
 
 ## Usporedba s dokumentom (PROMPT.md)
 
@@ -194,6 +195,9 @@ Uz to rade:
 
 **Kraj igre**
 
+- "Poziv iz Dublina" dolazi nakon svakog završetka i traje oko 45 sekundi. Preskače se na Esc ili "Preskoči", a tada odmah dođe kartica "Kraj". Ne mijenja stanje, bodove ni ljestvicu, a spremljena igra briše se prije nje, na kraju popisa zasluga. Dokument je `Zavrsna_Scena.md`, tekstovi i položaji su u `podaci/poziv.json`, a crteži u `grafika/poziv.ts`.
+- Kad se nastavak objavi, njegovu adresu (https) treba upisati u `nastavakAdresa` u `podaci/poziv.json`; tada se na kartici "Kraj" pojavi gumb "Igraj nastavak". Dok je prazno, gumba nema.
+- U završnoj sceni gore umjesto stanja piše mjesto i mjesec, jer se radnja događa pet mjeseci kasnije.
 - Trk kroz Palaču ne troši vrijeme i može se preskočiti na E. Završetak se bira prema stanju nakon Picigina.
 - U završetku Legenda na svadbi nema tete Kate ni Stipe, jer oni tek šalju i voze drugi kulen.
 - Dodan je mladoženja Duje, jer dokument spominje samo da je Stipe njegov ujak.

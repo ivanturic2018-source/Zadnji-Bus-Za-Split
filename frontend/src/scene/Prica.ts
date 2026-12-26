@@ -31,8 +31,19 @@ export abstract class Prica extends Phaser.Scene {
    * @param natpis Scena s natpisom ostaje u mraku dok se ne razvedri.
    */
   protected postavi(p: PodaciPozornice, natpis = ''): void {
-    this.kontrole = new Kontrole(this);
+    this.pripremiKontrole();
     glazbaMjesta('split');
+    this.slozi(p);
+    new TrakaStanja(this);
+    this.tama = new Zatamnjenje(this, true, natpis);
+  }
+
+  protected pripremiKontrole(): void {
+    this.kontrole = new Kontrole(this);
+  }
+
+  /** Pozadina, likovi i okvir za razgovor. */
+  protected slozi(p: PodaciPozornice): void {
     this.svjetlo = p.svjetlo ? SVJETLO[p.svjetlo] : 0xffffff;
     this.glumci = new Map();
 
@@ -55,9 +66,11 @@ export abstract class Prica extends Phaser.Scene {
     this.mate = this.add.sprite(p.mate.x, p.mate.y, 'mate').setOrigin(0.5, 1).setDepth(p.mate.y);
     this.mate.setFlipX(Boolean(p.mate.lijevo)).setTint(this.svjetlo).play('mate-stoji');
 
-    this.razgovor = new OkvirRazgovora(this, (tko) => this.gdje(tko));
-    new TrakaStanja(this);
-    this.tama = new Zatamnjenje(this, true, natpis);
+    this.razgovor = this.napraviRazgovor();
+  }
+
+  protected napraviRazgovor(): OkvirRazgovora {
+    return new OkvirRazgovora(this, (tko) => this.gdje(tko));
   }
 
   protected dodajGlumca(lik: string, kao: string, x: number, y: number, lijevo = false): Phaser.GameObjects.Sprite {
@@ -89,8 +102,26 @@ export abstract class Prica extends Phaser.Scene {
     });
   }
 
-  private gdje(tko: ImeLika): number | undefined {
+  protected gdje(tko: ImeLika): number | undefined {
     return tko === 'mate' ? this.mate.x : this.glumci.get(tko)?.x;
+  }
+
+  protected okreni(tko: ImeLika, lijevo: boolean): void {
+    this.glumci.get(tko)?.setFlipX(lijevo);
+  }
+
+  /** Koliko kulena viri iz ruksaka, u postocima. */
+  protected kulenURuksaku(): number {
+    return igra.sada.kulen;
+  }
+
+  /** Vraća true ako je scena stala, npr. zbog pauze. */
+  protected prekid(): boolean {
+    return this.kontrole.pauziraj();
+  }
+
+  protected naRadnju(): void {
+    this.razgovor.dalje();
   }
 
   /** Svi poskakuju, Mate diže ruku, a s neba pada konfet. */
@@ -127,10 +158,10 @@ export abstract class Prica extends Phaser.Scene {
   }
 
   override update(_vrijeme: number, delta: number): void {
-    if (this.kontrole.pauziraj()) return;
+    if (this.prekid()) return;
     const dt = Math.min(delta, 50) / 1000;
-    uskladiKulen(this.kulen, this.mate, igra.sada.kulen);
+    if (this.mate?.active) uskladiKulen(this.kulen, this.mate, this.kulenURuksaku());
     this.razgovor.osvjezi(dt * 1000);
-    if (this.kontrole.radnja()) this.razgovor.dalje();
+    if (this.kontrole.radnja()) this.naRadnju();
   }
 }

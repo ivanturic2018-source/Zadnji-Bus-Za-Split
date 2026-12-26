@@ -34,18 +34,19 @@ function stanjeZa(id: string): Partial<Stanje> | undefined {
 
 /**
  * Samo u razvoju: "?mjesto=split" kreće od zadanog mjesta, a "?zavrsetak=gulas" od
- * završetka, da se kraj igre može isprobati bez cijelog puta. Prava spremljena igra i
+ * završetka, da se kraj igre može isprobati bez cijelog puta. "?scena=poziv" kreće od najave nastavka. Prava spremljena igra i
  * vitrina pritom ostaju netaknute.
  */
 export function precac(scena: Phaser.Scene): boolean {
   const upit = new URLSearchParams(window.location.search);
   const broj = (ime: string, inace: number) => Number(upit.get(ime) ?? inace);
 
-  const stanje = stanjeZa(upit.get('zavrsetak') ?? '');
+  const poziv = upit.get('scena') === 'poziv';
+  const stanje = stanjeZa(upit.get('zavrsetak') ?? (poziv ? 'junak' : ''));
   if (stanje) {
     pohraniSamoUMemoriju();
     igra.ucitaj(stanje);
-    scena.scene.start('Zavrsetak');
+    scena.scene.start(poziv ? 'Poziv' : 'Zavrsetak');
     return true;
   }
   // "?tajna=tramvaj", "grad", "trg" ili "povratak"

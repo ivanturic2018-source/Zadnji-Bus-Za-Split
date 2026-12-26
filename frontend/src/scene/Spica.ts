@@ -5,7 +5,6 @@ import karta from '../podaci/karta.json';
 import miniigre from '../podaci/miniigre.json';
 import varazdin from '../podaci/varazdin.json';
 import podaci from '../podaci/zavrseci.json';
-import { ponudi } from '../sucelje/ponudi';
 import { RutaNaKarti } from '../sucelje/RutaNaKarti';
 import { Zatamnjenje } from '../sucelje/Zatamnjenje';
 import type { ImeMiniIgre } from '../miniigre/MiniIgra';
@@ -87,18 +86,9 @@ export class Spica extends Phaser.Scene {
     await this.pokaziPopis();
     // Put je gotov, pa se više nema što nastaviti.
     obrisiIgru();
-    const { naslov, tekst, upis, gumb } = spica.kraj;
-    const odabir = await ponudi(this, this.kontrole, {
-      naslov,
-      tekst,
-      bezGumba: true,
-      mogucnosti: [
-        { id: 'upis', natpis: upis },
-        { id: 'izbornik', natpis: gumb },
-      ],
-    });
     await this.tama.zatamni();
-    this.scene.start(odabir === 'upis' ? 'Upis' : 'Izbornik');
+    // Najava nastavka; na njezinu je kraju kartica s upisom na ljestvicu.
+    this.scene.start('Poziv');
   }
 
   /** Prođe zadano vrijeme ili igrač pritisne E. */
