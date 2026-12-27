@@ -46,7 +46,7 @@
           { "slika": "palma", "x": 262, "y": 149 },
           { "slika": "kava-riva", "x": 40, "y": 151 }
         ],
-        "ispred": [{ "slika": "stol-knjiga", "x": 168, "y": 164 }],
+        "ispred": [{ "slika": "stol-kava", "x": 162, "y": 164 }],
         "mate": { "x": 142, "y": 157 },
         "jozo": { "x": 118, "y": 158 },
         "glumci": [{ "lik": "stipe", "x": 187, "y": 151, "lijevo": true }]

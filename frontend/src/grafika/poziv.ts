@@ -95,17 +95,11 @@ export function nacrtajPismo(p: Platno): void {
   p.r(227, 130, 14, 8, O).r(225, 132, 18, 4, O).r(228, 131, 12, 6, KULEN.osnovna).r(226, 133, 16, 2, KULEN.osnovna).r(228, 131, 8, 2, KULEN.svijetla).r(231, 131, 1, 6, KULEN.spaga).r(236, 131, 1, 6, KULEN.spaga);
 }
 
-/** Stolić na Rivi s kavom i knjigom koja je šira od vozača. */
-export function nacrtajStolSKnjigom(p: Platno): void {
-  p.r(0, 34, 72, 5, O).r(1, 35, 70, 2, '#ffffff').r(1, 37, 70, 1, '#cdd2ea').r(34, 39, 4, 15, O).r(24, 52, 24, 3, O);
-  // Šalica
-  p.r(4, 27, 8, 7, O).r(12, 29, 3, 4, O).r(5, 28, 6, 5, '#fffaf0').r(5, 28, 6, 2, DRVO.tamno).r(12, 30, 2, 2, '#fffaf0');
-  // Knjiga stoji; sa strane se vidi koliko ima listova
-  p.r(28, 0, 42, 34, O).r(29, 1, 30, 32, '#2ba7b8').r(29, 1, 30, 1, '#7fdbe0').r(29, 1, 2, 32, '#1c7a93').r(59, 3, 10, 29, '#fff8e6');
-  for (let x = 60; x < 69; x += 2) p.r(x, 3, 1, 29, '#d3bf9c');
-  p.r(59, 1, 10, 2, '#1c7a93').r(59, 31, 10, 2, '#1c7a93');
-  p.tekst('Kako', 34, 1, '#fff1d0').tekst('letjeti', 33, 11, '#fff1d0');
-  p.r(37, 27, 14, 2, '#ffc247').r(43, 24, 2, 8, '#ffc247').r(36, 25, 2, 3, '#ffc247');
+/** Stolić na Rivi s kavom i čašom vode. */
+export function nacrtajStolKave(p: Platno): void {
+  p.r(0, 7, 50, 5, O).r(1, 8, 48, 2, '#ffffff').r(1, 10, 48, 1, '#cdd2ea').r(23, 12, 4, 15, O).r(14, 25, 22, 3, O);
+  p.r(5, 0, 8, 7, O).r(13, 2, 3, 4, O).r(6, 1, 6, 5, '#fffaf0').r(6, 1, 6, 2, DRVO.tamno).r(13, 3, 2, 2, '#fffaf0');
+  p.r(37, 0, 5, 7, O).r(38, 1, 3, 5, D.sjaj).r(38, 1, 1, 5, '#ffffff');
 }
 
 export function nacrtajMobitel(p: Platno): void {

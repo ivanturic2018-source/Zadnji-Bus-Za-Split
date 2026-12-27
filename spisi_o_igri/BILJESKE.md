@@ -196,6 +196,7 @@ Uz to rade:
 **Kraj igre**
 
 - "Poziv iz Dublina" dolazi nakon svakog završetka i traje oko 45 sekundi. Preskače se na Esc ili "Preskoči", a tada odmah dođe kartica "Kraj". Ne mijenja stanje, bodove ni ljestvicu, a spremljena igra briše se prije nje, na kraju popisa zasluga. Dokument je `Zavrsna_Scena.md`, tekstovi i položaji su u `podaci/poziv.json`, a crteži u `grafika/poziv.ts`.
+- Knjiga na Stipinu stolu, koju dokument traži, namjerno je izbačena, da ne oda kraj nastavka. Njegove su rečenice ostale iste.
 - Kad se nastavak objavi, njegovu adresu (https) treba upisati u `nastavakAdresa` u `podaci/poziv.json`; tada se na kartici "Kraj" pojavi gumb "Igraj nastavak". Dok je prazno, gumba nema.
 - U završnoj sceni gore umjesto stanja piše mjesto i mjesec, jer se radnja događa pet mjeseci kasnije.
 - Trk kroz Palaču ne troši vrijeme i može se preskočiti na E. Završetak se bira prema stanju nakon Picigina.

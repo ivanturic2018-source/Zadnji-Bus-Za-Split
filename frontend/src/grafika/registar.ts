@@ -355,7 +355,7 @@ const SLIKE: Record<string, Slika> = {
   'ne-dirati': { sirina: 66, visina: 14, crtaj: poziv.nacrtajNeDirati },
   omotnica: { sirina: 18, visina: 12, crtaj: poziv.nacrtajOmotnicu },
   pismo: { sirina: 320, visina: 180, crtaj: poziv.nacrtajPismo },
-  'stol-knjiga': { sirina: 72, visina: 55, crtaj: poziv.nacrtajStolSKnjigom },
+  'stol-kava': { sirina: 50, visina: 28, crtaj: poziv.nacrtajStolKave },
   mobitel: { sirina: 5, visina: 8, crtaj: poziv.nacrtajMobitel },
   putovnica: { sirina: 9, visina: 11, crtaj: poziv.nacrtajPutovnicu },
   kutija: { sirina: 20, visina: 13, kadrova: 3, crtaj: poziv.nacrtajKutiju },
